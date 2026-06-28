@@ -1,0 +1,42 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Policies Management";
+    ViewData["Active"] = "Policies";
+    ViewData["UserName"] = "Anita Kapoor";
+    ViewData["UserInitials"] = "AK";
+    ViewData["UserRole"] = "Administrator";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_AdminSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Policies</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-file-shield text-primary-custom me-2"></i>Insurance Policies</h1><p class="page-desc">All issued insurance policies. @SampleData.Policies.Count total policies.</p></div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Active Policies</div><div class="stat-value">@SampleData.Policies.Count(p=>p.Status=="Active")</div></div></div>
+    <div class="col-md-4"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Expired Policies</div><div class="stat-value">@SampleData.Policies.Count(p=>p.Status=="Expired")</div></div></div>
+    <div class="col-md-4"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Total Coverage</div><div class="stat-value" style="font-size:1.3rem;">Rs. @(SampleData.Policies.Sum(p=>p.CoverageAmount).ToString("N0"))</div></div></div>
+</div>
+<div class="table-wrapper">
+    <div class="table-header"><span class="table-title">Policy Register</span><button class="btn btn-sm btn-outline-custom"><i class="fa-solid fa-download me-1"></i>Export</button></div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>Policy No.</th><th>Customer</th><th>Vehicle</th><th>Plan</th><th>Premium</th><th>Coverage</th><th>Start</th><th>Expiry</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach(var p in SampleData.Policies){
+                <tr>
+                    <td><strong>@p.PolicyNumber</strong></td>
+                    <td>@p.CustomerName</td>
+                    <td><i class="fa-solid @(p.VehicleType=="Car"?"fa-car":"fa-motorcycle") text-primary-custom me-1"></i>@p.VehicleModel<div class="text-muted">@p.LicensePlate</div></td>
+                    <td style="font-size:0.82rem;">@p.PlanName</td>
+                    <td style="font-weight:600;">Rs. @p.Premium.ToString("N0")</td>
+                    <td style="color:#16A34A;font-weight:600;">Rs. @p.CoverageAmount.ToString("N0")</td>
+                    <td style="font-size:0.82rem;">@p.StartDate</td>
+                    <td style="font-size:0.82rem;">@p.EndDate</td>
+                    <td>@if(p.Status=="Active"){<span class="status-badge badge-active">@p.Status</span>}else{<span class="status-badge badge-expired">@p.Status</span>}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

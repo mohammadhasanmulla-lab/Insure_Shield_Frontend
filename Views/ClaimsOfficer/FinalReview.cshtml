@@ -1,0 +1,106 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Final Review";
+    ViewData["Active"] = "FinalReview";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var claim = SampleData.Claims.First(c=>c.ClaimId=="CLM-2024-0056");
+    var survey = SampleData.SurveyReports.First(s=>s.ClaimId=="CLM-2024-0056");
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Final Review</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title"><i class="fa-solid fa-gavel text-primary-custom me-2"></i>Final Claim Review</h1><p class="page-desc">Complete all reviews before issuing the final approval or rejection decision for claim CLM-2024-0056.</p></div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-accent btn-lg"><i class="fa-solid fa-check-circle me-2"></i>Approve Claim</button>
+        <button class="btn btn-lg" style="border:2px solid #EF4444;color:#EF4444;background:transparent;border-radius:8px;font-weight:700;"><i class="fa-solid fa-x-circle me-2"></i>Reject Claim</button>
+    </div>
+</div>
+
+<!-- Compliance Approved Banner -->
+<div style="background:#DCFCE7;border:1px solid #BBF7D0;border-radius:10px;padding:14px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px;">
+    <i class="fa-solid fa-shield-check" style="color:#16A34A;font-size:1.3rem;"></i>
+    <div><strong style="color:#166534;">Compliance Approved</strong> — Claim passed all fraud checks. Fraud Score: <strong>22 (Low Risk)</strong>. Compliance Officer: Anil Desai. Approved on 09 May 2024.</div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <!-- Claim Details -->
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-file-alt"></i>Claim Details</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="info-label">Claim ID</div><div class="info-value">@claim.ClaimId</div></div>
+                <div class="info-item"><div class="info-label">Policy</div><div class="info-value">@claim.PolicyNumber</div></div>
+                <div class="info-item"><div class="info-label">Customer</div><div class="info-value">@claim.CustomerName</div></div>
+                <div class="info-item"><div class="info-label">Vehicle</div><div class="info-value">@claim.VehicleModel</div></div>
+                <div class="info-item"><div class="info-label">Incident Type</div><div class="info-value">@claim.IncidentType</div></div>
+                <div class="info-item"><div class="info-label">Incident Date</div><div class="info-value">@claim.IncidentDate</div></div>
+                <div class="info-item"><div class="info-label">Claimed Amount</div><div class="info-value" style="color:var(--primary);">Rs. @claim.ClaimAmount.ToString("N0")</div></div>
+                <div class="info-item"><div class="info-label">Survey Estimate</div><div class="info-value" style="color:var(--accent);">Rs. @survey.EstimatedRepairCost.ToString("N0")</div></div>
+            </div>
+        </div>
+        <!-- Survey Summary -->
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-clipboard-list"></i>Survey Report Summary</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="info-item"><div class="info-label">Survey Officer</div><div class="info-value">@survey.SurveyOfficer</div></div>
+                    <div class="info-item mt-3"><div class="info-label">Vehicle Condition</div><div class="info-value">@survey.VehicleCondition</div></div>
+                    <div class="info-item mt-3"><div class="info-label">Damage Level</div><div class="info-value"><span class="badge" style="background:#FEF9C3;color:#854D0E;">@survey.DamageLevel</span></div></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item"><div class="info-label">Market Value</div><div class="info-value">Rs. @survey.MarketValue.ToString("N0")</div></div>
+                    <div class="info-item mt-3"><div class="info-label">Estimated Repair</div><div class="info-value" style="color:var(--accent);">Rs. @survey.EstimatedRepairCost.ToString("N0")</div></div>
+                    <div class="info-item mt-3"><div class="info-label">Report Status</div><div class="info-value"><span class="status-badge badge-approved">@survey.Status</span></div></div>
+                </div>
+                <div class="col-12">
+                    <div class="info-label mb-1">Recommendation</div>
+                    <div style="background:#F0F7FF;border-radius:8px;padding:12px;border-left:4px solid var(--primary);font-size:0.875rem;">@survey.Recommendation</div>
+                </div>
+            </div>
+        </div>
+        <!-- Settlement Form -->
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-money-bill-wave"></i>Settlement Calculation</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Approved Claim Amount (Rs.)</label><input type="text" class="form-control form-control-custom" value="315,000" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Deductible (%)</label><input type="text" class="form-control form-control-custom" value="10%" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Deductible Amount (Rs.)</label><input type="text" class="form-control form-control-custom" value="17,000" readonly style="background:#F8FAFF;" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Net Payable (Rs.)</label><input type="text" class="form-control form-control-custom" value="298,000" readonly style="background:#F8FAFF;color:var(--primary);font-weight:700;" /></div>
+                <div class="col-12"><label class="form-label-custom">Final Decision Notes</label><textarea class="form-control form-control-custom" rows="3" placeholder="Reason for approval or rejection...">Claim verified. Survey report confirms accident damage is consistent with reported incident. Compliance report shows low risk (22). Approving settlement of Rs. 2,98,000.</textarea></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom mb-4">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-list-check text-primary-custom me-2"></i>Review Checklist</h6>
+            @foreach(var (step, done) in new []{
+                ("Documents Verified",true),("Survey Completed",true),("Survey Report Reviewed",true),
+                ("Compliance Report Reviewed",true),("Fraud Score Acceptable (≤65)",true),
+                ("Settlement Amount Calculated",true),("Final Notes Added",false)
+            }){
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4FF;">
+                <i class="fa-solid @(done?"fa-check-circle":"fa-circle") @(done?"text-success":"" )" style="@(done?"":"color:var(--text-muted);")"></i>
+                <span style="font-size:0.82rem;">@step</span>
+                @if(!done){<span class="badge bg-warning-soft ms-auto" style="color:#92400E;font-size:0.68rem;">Pending</span>}
+            </div>
+            }
+        </div>
+        <div class="fraud-score-card">
+            <h6 style="font-weight:700;margin-bottom:16px;">Compliance Result</h6>
+            <div class="fraud-gauge low mx-auto mb-3"><span class="score">22</span><span class="label">Low</span></div>
+            <div style="font-weight:700;color:#16A34A;font-size:1rem;">Low Risk — Cleared</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">All fraud indicators are within acceptable thresholds. Claim is safe to approve.</div>
+            <div class="divider"></div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary-custom btn-sm flex-fill"><i class="fa-solid fa-check me-1"></i>Approve</button>
+                <button class="btn btn-sm flex-fill" style="border:1px solid #EF4444;color:#EF4444;background:transparent;border-radius:8px;font-weight:600;font-size:0.8rem;"><i class="fa-solid fa-x me-1"></i>Reject</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

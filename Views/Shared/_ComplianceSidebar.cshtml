@@ -1,0 +1,37 @@
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>Shield<em>Insure</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/ComplianceOfficer/Dashboard" class="@(ViewData["Active"]?.ToString()=="Dashboard"?"active":"")">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <div class="sidebar-section-label">Reviews</div>
+        <a href="/ComplianceOfficer/PendingReviews" class="@(ViewData["Active"]?.ToString()=="PendingReviews"?"active":"")">
+            <i class="fa-solid fa-hourglass-half"></i> Pending Reviews
+            <span class="badge bg-warning text-dark">3</span>
+        </a>
+        <div class="sidebar-submenu">
+            <a href="/ComplianceOfficer/SurveyReportReview" class="@(ViewData["Active"]?.ToString()=="SurveyReportReview"?"active":"")">Survey Report Review</a>
+            <a href="/ComplianceOfficer/FraudCheck" class="@(ViewData["Active"]?.ToString()=="FraudCheck"?"active":"")">Fraud Check</a>
+            <a href="/ComplianceOfficer/RiskAnalysis" class="@(ViewData["Active"]?.ToString()=="RiskAnalysis"?"active":"")">Risk Analysis</a>
+            <a href="/ComplianceOfficer/ComplianceReport" class="@(ViewData["Active"]?.ToString()=="ComplianceReport"?"active":"")">Compliance Report</a>
+            <a href="/ComplianceOfficer/ApprovedReviews" class="@(ViewData["Active"]?.ToString()=="ApprovedReviews"?"active":"")">Approved Reviews</a>
+            <a href="/ComplianceOfficer/RejectedReviews" class="@(ViewData["Active"]?.ToString()=="RejectedReviews"?"active":"")">Rejected Reviews</a>
+        </div>
+        <a href="/ComplianceOfficer/Reports" class="@(ViewData["Active"]?.ToString()=="Reports"?"active":"")">
+            <i class="fa-solid fa-chart-bar"></i> Reports
+        </a>
+        <a href="/ComplianceOfficer/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
+            <i class="fa-solid fa-bell"></i> Notifications
+            <span class="badge bg-danger">3</span>
+        </a>
+        <a href="/ComplianceOfficer/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
+            <i class="fa-solid fa-circle-user"></i> Profile
+        </a>
+        <div class="divider mx-3"></div>
+        <a href="/Home/Index"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</aside>

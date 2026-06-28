@@ -1,0 +1,64 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "My Claims";
+    ViewData["Active"] = "Claims";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var claims = SampleData.Claims.Where(c => c.CustomerName == "Arjun Sharma").ToList();
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">My Claims</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title">My Claims</h1><p class="page-desc">Track and manage all your insurance claims in one place.</p></div>
+    <div class="page-actions"><a href="/Customer/RegisterClaim" class="btn btn-accent"><i class="fa-solid fa-plus me-2"></i>File New Claim</a></div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Total Claims</div><div class="stat-value">2</div></div></div>
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#2E7D32;"><div class="stat-label">Settled</div><div class="stat-value">1</div></div></div>
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#F57F17;"><div class="stat-label">In Progress</div><div class="stat-value">1</div></div></div>
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#C62828;"><div class="stat-label">Rejected</div><div class="stat-value">0</div></div></div>
+</div>
+
+<div class="row g-4">
+    @foreach (var c in claims)
+    {
+    <div class="col-12">
+        <div class="card-custom" style="border-left:4px solid @(c.Status=="Settled"?"#22C55E":c.Status=="Rejected"?"#EF4444":c.Status=="Approved"?"#2563EB":"#EAB308");">
+            <div class="row align-items-center g-3">
+                <div class="col-md-3">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Claim ID</div>
+                    <div style="font-weight:800;font-size:1rem;color:var(--text-dark);font-family:'Poppins',sans-serif;">@c.ClaimId</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">Submitted: @c.SubmittedDate</div>
+                </div>
+                <div class="col-md-3">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Vehicle</div>
+                    <div style="font-weight:600;font-size:0.88rem;">@c.VehicleModel</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">@c.IncidentType • @c.IncidentDate</div>
+                </div>
+                <div class="col-md-2">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Claim Amount</div>
+                    <div style="font-weight:700;color:var(--primary);">Rs. @c.ClaimAmount.ToString("N0")</div>
+                    @if(c.SettledAmount > 0) { <div style="font-size:0.78rem;color:#16A34A;">Settled: Rs. @c.SettledAmount.ToString("N0")</div> }
+                </div>
+                <div class="col-md-2 text-center">
+                    @if(c.Status=="Settled") { <span class="status-badge badge-settled">@c.Status</span> }
+                    else if(c.Status=="Approved") { <span class="status-badge badge-approved">@c.Status</span> }
+                    else if(c.Status=="Under Review") { <span class="status-badge badge-review">@c.Status</span> }
+                    else if(c.Status=="Rejected") { <span class="status-badge badge-rejected">@c.Status</span> }
+                    else { <span class="status-badge badge-compliance">@c.Status</span> }
+                </div>
+                <div class="col-md-2 text-end">
+                    <a href="/Customer/ClaimDetails" class="btn btn-sm btn-primary-custom mb-1 d-block">View Details</a>
+                    <a href="/Customer/TrackClaim" class="btn btn-sm btn-outline-custom d-block">Track</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

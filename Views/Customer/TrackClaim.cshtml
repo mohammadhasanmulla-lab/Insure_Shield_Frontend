@@ -1,0 +1,129 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Track Claim";
+    ViewData["Active"] = "TrackClaim";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/Customer/Claims">My Claims</a></li><li class="breadcrumb-item active">Track Claim</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-location-dot text-primary-custom me-2"></i>Track Your Claim</h1><p class="page-desc">Monitor the real-time status of your insurance claim through each workflow stage.</p></div>
+
+<!-- Claim Selector -->
+<div class="card-custom mb-4">
+    <div class="row g-3 align-items-center">
+        <div class="col-md-6"><label class="form-label-custom">Select Claim</label>
+            <select class="form-select form-control-custom">
+                <option>CLM-2024-0112 — Honda CB150 2023 — Under Review</option>
+                <option>CLM-2024-0089 — Toyota Corolla 2022 — Settled</option>
+            </select>
+        </div>
+        <div class="col-md-6 d-flex align-items-end"><button class="btn btn-primary-custom"><i class="fa-solid fa-magnifying-glass me-2"></i>Track Claim</button></div>
+    </div>
+</div>
+
+<!-- Claim Summary Banner -->
+<div style="background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);border-radius:var(--radius);padding:24px;color:white;margin-bottom:24px;">
+    <div class="row align-items-center g-3">
+        <div class="col-md-4">
+            <div style="font-size:0.72rem;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px;">Claim ID</div>
+            <div style="font-size:1.4rem;font-weight:800;font-family:'Poppins',sans-serif;">CLM-2024-0112</div>
+            <div style="font-size:0.82rem;opacity:0.8;">Honda CB150 2023 • Theft</div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div style="font-size:0.72rem;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px;">Current Status</div>
+            <span style="background:rgba(255,193,7,0.25);color:#FFD54F;padding:6px 16px;border-radius:50px;font-size:0.88rem;font-weight:700;border:1px solid rgba(255,193,7,0.3);"><i class="fa-solid fa-spinner fa-spin me-1"></i>Compliance Review</span>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div style="font-size:0.72rem;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px;">Claim Amount</div>
+            <div style="font-size:1.4rem;font-weight:800;">Rs. 4,20,000</div>
+            <div style="font-size:0.78rem;opacity:0.7;">Submitted: 24 Jul 2024</div>
+        </div>
+    </div>
+</div>
+
+<!-- Workflow Progress -->
+<div class="card-custom mb-4">
+    <h6 style="font-weight:700;margin-bottom:20px;"><i class="fa-solid fa-route text-primary-custom me-2"></i>Claim Workflow Progress</h6>
+    <div class="workflow-progress">
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Registered</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Docs Verified</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Survey Assigned</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Inspection Done</div></div>
+        <div class="workflow-step active"><div class="step-circle"><i class="fa-solid fa-shield-halved"></i></div><div class="step-label">Compliance Review</div></div>
+        <div class="workflow-step"><div class="step-circle">6</div><div class="step-label">Final Approval</div></div>
+        <div class="workflow-step"><div class="step-circle">7</div><div class="step-label">Settlement</div></div>
+    </div>
+</div>
+
+<!-- Detailed Timeline -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:20px;"><i class="fa-solid fa-clock-rotate-left text-primary-custom me-2"></i>Activity Timeline</h6>
+            <div style="position:relative;padding-left:24px;border-left:2px solid var(--border-color);">
+                <div style="margin-bottom:20px;position:relative;">
+                    <div style="position:absolute;left:-30px;top:2px;width:12px;height:12px;border-radius:50%;background:#EAB308;border:2px solid white;box-shadow:0 0 0 2px #EAB308;"></div>
+                    <div style="font-weight:700;font-size:0.88rem;">Forwarded to Compliance Officer</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">26 Jul 2024, 11:30 AM</div>
+                    <div style="font-size:0.82rem;margin-top:4px;">Claim forwarded to Anil Desai (Compliance Officer) for fraud analysis and risk assessment. Fraud score: <strong>52 (Medium Risk)</strong>.</div>
+                </div>
+                <div style="margin-bottom:20px;position:relative;">
+                    <div style="position:absolute;left:-30px;top:2px;width:12px;height:12px;border-radius:50%;background:#2563EB;border:2px solid white;box-shadow:0 0 0 2px #2563EB;"></div>
+                    <div style="font-weight:700;font-size:0.88rem;">Survey Report Submitted</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">25 Jul 2024, 03:45 PM</div>
+                    <div style="font-size:0.82rem;margin-top:4px;">Survey Officer Kavya Singh submitted the vehicle inspection report. Vehicle not found at reported location. FIR verified.</div>
+                </div>
+                <div style="margin-bottom:20px;position:relative;">
+                    <div style="position:absolute;left:-30px;top:2px;width:12px;height:12px;border-radius:50%;background:#2563EB;border:2px solid white;box-shadow:0 0 0 2px #2563EB;"></div>
+                    <div style="font-weight:700;font-size:0.88rem;">Survey Officer Assigned</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">25 Jul 2024, 09:00 AM</div>
+                    <div style="font-size:0.82rem;margin-top:4px;">Survey Officer Kavya Singh was assigned to conduct vehicle inspection for theft claim.</div>
+                </div>
+                <div style="margin-bottom:20px;position:relative;">
+                    <div style="position:absolute;left:-30px;top:2px;width:12px;height:12px;border-radius:50%;background:#22C55E;border:2px solid white;box-shadow:0 0 0 2px #22C55E;"></div>
+                    <div style="font-weight:700;font-size:0.88rem;">Documents Verified Successfully</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">24 Jul 2024, 05:20 PM</div>
+                    <div style="font-size:0.82rem;margin-top:4px;">Claims Officer Rajesh Kumar verified all submitted documents. Aadhaar/PAN, policy, FIR, and registration confirmed authentic.</div>
+                </div>
+                <div style="margin-bottom:20px;position:relative;">
+                    <div style="position:absolute;left:-30px;top:2px;width:12px;height:12px;border-radius:50%;background:#22C55E;border:2px solid white;box-shadow:0 0 0 2px #22C55E;"></div>
+                    <div style="font-weight:700;font-size:0.88rem;">Claim Registered Successfully</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">24 Jul 2024, 02:10 PM</div>
+                    <div style="font-size:0.82rem;margin-top:4px;">Claim CLM-2024-0112 registered. Reference number generated. Acknowledgment email sent to arjun.sharma@email.com.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom mb-4">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-user-check text-primary-custom me-2"></i>Assigned Officers</h6>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color);">
+                <div class="user-avatar" style="width:36px;height:36px;font-size:0.75rem;">TM</div>
+                <div><div style="font-weight:600;font-size:0.85rem;">Rajesh Kumar</div><div style="font-size:0.75rem;color:var(--text-muted);">Claims Officer</div></div>
+                <span class="status-badge badge-active ms-auto" style="font-size:0.68rem;">Active</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color);">
+                <div class="user-avatar" style="width:36px;height:36px;font-size:0.75rem;">ZS</div>
+                <div><div style="font-weight:600;font-size:0.85rem;">Kavya Singh</div><div style="font-size:0.75rem;color:var(--text-muted);">Survey Officer</div></div>
+                <span class="status-badge badge-active ms-auto" style="font-size:0.68rem;">Done</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;">
+                <div class="user-avatar" style="width:36px;height:36px;font-size:0.75rem;background:#7C3AED;">KB</div>
+                <div><div style="font-weight:600;font-size:0.85rem;">Anil Desai</div><div style="font-size:0.75rem;color:var(--text-muted);">Compliance Officer</div></div>
+                <span class="status-badge badge-review ms-auto" style="font-size:0.68rem;">Reviewing</span>
+            </div>
+        </div>
+        <div class="fraud-score-card">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-shield-halved text-primary-custom me-2"></i>Fraud Score</h6>
+            <div class="fraud-gauge medium mx-auto mb-2"><span class="score">52</span><span class="label">Medium</span></div>
+            <div style="font-weight:700;color:#CA8A04;font-size:0.9rem;">Medium Risk Level</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Claim is under compliance review due to medium fraud indicators. Expected resolution in 3–5 working days.</div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

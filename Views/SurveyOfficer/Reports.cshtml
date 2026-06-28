@@ -1,0 +1,33 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Reports";
+    ViewData["Active"] = "Reports";
+    ViewData["UserName"] = "Suresh Reddy";
+    ViewData["UserInitials"] = "SR";
+    ViewData["UserRole"] = "Survey Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Reports</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-chart-bar text-primary-custom me-2"></i>Survey Reports</h1><p class="page-desc">All submitted assessment reports and performance metrics.</p></div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Total Surveys</div><div class="stat-value">38</div></div></div>
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">This Month</div><div class="stat-value">3</div></div></div>
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Accuracy Rating</div><div class="stat-value">4.8<span style="font-size:1rem;">/5</span></div></div></div>
+    <div class="col-md-3"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="stat-label">Avg. Time</div><div class="stat-value">1.6<span style="font-size:1rem;"> days</span></div></div></div>
+</div>
+<div class="table-wrapper">
+    <div class="table-header"><span class="table-title">My Assessment Reports</span></div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>Report ID</th><th>Claim ID</th><th>Vehicle</th><th>Damage Level</th><th>Repair Estimate</th><th>Submitted</th><th>Action</th></tr></thead>
+            <tbody>
+                @foreach(var r in SampleData.SurveyReports.Where(r=>r.SurveyOfficer=="Suresh Reddy")){
+                <tr><td><strong>@r.ReportId</strong></td><td>@r.ClaimId</td><td>@(r.ClaimId=="CLM-2024-0089"?"Toyota Corolla 2022":"Honda Civic 2023")</td><td><span class="badge" style="background:#FEF9C3;color:#854D0E;">@r.DamageLevel</span></td><td style="color:var(--accent);font-weight:600;">Rs. @r.EstimatedRepairCost.ToString("N0")</td><td>@r.InspectionDate</td><td><a href="/SurveyOfficer/AssessmentReport" class="btn btn-sm btn-primary-custom">View</a></td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

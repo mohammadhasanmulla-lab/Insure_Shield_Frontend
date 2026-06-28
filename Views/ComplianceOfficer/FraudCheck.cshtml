@@ -1,0 +1,84 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Fraud Check";
+    ViewData["Active"] = "FraudCheck";
+    ViewData["UserName"] = "Anil Desai";
+    ViewData["UserInitials"] = "AD";
+    ViewData["UserRole"] = "Compliance Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var claim = SampleData.Claims.First(c=>c.ClaimId=="CLM-2024-0134");
+}
+@section sidebar { @await Html.PartialAsync("_ComplianceSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Fraud Check</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title"><i class="fa-solid fa-shield-halved text-primary-custom me-2"></i>Fraud Check — CLM-2024-0134</h1><p class="page-desc">Comprehensive fraud analysis for Priya Patel's flood damage claim.</p></div>
+    <div class="d-flex gap-2">
+        <a href="/ComplianceOfficer/ComplianceReport" class="btn btn-primary-custom"><i class="fa-solid fa-file-alt me-1"></i>Generate Report</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="fraud-score-card mb-4" style="border:2px solid #EF4444;">
+            <h6 style="font-weight:700;margin-bottom:20px;"><i class="fa-solid fa-shield-halved text-primary-custom me-2"></i>Fraud Score</h6>
+            <div class="fraud-gauge high mx-auto mb-3"><span class="score">89</span><span class="label">High</span></div>
+            <div style="font-weight:800;color:#DC2626;font-size:1rem;margin-bottom:8px;">HIGH RISK — Immediate Action</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.6;">Score of 89 indicates multiple high-risk fraud indicators detected. Recommend rejection pending investigation.</div>
+        </div>
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-triangle-exclamation" style="color:#EF4444;margin-right:6px;"></i>Risk Indicators Detected</h6>
+            @foreach(var (indicator, severity) in new []{
+                ("Vehicle not found at location","Critical"),
+                ("Multiple claims in 12 months","High"),
+                ("Claim amount near policy limit","High"),
+                ("FIR filed day of claim (suspiciously fast)","Medium"),
+                ("Policy purchased 45 days before claim","Medium"),
+                ("No independent witnesses","Low")
+            }){
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #FEE2E2;">
+                <span style="font-size:0.82rem;">@indicator</span>
+                <span style="font-size:0.72rem;font-weight:700;color:@(severity=="Critical"?"#DC2626":severity=="High"?"#EF4444":severity=="Medium"?"#EAB308":"#9CA3AF");">@severity</span>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-search"></i>Fraud Investigation Checks</div>
+            @foreach(var (check, result, status, color) in new []{
+                ("Document Authenticity Check","All documents appear authentic. FIR stamp matches Dharavi Police Station format.","Passed","#22C55E"),
+                ("Vehicle Location Verification","Survey officer visited reported location. Vehicle NOT found. Neighbors report no flood at this address.","FAILED","#EF4444"),
+                ("Policy History Analysis","Customer purchased policy 45 days before incident. No claims in prior year.","Flag","#EAB308"),
+                ("Weather Data Cross-Reference","India Meteorological Dept. records confirm heavy rainfall in Dharavi on 10 Aug 2024.","Passed","#22C55E"),
+                ("Social Media Verification","No posts from customer about flood incident. Vehicle seen in photo dated 12 Aug (post-incident).","Suspicious","#EF4444"),
+                ("Database Cross-Check","No prior insurance fraud records. First-time flag.","Passed","#22C55E"),
+                ("Workshop Quote Verification","Sharma Motors quote verified. Repair cost (Rs. 5.38L) is within market range.","Passed","#22C55E"),
+                ("Multiple Policy Check","Customer has one active policy. No suspicious pattern of multiple policies.","Passed","#22C55E")
+            }){
+            <div style="border:1px solid @(color=="#EF4444"?"#FECACA":color=="#EAB308"?"#FEF08A":"var(--border-color)");border-radius:8px;padding:12px;margin-bottom:8px;background:@(color=="#EF4444"?"#FEF2F2":color=="#EAB308"?"#FFFBEB":"#F8FAFF");">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <span style="font-weight:700;font-size:0.875rem;">@check</span>
+                    <span style="font-size:0.75rem;font-weight:800;color:@color;border:1px solid @color;padding:2px 8px;border-radius:12px;">@status</span>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">@result</p>
+            </div>
+            }
+        </div>
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-pen"></i>Compliance Officer Decision</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Fraud Score (Auto-Calculated)</label><input type="text" class="form-control form-control-custom" value="89 — High Risk" readonly style="color:#EF4444;font-weight:700;background:#FEF2F2;" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Risk Level Assessment</label><select class="form-select form-control-custom"><option selected>High Risk</option><option>Medium Risk</option><option>Low Risk</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Recommended Action</label><select class="form-select form-control-custom"><option>Approve — Low Risk</option><option>Approve with Monitoring</option><option>Partial Approval</option><option selected>Reject — High Risk</option><option>Refer to Investigation Team</option></select></div>
+                <div class="col-12"><label class="form-label-custom">Compliance Notes</label><textarea class="form-control form-control-custom" rows="3">Vehicle not found at reported location. Social media evidence contradicts claim. Multiple risk indicators detected. Recommend REJECTION — refer for formal investigation. Notify customer within 48 hours per IRDAI guidelines.</textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-lg" style="background:#DC2626;color:white;font-weight:700;border-radius:8px;padding:10px 24px;"><i class="fa-solid fa-ban me-2"></i>Reject — High Risk</button>
+                <a href="/ComplianceOfficer/ComplianceReport" class="btn btn-primary-custom btn-lg"><i class="fa-solid fa-file-alt me-2"></i>Generate Report</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

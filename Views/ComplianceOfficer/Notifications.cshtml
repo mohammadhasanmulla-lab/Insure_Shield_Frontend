@@ -1,0 +1,22 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Notifications";
+    ViewData["Active"] = "Notifications";
+    ViewData["UserName"] = "Anil Desai";
+    ViewData["UserInitials"] = "AD";
+    ViewData["UserRole"] = "Compliance Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_ComplianceSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Notifications</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-bell text-primary-custom me-2"></i>Notifications</h1></div>
+<div class="col-lg-8">
+    @foreach(var n in SampleData.StaffNotifications){
+    <div class="notif-item @(n.IsRead?"":"unread") mb-3">
+        <div class="notif-icon" style="background:@(n.Type=="danger"?"#FEE2E2":"#DBEAFE");color:@(n.Type=="danger"?"#DC2626":"#2563EB");"><i class="fa-solid @n.Icon"></i></div>
+        <div class="notif-content flex-grow-1"><div class="notif-title">@n.Title @if(!n.IsRead){<span class="badge bg-primary ms-1" style="font-size:0.65rem;">New</span>}</div><div class="notif-msg">@n.Message</div><div class="notif-date">@n.Date</div></div>
+    </div>
+    }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

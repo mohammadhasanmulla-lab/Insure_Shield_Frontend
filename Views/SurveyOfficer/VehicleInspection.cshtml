@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Vehicle Inspection";
+    ViewData["Active"] = "VehicleInspection";
+    ViewData["UserName"] = "Suresh Reddy";
+    ViewData["UserInitials"] = "SR";
+    ViewData["UserRole"] = "Survey Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/SurveyOfficer/AssignedClaims">Assigned Claims</a></li><li class="breadcrumb-item active">Vehicle Inspection</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-car-burst text-primary-custom me-2"></i>Vehicle Inspection — CLM-2024-0134</h1><p class="page-desc">Record the physical inspection findings for the Suzuki Swift 2021 flood damage claim.</p></div>
+
+<!-- Step Indicator -->
+<div style="background:white;border-radius:var(--radius);padding:20px 28px;border:1px solid var(--border-color);margin-bottom:24px;">
+    <div class="workflow-progress">
+        <div class="workflow-step active"><div class="step-circle"><i class="fa-solid fa-car"></i></div><div class="step-label">Inspection</div></div>
+        <div class="workflow-step"><div class="step-circle">2</div><div class="step-label">Damage Assessment</div></div>
+        <div class="workflow-step"><div class="step-circle">3</div><div class="step-label">Cost Estimate</div></div>
+        <div class="workflow-step"><div class="step-circle">4</div><div class="step-label">Upload Photos</div></div>
+        <div class="workflow-step"><div class="step-circle">5</div><div class="step-label">Submit Report</div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="form-card mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-info-circle"></i>Vehicle Details (from Policy)</div>
+            <div class="row g-3">
+                <div class="col-md-6"><div class="info-label">Vehicle</div><div class="info-value">Suzuki Swift 2021</div></div>
+                <div class="col-md-6"><div class="info-label">License Plate</div><div class="info-value">XYZ-9012</div></div>
+                <div class="col-md-6"><div class="info-label">Engine No.</div><div class="info-value">G15A-123456</div></div>
+                <div class="col-md-6"><div class="info-label">Chassis No.</div><div class="info-value">MA3FKEB1S00123456</div></div>
+                <div class="col-md-6"><div class="info-label">Color</div><div class="info-value">White</div></div>
+                <div class="col-md-6"><div class="info-label">Market Value</div><div class="info-value">Rs. 28,00,000</div></div>
+            </div>
+        </div>
+        <div class="form-card mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-search"></i>Physical Inspection Findings</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Vehicle Present at Location?</label><select class="form-select form-control-custom"><option>Yes — Found at reported location</option><option>No — Not found</option><option>Alternate location</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Overall Vehicle Condition</label><select class="form-select form-control-custom"><option>Repairable</option><option>Total Loss</option><option>Minor Damage</option><option>Not Found</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">VIN Verification</label><select class="form-select form-control-custom"><option>Matches Registration</option><option>Mismatch Found</option><option>Tampered/Altered</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Odometer Reading</label><input type="text" class="form-control form-control-custom" placeholder="e.g. 42,500 km" /></div>
+                <div class="col-12"><label class="form-label-custom">Location of Inspection</label><input type="text" class="form-control form-control-custom" value="Customer residence, Flat 12, Andheri East Block 14, Mumbai" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Inspection Date & Time</label><input type="datetime-local" class="form-control form-control-custom" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Workshop Representative Present?</label><select class="form-select form-control-custom"><option>Yes</option><option>No</option></select></div>
+            </div>
+        </div>
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-list-check"></i>Damage Checklist</div>
+            <div class="row g-2">
+                @foreach(var part in new []{"Engine/Mechanical","Transmission","Electrical System","Interior/Dashboard","Exterior Body","Windshield/Glass","Tyres","Exhaust System","Fuel System","Brakes"}){
+                <div class="col-md-4">
+                    <div style="border:1px solid var(--border-color);border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px;">
+                        <input type="checkbox" class="form-check-input" @(part.Contains("Engine")||part.Contains("Electrical")||part.Contains("Interior")?"checked":"") />
+                        <span style="font-size:0.82rem;">@part</span>
+                    </div>
+                </div>
+                }
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <a href="/SurveyOfficer/DamageAssessment" class="btn btn-primary-custom">Next: Damage Assessment <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                <a href="/SurveyOfficer/AssignedClaims" class="btn btn-outline-custom">Save Draft</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom mb-4">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-file-alt text-primary-custom me-2"></i>Claim Summary</h6>
+            <div class="info-item mb-2"><div class="info-label">Claim ID</div><div class="info-value">CLM-2024-0134</div></div>
+            <div class="info-item mb-2"><div class="info-label">Customer</div><div class="info-value">Priya Patel</div></div>
+            <div class="info-item mb-2"><div class="info-label">Incident Type</div><div class="info-value"><span class="badge bg-primary-soft" style="color:var(--primary);">Flood Damage</span></div></div>
+            <div class="info-item mb-2"><div class="info-label">Incident Date</div><div class="info-value">10 Aug 2024</div></div>
+            <div class="info-item mb-2"><div class="info-label">Claim Amount</div><div class="info-value" style="color:var(--primary);">Rs. 5,50,000</div></div>
+            <div class="divider"></div>
+            <div style="background:#FFF3E0;border-radius:8px;padding:12px;font-size:0.8rem;"><i class="fa-solid fa-triangle-exclamation text-accent me-1"></i><strong>Note:</strong> Fraud score is currently 89 (High Risk). Complete thorough inspection and document all findings meticulously.</div>
+        </div>
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i>Inspection Tips</h6>
+            <ul style="font-size:0.82rem;color:var(--text-muted);padding-left:18px;line-height:2;">
+                <li>Check for consistent water damage patterns</li>
+                <li>Verify waterline marks inside vehicle</li>
+                <li>Test all electrical components</li>
+                <li>Check engine oil for water contamination</li>
+                <li>Photograph any inconsistencies</li>
+                <li>Compare damage with incident date weather data</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

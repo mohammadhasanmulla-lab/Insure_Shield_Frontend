@@ -1,0 +1,40 @@
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>Shield<em>Insure</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/ClaimsOfficer/Dashboard" class="@(ViewData["Active"]?.ToString()=="Dashboard"?"active":"")">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <div class="sidebar-section-label">Claims</div>
+        <a href="/ClaimsOfficer/NewClaims" class="@(ViewData["Active"]?.ToString()=="NewClaims"?"active":"")">
+            <i class="fa-solid fa-file-circle-plus"></i> New Claims
+            <span class="badge bg-danger">2</span>
+        </a>
+        <div class="sidebar-submenu">
+            <a href="/ClaimsOfficer/RegisteredClaims" class="@(ViewData["Active"]?.ToString()=="RegisteredClaims"?"active":"")">Registered Claims</a>
+            <a href="/ClaimsOfficer/VerifyDocuments" class="@(ViewData["Active"]?.ToString()=="VerifyDocuments"?"active":"")">Verify Documents</a>
+            <a href="/ClaimsOfficer/UnderReview" class="@(ViewData["Active"]?.ToString()=="UnderReview"?"active":"")">Under Review</a>
+            <a href="/ClaimsOfficer/AssignSurveyOfficer" class="@(ViewData["Active"]?.ToString()=="AssignSurveyOfficer"?"active":"")">Assign Survey Officer</a>
+            <a href="/ClaimsOfficer/SurveyReports" class="@(ViewData["Active"]?.ToString()=="SurveyReports"?"active":"")">Survey Reports</a>
+            <a href="/ClaimsOfficer/ComplianceReports" class="@(ViewData["Active"]?.ToString()=="ComplianceReports"?"active":"")">Compliance Reports</a>
+            <a href="/ClaimsOfficer/FinalReview" class="@(ViewData["Active"]?.ToString()=="FinalReview"?"active":"")">Final Review</a>
+            <a href="/ClaimsOfficer/ApprovedClaims" class="@(ViewData["Active"]?.ToString()=="ApprovedClaims"?"active":"")">Approved Claims</a>
+            <a href="/ClaimsOfficer/RejectedClaims" class="@(ViewData["Active"]?.ToString()=="RejectedClaims"?"active":"")">Rejected Claims</a>
+        </div>
+        <a href="/ClaimsOfficer/Reports" class="@(ViewData["Active"]?.ToString()=="Reports"?"active":"")">
+            <i class="fa-solid fa-chart-bar"></i> Reports
+        </a>
+        <a href="/ClaimsOfficer/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
+            <i class="fa-solid fa-bell"></i> Notifications
+            <span class="badge bg-danger">4</span>
+        </a>
+        <a href="/ClaimsOfficer/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
+            <i class="fa-solid fa-circle-user"></i> Profile
+        </a>
+        <div class="divider mx-3"></div>
+        <a href="/Home/Index"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</aside>

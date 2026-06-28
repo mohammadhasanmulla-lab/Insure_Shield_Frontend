@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShieldInsure Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="dashboard-wrapper">
+    @await RenderSectionAsync("sidebar", required: true)
+    <div class="dashboard-main">
+        @await RenderSectionAsync("topbar", required: false)
+        <div class="dashboard-content">
+            @RenderBody()
+        </div>
+        <div class="dashboard-footer">
+            &copy; 2024 ShieldInsure Ltd. All Rights Reserved. &nbsp;|&nbsp; Version 3.2.1 &nbsp;|&nbsp; <a href="#" class="text-primary-custom">Privacy Policy</a> &nbsp;|&nbsp; <a href="#" class="text-primary-custom">Support</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

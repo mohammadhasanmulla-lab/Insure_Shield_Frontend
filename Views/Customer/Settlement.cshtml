@@ -1,0 +1,108 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Settlement Details";
+    ViewData["Active"] = "Settlement";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var settlement = SampleData.Settlements.First();
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Settlement</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title"><i class="fa-solid fa-money-bill-trend-up text-primary-custom me-2"></i>Settlement Details</h1><p class="page-desc">View your complete claim settlement information and payment confirmation.</p></div>
+    <a href="#" class="btn btn-primary-custom"><i class="fa-solid fa-download me-2"></i>Download Receipt</a>
+</div>
+
+<!-- Settlement Success Card -->
+<div style="background:linear-gradient(135deg,#065F46 0%,#059669 100%);border-radius:var(--radius-lg);padding:32px;color:white;margin-bottom:28px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:rgba(255,255,255,0.06);border-radius:50%;"></div>
+    <div class="row align-items-center g-3">
+        <div class="col-md-1 text-center"><div style="width:56px;height:56px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-check fa-xl"></i></div></div>
+        <div class="col-md-5">
+            <div style="font-size:0.75rem;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px;">Settlement Completed</div>
+            <div style="font-size:1.3rem;font-weight:800;font-family:'Poppins',sans-serif;">@settlement.TransactionId</div>
+            <div style="font-size:0.82rem;opacity:0.8;">Claim @settlement.ClaimId • @settlement.SettlementDate</div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div style="font-size:0.75rem;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px;">Amount Transferred</div>
+            <div style="font-size:2rem;font-weight:800;font-family:'Poppins',sans-serif;color:#A7F3D0;">Rs. @settlement.NetPayable.ToString("N0")</div>
+        </div>
+        <div class="col-md-3 text-md-end">
+            <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.2);">
+                <div style="font-size:0.72rem;opacity:0.7;">Payment Method</div>
+                <div style="font-weight:700;">@settlement.PaymentMethod</div>
+                <div style="font-size:0.78rem;opacity:0.8;">@settlement.BankName • @settlement.AccountNumber</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-receipt"></i>Payment Breakdown</div>
+            <table class="table-custom">
+                <tbody>
+                    <tr><td>Claimed Amount</td><td class="text-end" style="font-weight:600;">Rs. @settlement.ClaimAmount.ToString("N0")</td></tr>
+                    <tr><td>Approved Amount (Post-Assessment)</td><td class="text-end" style="font-weight:600;">Rs. @settlement.ApprovedAmount.ToString("N0")</td></tr>
+                    <tr><td style="color:#EF4444;">Less: Deductible (10%)</td><td class="text-end" style="font-weight:600;color:#EF4444;">- Rs. @settlement.Deductible.ToString("N0")</td></tr>
+                    <tr style="background:#F0FDF4;"><td style="font-weight:800;color:#065F46;font-size:1rem;">NET PAYABLE</td><td class="text-end" style="font-weight:800;color:#059669;font-size:1.1rem;">Rs. @settlement.NetPayable.ToString("N0")</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-custom">
+            <div class="form-section-title"><i class="fa-solid fa-info-circle"></i>Settlement Information</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="info-label">Transaction ID</div><div class="info-value" style="font-family:monospace;font-size:0.85rem;">@settlement.TransactionId</div></div>
+                <div class="info-item"><div class="info-label">Claim Reference</div><div class="info-value">@settlement.ClaimId</div></div>
+                <div class="info-item"><div class="info-label">Policy Number</div><div class="info-value">@settlement.PolicyNumber</div></div>
+                <div class="info-item"><div class="info-label">Customer Name</div><div class="info-value">@settlement.CustomerName</div></div>
+                <div class="info-item"><div class="info-label">Bank Name</div><div class="info-value">@settlement.BankName</div></div>
+                <div class="info-item"><div class="info-label">Account Number</div><div class="info-value">@settlement.AccountNumber</div></div>
+                <div class="info-item"><div class="info-label">Settlement Date</div><div class="info-value">@settlement.SettlementDate</div></div>
+                <div class="info-item"><div class="info-label">Payment Status</div><div class="info-value"><span class="status-badge badge-settled">@settlement.Status</span></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card-custom mb-4">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-route text-primary-custom me-2"></i>Claim Journey Summary</h6>
+            <div style="position:relative;padding-left:20px;border-left:2px solid var(--border-color);">
+                @foreach (var (step, date, note, color) in new []{
+                    ("Claim Registered","17 Jun 2024","CLM-2024-0089 submitted by customer","#9CA3AF"),
+                    ("Documents Verified","17 Jun 2024","All docs verified by Claims Officer","#22C55E"),
+                    ("Survey Completed","18 Jun 2024","Inspection done by Suresh Reddy — Rs. 1,75,000","#22C55E"),
+                    ("Compliance Approved","19 Jun 2024","Fraud Score: 18 (Low Risk) — Approved","#22C55E"),
+                    ("Final Approval","19 Jun 2024","Approved by Claims Officer Rajesh Kumar","#22C55E"),
+                    ("Payment Generated","20 Jun 2024","Auto-payment Rs. 1,62,000 initiated","#059669"),
+                    ("Settlement Complete","20 Jun 2024","Transferred to HBL ****3456","#059669")
+                })
+                {
+                <div style="margin-bottom:14px;position:relative;">
+                    <div style="position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:@color;border:2px solid white;box-shadow:0 0 0 2px @color;"></div>
+                    <div style="font-weight:700;font-size:0.82rem;">@step</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">@date</div>
+                    <div style="font-size:0.78rem;margin-top:2px;">@note</div>
+                </div>
+                }
+            </div>
+        </div>
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-star text-accent me-2"></i>How was your experience?</h6>
+            <p style="font-size:0.82rem;color:var(--text-muted);">We'd love your feedback on the claims process.</p>
+            <div class="d-flex gap-2 mb-3">
+                <button class="btn btn-sm" style="border:1px solid var(--border-color);border-radius:8px;font-size:1.2rem;">😃</button>
+                <button class="btn btn-sm" style="border:1px solid var(--border-color);border-radius:8px;font-size:1.2rem;">😊</button>
+                <button class="btn btn-sm" style="border:2px solid var(--primary);border-radius:8px;font-size:1.2rem;">😐</button>
+                <button class="btn btn-sm" style="border:1px solid var(--border-color);border-radius:8px;font-size:1.2rem;">😟</button>
+            </div>
+            <textarea class="form-control form-control-custom" rows="2" placeholder="Tell us more..."></textarea>
+            <button class="btn btn-primary-custom mt-3 w-100">Submit Feedback</button>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,88 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Claim Details";
+    ViewData["Active"] = "ClaimDetails";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var claim = SampleData.Claims.First(c => c.ClaimId == "CLM-2024-0089");
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/Customer/Claims">My Claims</a></li><li class="breadcrumb-item active">@claim.ClaimId</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title">Claim Details — @claim.ClaimId</h1><p class="page-desc">Complete information about your insurance claim and settlement.</p></div>
+    <div class="page-actions">
+        <span class="status-badge badge-settled" style="font-size:0.9rem;padding:8px 16px;">Settled</span>
+        <a href="#" class="btn btn-outline-custom"><i class="fa-solid fa-download me-1"></i>Download Report</a>
+    </div>
+</div>
+
+<!-- Workflow -->
+<div class="card-custom mb-4">
+    <h6 style="font-weight:700;margin-bottom:18px;"><i class="fa-solid fa-route text-primary-custom me-2"></i>Claim Journey</h6>
+    <div class="workflow-progress">
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Registered</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Docs Verified</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Inspection Done</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Compliance OK</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Approved</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Payment Sent</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Settled</div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-file-alt"></i>Claim Information</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="info-label">Claim ID</div><div class="info-value">@claim.ClaimId</div></div>
+                <div class="info-item"><div class="info-label">Policy Number</div><div class="info-value">@claim.PolicyNumber</div></div>
+                <div class="info-item"><div class="info-label">Vehicle</div><div class="info-value">@claim.VehicleModel</div></div>
+                <div class="info-item"><div class="info-label">Incident Type</div><div class="info-value">@claim.IncidentType</div></div>
+                <div class="info-item"><div class="info-label">Incident Date</div><div class="info-value">@claim.IncidentDate</div></div>
+                <div class="info-item"><div class="info-label">Submitted Date</div><div class="info-value">@claim.SubmittedDate</div></div>
+                <div class="info-item"><div class="info-label">Claim Amount</div><div class="info-value" style="color:var(--primary);">Rs. @claim.ClaimAmount.ToString("N0")</div></div>
+                <div class="info-item"><div class="info-label">Settled Amount</div><div class="info-value" style="color:#16A34A;">Rs. @claim.SettledAmount.ToString("N0")</div></div>
+                <div class="info-item"><div class="info-label">Claims Officer</div><div class="info-value">@claim.AssignedOfficer</div></div>
+                <div class="info-item"><div class="info-label">Survey Officer</div><div class="info-value">@claim.SurveyOfficer</div></div>
+                <div class="info-item"><div class="info-label">Fraud Score</div><div class="info-value"><span class="status-badge badge-settled">@claim.FraudScore — @claim.RiskLevel Risk</span></div></div>
+                <div class="info-item"><div class="info-label">Final Status</div><div class="info-value"><span class="status-badge badge-settled">Settled</span></div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="info-label mb-2">Incident Description</div>
+            <p style="font-size:0.875rem;color:var(--text-dark);line-height:1.7;">@claim.Description</p>
+        </div>
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-images"></i>Submitted Documents & Photos</div>
+            <div class="doc-item"><div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div><div><div class="doc-name">Driving_License.pdf</div><div class="doc-size">1.2 MB • Verified</div></div><span class="status-badge badge-settled ms-auto">Verified</span></div>
+            <div class="doc-item"><div class="doc-icon" style="background:#DC2626;"><i class="fa-solid fa-image"></i></div><div><div class="doc-name">damage_rear_01.jpg</div><div class="doc-size">2.4 MB • Verified</div></div><span class="status-badge badge-settled ms-auto">Verified</span></div>
+            <div class="doc-item"><div class="doc-icon" style="background:#DC2626;"><i class="fa-solid fa-image"></i></div><div><div class="doc-name">damage_rear_02.jpg</div><div class="doc-size">3.1 MB • Verified</div></div><span class="status-badge badge-settled ms-auto">Verified</span></div>
+            <div class="doc-item"><div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div><div><div class="doc-name">Vehicle_Registration.pdf</div><div class="doc-size">0.8 MB • Verified</div></div><span class="status-badge badge-settled ms-auto">Verified</span></div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom mb-4" style="border:2px solid #22C55E;">
+            <div style="text-align:center;margin-bottom:16px;"><div style="width:56px;height:56px;background:#DCFCE7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;"><i class="fa-solid fa-check fa-xl" style="color:#16A34A;"></i></div><h6 style="font-weight:800;color:#16A34A;">Claim Settled</h6></div>
+            <div class="divider mt-0"></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.85rem;"><span>Claim Amount</span><span>Rs. 1,85,000</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.85rem;"><span>Approved Amount</span><span>Rs. 1,80,000</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.85rem;"><span>Deductible (10%)</span><span style="color:#EF4444;">- Rs. 18,000</span></div>
+            <div class="divider"></div>
+            <div class="d-flex justify-content-between" style="font-weight:800;font-size:1rem;"><span>Net Settled</span><span style="color:#16A34A;">Rs. 1,62,000</span></div>
+            <div class="divider"></div>
+            <div style="font-size:0.78rem;color:var(--text-muted);"><i class="fa-solid fa-university me-1"></i>SBI Bank • ****3456<br><i class="fa-solid fa-calendar me-1"></i>Settlement Date: 20 Jun 2024<br><i class="fa-solid fa-receipt me-1"></i>TXN: TXN-20240617-4521</div>
+            <a href="/Customer/Settlement" class="btn btn-sm btn-primary-custom w-100 mt-3">View Settlement Receipt</a>
+        </div>
+        <div class="fraud-score-card">
+            <h6 style="font-weight:700;margin-bottom:16px;">Compliance Result</h6>
+            <div class="fraud-gauge low mx-auto mb-3"><span class="score">18</span><span class="label">Low Risk</span></div>
+            <div style="font-weight:700;color:#16A34A;">Low Risk — Approved</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Claim passed all fraud and compliance checks. No suspicious indicators detected.</div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

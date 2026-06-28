@@ -1,0 +1,90 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Assign Survey Officer";
+    ViewData["Active"] = "AssignSurveyOfficer";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var surveyOfficers = SampleData.Staff.Where(s=>s.Role=="Survey Officer").ToList();
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Assign Survey Officer</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-user-plus text-primary-custom me-2"></i>Assign Survey Officer</h1><p class="page-desc">Select and assign a Survey Officer to conduct vehicle inspection for claim CLM-2024-0134.</p></div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-file-alt"></i>Claim Summary</div>
+            <div class="row g-3">
+                <div class="col-6"><div class="info-label">Claim ID</div><div class="info-value">CLM-2024-0134</div></div>
+                <div class="col-6"><div class="info-label">Customer</div><div class="info-value">Priya Patel</div></div>
+                <div class="col-6"><div class="info-label">Vehicle</div><div class="info-value">Suzuki Swift 2021</div></div>
+                <div class="col-6"><div class="info-label">Incident</div><div class="info-value">Flood Damage</div></div>
+                <div class="col-6"><div class="info-label">Incident Location</div><div class="info-value">Dharavi Area, Mumbai</div></div>
+                <div class="col-6"><div class="info-label">Claim Amount</div><div class="info-value" style="color:var(--primary);">Rs. 5,50,000</div></div>
+            </div>
+        </div>
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-users"></i>Available Survey Officers</div>
+            @foreach(var officer in surveyOfficers){
+            <div style="border:@(officer.StaffId=="STF-004"?"2px solid var(--primary)":"1.5px solid var(--border-color)");border-radius:10px;padding:16px;margin-bottom:12px;background:@(officer.StaffId=="STF-004"?"#F0F7FF":"white");cursor:pointer;transition:all 0.2s;">
+                <div class="d-flex align-items-center gap-3">
+                    <input type="radio" name="surveyor" @(officer.StaffId=="STF-004"?"checked":"") class="form-check-input" style="width:18px;height:18px;" />
+                    <div class="user-avatar" style="width:44px;height:44px;">@(officer.FullName.Split(' ').Select(w=>w[0]).Take(2).Aggregate("",(a,b)=>a+b))</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:700;">@officer.FullName</div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);">@officer.StaffId • @officer.Department Dept.</div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);">Experience: 5+ years • Mumbai Zone</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:0.75rem;color:var(--text-muted);">Current Load</div>
+                        <div style="font-weight:700;font-size:0.88rem;color:@(officer.StaffId=="STF-003"?"#EF4444":"#22C55E");">@(officer.StaffId=="STF-003"?"4 Active":"2 Active")</div>
+                        <span class="status-badge badge-active mt-1" style="font-size:0.68rem;">@officer.Status</span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-calendar-check"></i>Inspection Schedule</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Preferred Inspection Date <span class="required-star">*</span></label><input type="date" class="form-control form-control-custom" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Preferred Time Slot</label><select class="form-select form-control-custom"><option>Morning (9 AM – 12 PM)</option><option>Afternoon (1 PM – 4 PM)</option><option>Evening (5 PM – 7 PM)</option></select></div>
+                <div class="col-12"><label class="form-label-custom">Inspection Location Notes</label><textarea class="form-control form-control-custom" rows="2" placeholder="Add specific location details, landmarks, or access instructions...">Vehicle is at customer's residence: Flat 12, Andheri East, Block 14, Mumbai.</textarea></div>
+                <div class="col-12"><label class="form-label-custom">Special Instructions for Survey Officer</label><textarea class="form-control form-control-custom" rows="2" placeholder="Any specific areas to focus on...">Focus on engine compartment flood damage, interior water line marks, and electrical systems. Cross-check VIN with registration document.</textarea></div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-primary-custom btn-lg"><i class="fa-solid fa-user-check me-2"></i>Assign Survey Officer</button>
+                <a href="/ClaimsOfficer/Dashboard" class="btn btn-outline-custom btn-lg">Cancel</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i>Assignment Guidelines</h6>
+            <ul style="font-size:0.82rem;color:var(--text-muted);padding-left:18px;line-height:2.1;">
+                <li>Assign survey within 24 hours of document verification</li>
+                <li>Choose officer with lowest current workload</li>
+                <li>Match officer zone with incident location</li>
+                <li>Provide clear vehicle access instructions</li>
+                <li>Survey must be completed within 48 hours of assignment</li>
+                <li>Officer must upload photographic evidence</li>
+            </ul>
+            <div class="divider"></div>
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-chart-bar text-primary-custom me-2"></i>Officer Workload Summary</h6>
+            @foreach(var o in surveyOfficers){
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:0.85rem;">
+                <span>@o.FullName</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <div style="width:60px;height:6px;background:#E2E8F0;border-radius:3px;overflow:hidden;"><div style="height:100%;background:@(o.StaffId=="STF-003"?"#EF4444":"var(--primary)");width:@(o.StaffId=="STF-003"?"80%":"40%");border-radius:3px;"></div></div>
+                    <span style="font-weight:700;color:@(o.StaffId=="STF-003"?"#EF4444":"var(--primary)");">@(o.StaffId=="STF-003"?"4":"2")</span>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,40 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Notifications";
+    ViewData["Active"] = "Notifications";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Notifications</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-bell text-primary-custom me-2"></i>Notifications</h1><p class="page-desc">System alerts and claim activity notifications.</p></div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        @foreach(var n in SampleData.StaffNotifications){
+        <div class="notif-item @(n.IsRead?"":"unread") mb-3">
+            <div class="notif-icon" style="background:@(n.Type=="danger"?"#FEE2E2":n.Type=="success"?"#DCFCE7":"#DBEAFE");color:@(n.Type=="danger"?"#DC2626":n.Type=="success"?"#16A34A":"#2563EB");">
+                <i class="fa-solid @n.Icon"></i>
+            </div>
+            <div class="notif-content flex-grow-1">
+                <div class="notif-title">@n.Title @if(!n.IsRead){<span class="badge bg-primary ms-1" style="font-size:0.65rem;">New</span>}</div>
+                <div class="notif-msg">@n.Message</div>
+                <div class="notif-date"><i class="fa-solid fa-clock me-1"></i>@n.Date</div>
+            </div>
+        </div>
+        }
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;">Summary</h6>
+            <div class="d-flex justify-content-between py-2 border-bottom"><span style="font-size:0.875rem;">Total</span><span style="font-weight:700;">@SampleData.StaffNotifications.Count</span></div>
+            <div class="d-flex justify-content-between py-2 border-bottom"><span style="font-size:0.875rem;">Unread</span><span style="font-weight:700;color:var(--primary);">@SampleData.StaffNotifications.Count(n=>!n.IsRead)</span></div>
+            <div class="d-flex justify-content-between py-2"><span style="font-size:0.875rem;">High Priority</span><span style="font-weight:700;color:#EF4444;">1</span></div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

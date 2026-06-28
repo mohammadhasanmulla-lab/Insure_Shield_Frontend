@@ -1,0 +1,46 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Customer Management";
+    ViewData["Active"] = "Customers";
+    ViewData["UserName"] = "Anita Kapoor";
+    ViewData["UserInitials"] = "AK";
+    ViewData["UserRole"] = "Administrator";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_AdminSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Customers</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title"><i class="fa-solid fa-users text-primary-custom me-2"></i>Customer Management</h1><p class="page-desc">View and manage all registered customers. Total: @SampleData.Customers.Count customers.</p></div>
+    <a href="#" class="btn btn-accent"><i class="fa-solid fa-user-plus me-2"></i>Add Customer</a>
+</div>
+<div class="table-wrapper">
+    <div class="table-header">
+        <span class="table-title">Customer Register</span>
+        <div class="d-flex gap-2">
+            <input type="text" class="form-control" style="width:200px;border-radius:8px;font-size:0.85rem;" placeholder="Search customers..." />
+            <button class="btn btn-sm btn-outline-custom"><i class="fa-solid fa-download me-1"></i>Export</button>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>ID</th><th>Customer Name</th><th>Aadhaar/PAN</th><th>Contact</th><th>Policies</th><th>Claims</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+                @foreach(var c in SampleData.Customers){
+                <tr>
+                    <td style="font-weight:600;">@c.CustomerId</td>
+                    <td><div style="font-weight:600;">@c.FullName</div><div class="text-muted">@c.Email</div></td>
+                    <td style="font-size:0.82rem;font-family:monospace;">@c.NIC</td>
+                    <td style="font-size:0.82rem;">@c.Phone</td>
+                    <td><span class="badge bg-primary-soft" style="color:var(--primary);font-weight:700;">@c.TotalPolicies</span></td>
+                    <td><span class="badge" style="background:#FFF3E0;color:#FF6F00;font-weight:700;">@c.TotalClaims</span></td>
+                    <td style="font-size:0.82rem;">@c.JoinDate</td>
+                    <td>@if(c.Status=="Active"){<span class="status-badge badge-active">@c.Status</span>}else{<span class="status-badge badge-rejected">@c.Status</span>}</td>
+                    <td><a href="#" class="btn btn-sm btn-primary-custom">View</a></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

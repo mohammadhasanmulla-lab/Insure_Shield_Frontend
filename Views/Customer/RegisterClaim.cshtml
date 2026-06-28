@@ -1,0 +1,96 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Register a Claim";
+    ViewData["Active"] = "RegisterClaim";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/Customer/Claims">My Claims</a></li><li class="breadcrumb-item active">Register Claim</li></ol></nav>
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-file-circle-plus text-accent me-2"></i>Register a New Claim</h1>
+    <p class="page-desc">Provide accurate incident details to ensure fast and smooth processing of your claim.</p>
+</div>
+
+<!-- STEPS INDICATOR -->
+<div style="background:white;border-radius:var(--radius);padding:20px 28px;box-shadow:var(--shadow-sm);border:1px solid var(--border-color);margin-bottom:24px;">
+    <div class="workflow-progress">
+        <div class="workflow-step active"><div class="step-circle"><i class="fa-solid fa-file-pen"></i></div><div class="step-label">Claim Details</div></div>
+        <div class="workflow-step"><div class="step-circle">2</div><div class="step-label">Upload Documents</div></div>
+        <div class="workflow-step"><div class="step-circle">3</div><div class="step-label">Review & Submit</div></div>
+        <div class="workflow-step"><div class="step-circle">4</div><div class="step-label">Confirmation</div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="form-card mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-file-shield"></i>Select Policy</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div style="border:2px solid var(--primary);border-radius:10px;padding:14px;background:#F0F7FF;">
+                        <div class="d-flex align-items-center gap-2"><input type="radio" name="policy" checked class="form-check-input" style="width:16px;height:16px;"/><div><div style="font-weight:700;font-size:0.88rem;">POL-2024-001</div><div style="font-size:0.78rem;color:var(--text-muted);">Toyota Corolla 2022 • ABC-1234</div><div style="font-size:0.78rem;color:var(--text-muted);">Comprehensive Car • Active</div></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="border:1.5px solid var(--border-color);border-radius:10px;padding:14px;">
+                        <div class="d-flex align-items-center gap-2"><input type="radio" name="policy" class="form-check-input" style="width:16px;height:16px;"/><div><div style="font-weight:700;font-size:0.88rem;">POL-2024-002</div><div style="font-size:0.78rem;color:var(--text-muted);">Honda CB150 2023 • MBK-5678</div><div style="font-size:0.78rem;color:var(--text-muted);">Comprehensive Motorcycle • Active</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-card mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-car-burst"></i>Incident Details</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Incident Type <span class="required-star">*</span></label><select class="form-select form-control-custom"><option>Collision / Accident</option><option>Theft</option><option>Fire Damage</option><option>Flood / Water Damage</option><option>Windshield Damage</option><option>Vandalism</option><option>Natural Disaster</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Date of Incident <span class="required-star">*</span></label><input type="date" class="form-control form-control-custom" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Time of Incident</label><input type="time" class="form-control form-control-custom" /></div>
+                <div class="col-md-6"><label class="form-label-custom">City <span class="required-star">*</span></label><select class="form-select form-control-custom"><option>Mumbai</option><option>Pune</option><option>New Delhi</option><option>Rawalpindi</option><option>Faisalabad</option></select></div>
+                <div class="col-12"><label class="form-label-custom">Exact Location of Incident <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" placeholder="e.g. Near Dwarka Phase 4, Dharavi Road, Mumbai" /></div>
+                <div class="col-12"><label class="form-label-custom">Incident Description <span class="required-star">*</span></label><textarea class="form-control form-control-custom" rows="4" placeholder="Provide a detailed description of the incident, damage, and circumstances...">Rear-end collision at Marine Drive near Nursery stop. A vehicle coming from behind failed to brake and collided with my car. Significant damage to the rear bumper, trunk lid, and tail lights. No injuries reported.</textarea></div>
+                <div class="col-md-6"><label class="form-label-custom">Estimated Damage (Rs.)</label><input type="text" class="form-control form-control-custom" placeholder="Your estimate of repair cost" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Was FIR Filed?</label><select class="form-select form-control-custom"><option>No (Minor Accident)</option><option>Yes — FIR No. ____</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Were There Witnesses?</label><select class="form-select form-control-custom"><option>No</option><option>Yes</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Third Party Involved?</label><select class="form-select form-control-custom"><option>No</option><option>Yes</option></select></div>
+            </div>
+        </div>
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-image"></i>Damage Photos (Required)</div>
+            <div class="upload-zone">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h6>Drag & drop damage photos here</h6>
+                <p>or click to browse files • JPG, PNG, PDF accepted • Max 10MB each</p>
+                <button class="btn btn-primary-custom mt-2 btn-sm px-4">Browse Files</button>
+            </div>
+            <div class="mt-3">
+                <div class="doc-item"><div class="doc-icon" style="background:#EF4444;"><i class="fa-solid fa-image"></i></div><div><div class="doc-name">damage_front.jpg</div><div class="doc-size">2.4 MB • Uploaded</div></div><span class="doc-status status-badge badge-active">Uploaded</span></div>
+                <div class="doc-item"><div class="doc-icon" style="background:#EF4444;"><i class="fa-solid fa-image"></i></div><div><div class="doc-name">damage_rear.jpg</div><div class="doc-size">3.1 MB • Uploaded</div></div><span class="doc-status status-badge badge-active">Uploaded</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom mb-4" style="position:sticky;top:80px;">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i>What Happens Next?</h6>
+            <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.8;">
+                <div class="d-flex gap-2 mb-2"><span style="color:var(--primary);font-weight:700;">1.</span><span>Your claim is registered and assigned a unique Claim ID.</span></div>
+                <div class="d-flex gap-2 mb-2"><span style="color:var(--primary);font-weight:700;">2.</span><span>A Claims Officer verifies your documents within 24 hours.</span></div>
+                <div class="d-flex gap-2 mb-2"><span style="color:var(--primary);font-weight:700;">3.</span><span>A Survey Officer is dispatched for vehicle inspection.</span></div>
+                <div class="d-flex gap-2 mb-2"><span style="color:var(--primary);font-weight:700;">4.</span><span>Compliance review and fraud check is conducted.</span></div>
+                <div class="d-flex gap-2"><span style="color:var(--accent);font-weight:700;">5.</span><span>Final approval and automatic settlement payment.</span></div>
+            </div>
+            <div class="divider"></div>
+            <div style="background:#FFF3E0;border-radius:8px;padding:12px;font-size:0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation text-accent me-1"></i><strong>Important:</strong> Claims must be registered within 48 hours of the incident. Late registration may affect settlement eligibility.
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-accent w-100 btn-lg mb-2"><i class="fa-solid fa-paper-plane me-2"></i>Submit Claim</button>
+                <a href="/Customer/Claims" class="btn btn-outline-custom w-100">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

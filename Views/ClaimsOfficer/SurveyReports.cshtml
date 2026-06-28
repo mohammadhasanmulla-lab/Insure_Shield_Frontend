@@ -1,0 +1,39 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Survey Reports";
+    ViewData["Active"] = "SurveyReports";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Survey Reports</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-clipboard-list text-primary-custom me-2"></i>Survey Reports</h1><p class="page-desc">Review vehicle inspection reports submitted by Survey Officers.</p></div>
+
+<div class="row g-4">
+    @foreach(var r in SampleData.SurveyReports){
+    <div class="col-lg-6">
+        <div class="card-custom">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div><div style="font-weight:800;font-family:'Poppins',sans-serif;">@r.ReportId</div><div style="font-size:0.78rem;color:var(--text-muted);">Claim: @r.ClaimId • @r.InspectionDate</div></div>
+                <span class="status-badge badge-approved">@r.Status</span>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-6"><div class="info-label">Survey Officer</div><div class="info-value" style="font-size:0.85rem;">@r.SurveyOfficer</div></div>
+                <div class="col-6"><div class="info-label">Condition</div><div class="info-value" style="font-size:0.85rem;">@r.VehicleCondition</div></div>
+                <div class="col-6"><div class="info-label">Damage Level</div><div class="info-value" style="font-size:0.85rem;"><span class="badge" style="background:#FEF9C3;color:#854D0E;">@r.DamageLevel</span></div></div>
+                <div class="col-6"><div class="info-label">Repair Estimate</div><div class="info-value" style="font-size:0.85rem;color:var(--accent);font-weight:700;">Rs. @r.EstimatedRepairCost.ToString("N0")</div></div>
+            </div>
+            <div style="background:#F0F7FF;border-radius:8px;padding:10px;border-left:3px solid var(--primary);font-size:0.82rem;margin-bottom:14px;">@r.Recommendation</div>
+            <div class="d-flex gap-2">
+                <a href="/ClaimsOfficer/FinalReview" class="btn btn-sm btn-primary-custom">Review for Final Approval</a>
+                <button class="btn btn-sm btn-outline-custom">Download</button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

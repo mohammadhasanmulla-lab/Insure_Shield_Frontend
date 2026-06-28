@@ -1,0 +1,42 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Compliance Reports";
+    ViewData["Active"] = "ComplianceReports";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Compliance Reports</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-shield-halved text-primary-custom me-2"></i>Compliance Reports</h1><p class="page-desc">Review compliance officer reports with fraud scores and risk analysis for each claim.</p></div>
+
+<div class="table-wrapper">
+    <div class="table-header"><span class="table-title">Compliance Results by Claim</span></div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>Claim ID</th><th>Customer</th><th>Compliance Officer</th><th>Fraud Score</th><th>Risk Level</th><th>Recommendation</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+                @foreach(var c in SampleData.Claims){
+                <tr>
+                    <td><strong>@c.ClaimId</strong></td>
+                    <td>@c.CustomerName</td>
+                    <td>Anil Desai</td>
+                    <td>
+                        @if(c.FraudScore<=30){<span class="status-badge badge-settled">@c.FraudScore</span>}
+                        else if(c.FraudScore<=65){<span class="status-badge badge-review">@c.FraudScore</span>}
+                        else{<span class="status-badge badge-rejected">@c.FraudScore</span>}
+                    </td>
+                    <td>@c.RiskLevel Risk</td>
+                    <td style="font-size:0.82rem;">@(c.FraudScore>65?"Reject — High Risk":c.FraudScore>30?"Further Review Required":"Approve")</td>
+                    <td>@if(c.Status=="Settled"||c.Status=="Approved"){<span class="status-badge badge-settled">Approved</span>}else if(c.Status=="Rejected"){<span class="status-badge badge-rejected">Rejected</span>}else{<span class="status-badge badge-review">Pending</span>}</td>
+                    <td><a href="/ClaimsOfficer/FinalReview" class="btn btn-sm btn-primary-custom">Final Review</a></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

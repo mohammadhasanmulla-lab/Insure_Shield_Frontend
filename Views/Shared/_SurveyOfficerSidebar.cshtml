@@ -1,0 +1,38 @@
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>Shield<em>Insure</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/SurveyOfficer/Dashboard" class="@(ViewData["Active"]?.ToString()=="Dashboard"?"active":"")">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <div class="sidebar-section-label">Assigned Claims</div>
+        <a href="/SurveyOfficer/AssignedClaims" class="@(ViewData["Active"]?.ToString()=="AssignedClaims"?"active":"")">
+            <i class="fa-solid fa-clipboard-list"></i> Assigned Claims
+            <span class="badge bg-warning text-dark">3</span>
+        </a>
+        <div class="sidebar-submenu">
+            <a href="/SurveyOfficer/ClaimDetails" class="@(ViewData["Active"]?.ToString()=="ClaimDetails"?"active":"")">Claim Details</a>
+            <a href="/SurveyOfficer/VehicleInspection" class="@(ViewData["Active"]?.ToString()=="VehicleInspection"?"active":"")">Vehicle Inspection</a>
+            <a href="/SurveyOfficer/DamageAssessment" class="@(ViewData["Active"]?.ToString()=="DamageAssessment"?"active":"")">Damage Assessment</a>
+            <a href="/SurveyOfficer/EstimateRepairCost" class="@(ViewData["Active"]?.ToString()=="EstimateRepairCost"?"active":"")">Estimate Repair Cost</a>
+            <a href="/SurveyOfficer/UploadPhotos" class="@(ViewData["Active"]?.ToString()=="UploadPhotos"?"active":"")">Upload Photos</a>
+            <a href="/SurveyOfficer/AssessmentReport" class="@(ViewData["Active"]?.ToString()=="AssessmentReport"?"active":"")">Assessment Report</a>
+            <a href="/SurveyOfficer/SubmitAssessment" class="@(ViewData["Active"]?.ToString()=="SubmitAssessment"?"active":"")">Submit Assessment</a>
+        </div>
+        <a href="/SurveyOfficer/Reports" class="@(ViewData["Active"]?.ToString()=="Reports"?"active":"")">
+            <i class="fa-solid fa-chart-bar"></i> Reports
+        </a>
+        <a href="/SurveyOfficer/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
+            <i class="fa-solid fa-bell"></i> Notifications
+            <span class="badge bg-danger">2</span>
+        </a>
+        <a href="/SurveyOfficer/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
+            <i class="fa-solid fa-circle-user"></i> Profile
+        </a>
+        <div class="divider mx-3"></div>
+        <a href="/Home/Index"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</aside>

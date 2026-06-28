@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "Buy Motorcycle Insurance";
+    ViewData["Active"] = "Policies";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/Customer/Policies">Policies</a></li><li class="breadcrumb-item active">Buy Motorcycle Insurance</li></ol></nav>
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-motorcycle text-primary-custom me-2"></i>Comprehensive Motorcycle Insurance</h1>
+    <p class="page-desc">Affordable, comprehensive coverage for your motorcycle with instant policy issuance.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="form-card mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-motorcycle"></i>Motorcycle Information</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Motorcycle Make <span class="required-star">*</span></label><select class="form-select form-control-custom"><option>Honda</option><option>Yamaha</option><option>Suzuki</option><option>Kawasaki</option><option>Road Prince</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Model <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" placeholder="e.g. CB150, YBR125" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Year of Manufacture <span class="required-star">*</span></label><select class="form-select form-control-custom"><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Engine Capacity <span class="required-star">*</span></label><select class="form-select form-control-custom"><option>Up to 70cc</option><option>70–125cc</option><option>125–200cc</option><option>200–400cc</option><option>400cc+</option></select></div>
+                <div class="col-md-6"><label class="form-label-custom">Registration Number <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" placeholder="e.g. MBK-5678" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Market Value (Rs.) <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" placeholder="e.g. 280,000" /></div>
+            </div>
+        </div>
+        <div class="form-card mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-shield-halved"></i>Coverage Plan</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div id="moto-plan-comprehensive" style="border:2px solid var(--primary);border-radius:10px;padding:16px;background:#F0F7FF;cursor:pointer;" onclick="selectMotoPlan('comprehensive')">
+                        <div class="d-flex align-items-center gap-2 mb-2"><input type="radio" name="moto-cov" id="moto-radio-comp" checked class="form-check-input" style="width:18px;height:18px;" /><strong>Comprehensive Plan</strong><span class="badge bg-primary ms-auto">Recommended</span></div>
+                        <div style="font-size:0.82rem;color:var(--text-muted);">Full coverage including theft, accident, fire, flood & personal accident</div>
+                        <div style="font-size:1rem;font-weight:800;color:var(--primary);margin-top:8px;">Rs. 7,200/year</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div id="moto-plan-thirdparty" style="border:1.5px solid var(--border-color);border-radius:10px;padding:16px;cursor:pointer;" onclick="selectMotoPlan('thirdparty')">
+                        <div class="d-flex align-items-center gap-2 mb-2"><input type="radio" name="moto-cov" id="moto-radio-third" class="form-check-input" style="width:18px;height:18px;" /><strong>Third Party Only</strong></div>
+                        <div style="font-size:0.82rem;color:var(--text-muted);">Minimum legal coverage – third party damage and injury</div>
+                        <div style="font-size:1rem;font-weight:800;color:var(--text-dark);margin-top:8px;">Rs. 2,500/year</div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div style="background:#F8FAFF;border-radius:10px;padding:16px;border:1px solid var(--border-color);">
+                        <div style="font-weight:700;font-size:0.88rem;margin-bottom:12px;"><i class="fa-solid fa-list-check text-primary-custom me-1"></i>Comprehensive Plan Includes:</div>
+                        <div class="row g-2">
+                            <div class="col-md-6"><div class="d-flex gap-2" style="font-size:0.82rem;"><i class="fa-solid fa-check text-success"></i>Accidental Damage</div></div>
+                            <div class="col-md-6"><div class="d-flex gap-2" style="font-size:0.82rem;"><i class="fa-solid fa-check text-success"></i>Theft & Total Loss</div></div>
+                            <div class="col-md-6"><div class="d-flex gap-2" style="font-size:0.82rem;"><i class="fa-solid fa-check text-success"></i>Fire & Natural Disaster</div></div>
+                            <div class="col-md-6"><div class="d-flex gap-2" style="font-size:0.82rem;"><i class="fa-solid fa-check text-success"></i>Third Party Liability</div></div>
+                            <div class="col-md-6"><div class="d-flex gap-2" style="font-size:0.82rem;"><i class="fa-solid fa-check text-success"></i>Rider Personal Accident</div></div>
+                            <div class="col-md-6"><div class="d-flex gap-2" style="font-size:0.82rem;"><i class="fa-solid fa-check text-success"></i>Roadside Assistance</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-user"></i>Owner Information</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">Full Name <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" value="Arjun Sharma" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Aadhaar / PAN Number <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" value="MHSH001234A" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Phone <span class="required-star">*</span></label><input type="text" class="form-control form-control-custom" value="+91-98201-23456" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Email <span class="required-star">*</span></label><input type="email" class="form-control form-control-custom" value="arjun.sharma@email.com" /></div>
+                <div class="col-md-6"><label class="form-label-custom">Driving License No.</label><input type="text" class="form-control form-control-custom" placeholder="License number" /></div>
+                <div class="col-md-6"><label class="form-label-custom">License Expiry</label><input type="text" class="form-control form-control-custom" placeholder="MM/YYYY" /></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom" style="position:sticky;top:80px;">
+            <h6 style="font-weight:700;margin-bottom:18px;"><i class="fa-solid fa-calculator text-primary-custom me-2"></i>Premium Summary</h6>
+            <div class="divider mt-0"></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>Base Premium</span><span>Rs. 7,200</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>Personal Accident Rider</span><span>Rs. 600</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>Stamp Duty</span><span>Rs. 200</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>FED (16%)</span><span>Rs. 1,152</span></div>
+            <div class="divider"></div>
+            <div class="d-flex justify-content-between mb-4" style="font-weight:800;font-size:1.05rem;"><span>Total Payable</span><span style="color:var(--primary);">Rs. 9,152</span></div>
+            <div style="background:#F0F7FF;border-radius:8px;padding:12px;margin-bottom:16px;font-size:0.8rem;color:var(--text-muted);">
+                <i class="fa-solid fa-calendar text-primary-custom me-1"></i><strong>Policy Period:</strong><br>15 Feb 2025 – 14 Feb 2026<br><br>
+                <i class="fa-solid fa-umbrella text-primary-custom me-1"></i><strong>Sum Insured:</strong> Rs. 8,00,000
+            </div>
+            <button class="btn btn-accent w-100 btn-lg mb-2"><i class="fa-solid fa-credit-card me-2"></i>Proceed to Payment</button>
+            <a href="/Customer/Policies" class="btn btn-outline-custom w-100">Cancel</a>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+function selectMotoPlan(plan) {
+    var comp = document.getElementById('moto-plan-comprehensive');
+    var third = document.getElementById('moto-plan-thirdparty');
+    var radioComp = document.getElementById('moto-radio-comp');
+    var radioThird = document.getElementById('moto-radio-third');
+    if (plan === 'comprehensive') {
+        comp.style.border = '2px solid var(--primary)';
+        comp.style.background = '#F0F7FF';
+        third.style.border = '1.5px solid var(--border-color)';
+        third.style.background = '';
+        radioComp.checked = true; radioThird.checked = false;
+    } else {
+        third.style.border = '2px solid var(--primary)';
+        third.style.background = '#F0F7FF';
+        comp.style.border = '1.5px solid var(--border-color)';
+        comp.style.background = '';
+        radioThird.checked = true; radioComp.checked = false;
+    }
+}
+</script>

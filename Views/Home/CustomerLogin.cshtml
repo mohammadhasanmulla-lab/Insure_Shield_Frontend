@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Customer Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section navbar { @await Html.PartialAsync("_PublicNavbar") }
+
+<div style="min-height:100vh;background:var(--bg-light);display:flex;align-items:center;padding:60px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="row g-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="col-lg-5 d-none d-lg-flex" style="background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);padding:48px;flex-direction:column;justify-content:space-between;">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <div class="brand-logo"><i class="fa-solid fa-shield-halved" style="color:var(--primary);font-size:18px;"></i></div>
+                                <span class="brand-name" style="color:white;">Shield<span style="color:#FFD54F;">Insure</span></span>
+                            </div>
+                            <h2 style="color:white;font-family:'Poppins',sans-serif;font-weight:800;margin-bottom:16px;">Your Insurance,<br>Your Control.</h2>
+                            <p style="color:rgba(255,255,255,0.75);font-size:0.9rem;line-height:1.7;">Access your complete insurance profile, manage policies, file and track claims, and view settlement details — all in one secure portal.</p>
+                        </div>
+                        <div>
+                            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.15);">
+                                <div class="d-flex align-items-center gap-2 mb-1"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Real-time claim tracking</span></div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.15);">
+                                <div class="d-flex align-items-center gap-2 mb-1"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Instant document upload</span></div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.15);">
+                                <div class="d-flex align-items-center gap-2 mb-1"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Settlement history & receipts</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7" style="background:white;padding:48px;">
+                        <a href="/Home/LoginSelection" style="color:var(--text-muted);font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:28px;"><i class="fa-solid fa-arrow-left"></i> Back to Login Selection</a>
+                        <h3 style="font-weight:800;margin-bottom:6px;font-family:'Poppins',sans-serif;">Customer Login</h3>
+                        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:32px;">Sign in with your registered credentials to access your account.</p>
+                        <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px 16px;margin-bottom:24px;">
+                            <p style="margin:0;font-size:0.8rem;color:#1D4ED8;"><i class="fa-solid fa-circle-info me-2"></i><strong>Demo Credentials:</strong> Username: <code>arjun.sharma</code> &nbsp;|&nbsp; Password: <code>cust@123</code></p>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label-custom">Username / Email <span class="required-star">*</span></label>
+                            <div style="position:relative;">
+                                <i class="fa-solid fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
+                                <input type="text" class="form-control form-control-custom" value="arjun.sharma" style="padding-left:40px;" placeholder="Enter username or email" />
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label-custom">Password <span class="required-star">*</span></label>
+                            <div style="position:relative;">
+                                <i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
+                                <input type="password" class="form-control form-control-custom" value="cust@123" style="padding-left:40px;" placeholder="Enter password" />
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check" style="margin:0;"><input class="form-check-input" type="checkbox" id="rememberMe" checked /><label class="form-check-label" for="rememberMe" style="font-size:0.85rem;">Remember me</label></div>
+                            <a href="#" style="font-size:0.85rem;color:var(--primary);">Forgot password?</a>
+                        </div>
+                        <a href="/Customer/Dashboard" class="btn btn-primary-custom w-100 btn-lg mb-3"><i class="fa-solid fa-right-to-bracket me-2"></i>Sign In to Portal</a>
+                        <p style="text-align:center;font-size:0.82rem;color:var(--text-muted);">New customer? <a href="/Home/Register" style="color:var(--primary);font-weight:600;">Create an Account</a></p>
+                        <div style="text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--border-color);">
+                            <p style="font-size:0.78rem;color:var(--text-muted);margin:0;"><i class="fa-solid fa-lock me-1"></i>Secured with 256-bit SSL Encryption</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section footer { @await Html.PartialAsync("_PublicFooter") }
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

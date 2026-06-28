@@ -1,0 +1,45 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Claims Management";
+    ViewData["Active"] = "Claims";
+    ViewData["UserName"] = "Anita Kapoor";
+    ViewData["UserInitials"] = "AK";
+    ViewData["UserRole"] = "Administrator";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_AdminSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Claims</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-folder-open text-primary-custom me-2"></i>Claims Management</h1><p class="page-desc">Full admin view of all claims in the system.</p></div>
+<div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="stat-card" style="border-left-color:#1565C0;padding:14px;"><div class="stat-label">Total</div><div class="stat-value" style="font-size:1.5rem;">@SampleData.Claims.Count</div></div></div>
+    <div class="col-md-2"><div class="stat-card" style="border-left-color:#22C55E;padding:14px;"><div class="stat-label">Settled</div><div class="stat-value" style="font-size:1.5rem;">@SampleData.Claims.Count(c=>c.Status=="Settled")</div></div></div>
+    <div class="col-md-2"><div class="stat-card" style="border-left-color:#2563EB;padding:14px;"><div class="stat-label">Approved</div><div class="stat-value" style="font-size:1.5rem;">@SampleData.Claims.Count(c=>c.Status=="Approved")</div></div></div>
+    <div class="col-md-2"><div class="stat-card" style="border-left-color:#EAB308;padding:14px;"><div class="stat-label">Under Review</div><div class="stat-value" style="font-size:1.5rem;">@SampleData.Claims.Count(c=>c.Status=="Under Review")</div></div></div>
+    <div class="col-md-2"><div class="stat-card" style="border-left-color:#0EA5E9;padding:14px;"><div class="stat-label">Compliance</div><div class="stat-value" style="font-size:1.5rem;">@SampleData.Claims.Count(c=>c.Status=="Compliance Review")</div></div></div>
+    <div class="col-md-2"><div class="stat-card" style="border-left-color:#EF4444;padding:14px;"><div class="stat-label">Rejected</div><div class="stat-value" style="font-size:1.5rem;">@SampleData.Claims.Count(c=>c.Status=="Rejected")</div></div></div>
+</div>
+<div class="table-wrapper">
+    <div class="table-header"><span class="table-title">All Claims</span><button class="btn btn-sm btn-outline-custom"><i class="fa-solid fa-download me-1"></i>Export</button></div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>Claim ID</th><th>Customer</th><th>Vehicle</th><th>Incident</th><th>Amount</th><th>Settled Amt</th><th>Fraud Score</th><th>Claims Officer</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach(var c in SampleData.Claims){
+                <tr>
+                    <td><strong>@c.ClaimId</strong><div class="text-muted">@c.SubmittedDate</div></td>
+                    <td>@c.CustomerName</td>
+                    <td>@c.VehicleModel<div class="text-muted">@c.PolicyNumber</div></td>
+                    <td>@c.IncidentType<div class="text-muted">@c.IncidentDate</div></td>
+                    <td>Rs. @c.ClaimAmount.ToString("N0")</td>
+                    <td style="color:@(c.SettledAmount>0?"#16A34A":"var(--text-muted)");">@(c.SettledAmount>0?"Rs. "+c.SettledAmount.ToString("N0"):"—")</td>
+                    <td>@if(c.FraudScore<=30){<span class="status-badge badge-settled" style="font-size:0.7rem;">@c.FraudScore</span>}else if(c.FraudScore<=65){<span class="status-badge badge-review" style="font-size:0.7rem;">@c.FraudScore</span>}else{<span class="status-badge badge-rejected" style="font-size:0.7rem;">@c.FraudScore</span>}</td>
+                    <td style="font-size:0.82rem;">@c.AssignedOfficer</td>
+                    <td>@if(c.Status=="Settled"){<span class="status-badge badge-settled">@c.Status</span>}else if(c.Status=="Approved"){<span class="status-badge badge-approved">@c.Status</span>}else if(c.Status=="Under Review"){<span class="status-badge badge-review">@c.Status</span>}else if(c.Status=="Rejected"){<span class="status-badge badge-rejected">@c.Status</span>}else{<span class="status-badge badge-compliance">@c.Status</span>}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

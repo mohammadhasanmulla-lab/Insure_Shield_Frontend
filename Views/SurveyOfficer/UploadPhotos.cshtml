@@ -1,0 +1,98 @@
+@{
+    ViewData["Title"] = "Upload Inspection Photos";
+    ViewData["Active"] = "UploadPhotos";
+    ViewData["UserName"] = "Suresh Reddy";
+    ViewData["UserInitials"] = "SR";
+    ViewData["UserRole"] = "Survey Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Upload Photos</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-camera text-primary-custom me-2"></i>Upload Inspection Photos — CLM-2024-0134</h1><p class="page-desc">Upload clear photographic evidence of all damage for the assessment report.</p></div>
+
+<div style="background:white;border-radius:var(--radius);padding:20px 28px;border:1px solid var(--border-color);margin-bottom:24px;">
+    <div class="workflow-progress">
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Inspection</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Assessment</div></div>
+        <div class="workflow-step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div><div class="step-label">Cost Estimate</div></div>
+        <div class="workflow-step active"><div class="step-circle"><i class="fa-solid fa-camera"></i></div><div class="step-label">Upload Photos</div></div>
+        <div class="workflow-step"><div class="step-circle">5</div><div class="step-label">Submit</div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-cloud-arrow-up"></i>Upload Photos</div>
+            <div class="upload-zone mb-4">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h6>Drag & drop inspection photos here</h6>
+                <p>JPG, PNG, HEIC accepted • Max 15 MB per photo • Up to 20 photos</p>
+                <button class="btn btn-primary-custom mt-2 px-5">Browse Photos</button>
+            </div>
+            <div class="form-section-title" style="margin-top:0;"><i class="fa-solid fa-images"></i>Uploaded Photos (8)</div>
+            <div class="row g-3">
+                @foreach(var (label, note) in new []{
+                    ("Overall Front View","Vehicle front — no visible external damage"),
+                    ("Engine Compartment","Water line visible at upper engine mount"),
+                    ("Driver Interior","Dashboard fully damaged, water stains throughout"),
+                    ("Flood Waterline","Internal waterline mark at seat level"),
+                    ("Rear Interior","Rear seats soaked, upholstery damaged"),
+                    ("Electrical Panel","Fuse box — severe corrosion and burn marks"),
+                    ("Fuel Cap Area","Fuel cap area — no tampering"),
+                    ("Workshop Quote","Sharma Motors repair estimate document")
+                }){
+                <div class="col-md-3 col-sm-4 col-6">
+                    <div style="border:1px solid var(--border-color);border-radius:10px;overflow:hidden;">
+                        <div style="background:#F0F4FF;height:90px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-image fa-2x" style="color:var(--primary);opacity:0.5;"></i></div>
+                        <div style="padding:8px;"><div style="font-size:0.72rem;font-weight:700;line-height:1.3;">@label</div><div style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">@note</div></div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+        <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-list-check"></i>Photo Requirements Checklist</div>
+            @foreach(var (req, done) in new []{
+                ("Full vehicle front view",true),
+                ("Full vehicle rear view",true),
+                ("Engine compartment / under hood",true),
+                ("Interior front (dashboard, seats)",true),
+                ("Interior rear (back seat, carpet)",true),
+                ("Close-up of each damaged component",true),
+                ("Waterline marks (for flood claims)",true),
+                ("Workshop quote document",true),
+                ("Odometer photo",false),
+                ("VIN plate photo",false)
+            }){
+            <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #F0F4FF;">
+                <i class="fa-solid @(done?"fa-check-circle":"fa-circle")" style="color:@(done?"#22C55E":"#D1D5DB");"></i>
+                <span style="font-size:0.83rem;">@req</span>
+            </div>
+            }
+            <div class="mt-3 d-flex gap-2">
+                <a href="/SurveyOfficer/SubmitAssessment" class="btn btn-primary-custom">Next: Submit Assessment <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                <a href="/SurveyOfficer/EstimateRepairCost" class="btn btn-outline-custom"><i class="fa-solid fa-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i>Photo Guidelines</h6>
+            <ul style="font-size:0.82rem;color:var(--text-muted);padding-left:18px;line-height:2.1;">
+                <li>Photos must be taken on-site during inspection</li>
+                <li>Use good lighting — avoid shadows</li>
+                <li>Include full vehicle shots + close-ups</li>
+                <li>Capture all damaged components clearly</li>
+                <li>For flood claims: waterline marks are mandatory</li>
+                <li>Minimum 6 photos required to submit</li>
+                <li>Photos must not be edited or filtered</li>
+                <li>GPS metadata is auto-captured (do not disable)</li>
+            </ul>
+            <div style="background:#DCFCE7;border-radius:8px;padding:10px;font-size:0.8rem;"><i class="fa-solid fa-check-circle text-success me-1"></i><strong>8 of 10</strong> required photos uploaded. Upload VIN plate and odometer to complete.</div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

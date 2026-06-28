@@ -1,0 +1,40 @@
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>Shield<em>Insure</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/Admin/Dashboard" class="@(ViewData["Active"]?.ToString()=="Dashboard"?"active":"")">
+            <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </a>
+        <a href="/Admin/Users" class="@(ViewData["Active"]?.ToString()=="Users"?"active":"")">
+            <i class="fa-solid fa-users"></i> Users
+        </a>
+        <div class="sidebar-submenu">
+            <a href="/Admin/Customers" class="@(ViewData["Active"]?.ToString()=="Customers"?"active":"")">Customers</a>
+            <a href="/Admin/Staff" class="@(ViewData["Active"]?.ToString()=="Staff"?"active":"")">Staff</a>
+        </div>
+        <a href="/Admin/Policies" class="@(ViewData["Active"]?.ToString()=="Policies"?"active":"")">
+            <i class="fa-solid fa-file-shield"></i> Policies
+        </a>
+        <a href="/Admin/Claims" class="@(ViewData["Active"]?.ToString()=="Claims"?"active":"")">
+            <i class="fa-solid fa-folder-open"></i> Claims
+        </a>
+        <a href="/Admin/Reports" class="@(ViewData["Active"]?.ToString()=="Reports"?"active":"")">
+            <i class="fa-solid fa-chart-pie"></i> Reports
+        </a>
+        <a href="/Admin/Settings" class="@(ViewData["Active"]?.ToString()=="Settings"?"active":"")">
+            <i class="fa-solid fa-gear"></i> Settings
+        </a>
+        <a href="/Admin/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
+            <i class="fa-solid fa-bell"></i> Notifications
+            <span class="badge bg-danger">5</span>
+        </a>
+        <a href="/Admin/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
+            <i class="fa-solid fa-circle-user"></i> Profile
+        </a>
+        <div class="divider mx-3"></div>
+        <a href="/Home/Index"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</aside>

@@ -1,0 +1,43 @@
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>Shield<em>Insure</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/Customer/Dashboard" class="@(ViewData["Active"]?.ToString()=="Dashboard"?"active":"")">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <a href="/Customer/Policies" class="@(ViewData["Active"]?.ToString()=="Policies"?"active":"")">
+            <i class="fa-solid fa-file-shield"></i> My Policies
+        </a>
+        <div class="sidebar-section-label">Claims</div>
+        <a href="/Customer/Claims" class="@(ViewData["Active"]?.ToString()=="Claims"?"active":"")">
+            <i class="fa-solid fa-folder-open"></i> My Claims
+            <span class="badge bg-warning text-dark">2</span>
+        </a>
+        <div class="sidebar-submenu">
+            <a href="/Customer/RegisterClaim" class="@(ViewData["Active"]?.ToString()=="RegisterClaim"?"active":"")">Register Claim</a>
+            <a href="/Customer/UploadDocuments" class="@(ViewData["Active"]?.ToString()=="UploadDocuments"?"active":"")">Upload Documents</a>
+            <a href="/Customer/TrackClaim" class="@(ViewData["Active"]?.ToString()=="TrackClaim"?"active":"")">Track Claim</a>
+            <a href="/Customer/ClaimDetails" class="@(ViewData["Active"]?.ToString()=="ClaimDetails"?"active":"")">Claim Details</a>
+        </div>
+        <a href="/Customer/Settlement" class="@(ViewData["Active"]?.ToString()=="Settlement"?"active":"")">
+            <i class="fa-solid fa-money-bill-trend-up"></i> Settlement
+        </a>
+        <a href="/Customer/PaymentHistory" class="@(ViewData["Active"]?.ToString()=="PaymentHistory"?"active":"")">
+            <i class="fa-solid fa-receipt"></i> Payment History
+        </a>
+        <a href="/Customer/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
+            <i class="fa-solid fa-bell"></i> Notifications
+            <span class="badge bg-danger">3</span>
+        </a>
+        <a href="/Customer/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
+            <i class="fa-solid fa-circle-user"></i> Profile
+        </a>
+        <div class="divider mx-3"></div>
+        <a href="/Home/Index">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </nav>
+</aside>

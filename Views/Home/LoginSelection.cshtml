@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Login to ShieldInsure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section navbar { @await Html.PartialAsync("_PublicNavbar") }
+
+<div style="min-height:100vh;background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,#1976D2 100%);display:flex;align-items:center;padding:60px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="hero-badge d-inline-flex mb-3"><i class="fa-solid fa-shield-halved me-2"></i>Secure Login Portal</div>
+            <h2 style="color:white;font-family:'Poppins',sans-serif;font-size:2.2rem;font-weight:800;">Welcome Back to ShieldInsure</h2>
+            <p style="color:rgba(255,255,255,0.75);margin-top:10px;">Select your account type to continue</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom text-center p-5 hover-lift" style="border:2px solid transparent;transition:all 0.3s;">
+                    <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;"><i class="fa-solid fa-user fa-2x text-white"></i></div>
+                    <h4 style="font-weight:800;margin-bottom:8px;color:var(--text-dark);">Customer Portal</h4>
+                    <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:24px;">Manage your policies, file claims, and track settlements. Access your complete insurance journey.</p>
+                    <div class="mb-3 text-start"><div style="background:#F8FAFF;border-radius:8px;padding:10px 14px;font-size:0.8rem;color:var(--text-muted);"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i><strong>Demo:</strong> arjun.sharma / cust@123</div></div>
+                    <a href="/Home/CustomerLogin" class="btn btn-primary-custom w-100 btn-lg"><i class="fa-solid fa-right-to-bracket me-2"></i>Customer Login</a>
+                    <p style="text-align:center;margin-top:12px;font-size:0.82rem;color:var(--text-muted);">New here? <a href="/Home/Register" style="color:var(--primary);font-weight:600;">Create an Account</a></p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom text-center p-5 hover-lift" style="border:2px solid transparent;transition:all 0.3s;">
+                    <div style="width:80px;height:80px;background:linear-gradient(135deg,#37474F 0%,#263238 100%);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;"><i class="fa-solid fa-user-tie fa-2x text-white"></i></div>
+                    <h4 style="font-weight:800;margin-bottom:8px;color:var(--text-dark);">Staff Portal</h4>
+                    <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:24px;">For Claims Officers, Survey Officers, Compliance Officers, and Administrators to manage operations.</p>
+                    <div class="mb-3 text-start"><div style="background:#F8FAFF;border-radius:8px;padding:10px 14px;font-size:0.8rem;color:var(--text-muted);"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i><strong>Roles:</strong> Admin, Claims, Survey, Compliance</div></div>
+                    <a href="/Home/StaffLogin" class="btn w-100 btn-lg" style="background:linear-gradient(135deg,#37474F 0%,#263238 100%);color:white;font-weight:700;"><i class="fa-solid fa-briefcase me-2"></i>Staff Login</a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;"><i class="fa-solid fa-lock me-1"></i>All connections are secured with 256-bit SSL encryption &nbsp;|&nbsp; <a href="#" style="color:rgba(255,255,255,0.7);">Privacy Policy</a></p>
+        </div>
+    </div>
+</div>
+@section footer { @await Html.PartialAsync("_PublicFooter") }
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

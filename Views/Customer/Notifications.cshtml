@@ -1,0 +1,54 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Notifications";
+    ViewData["Active"] = "Notifications";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var notifs = SampleData.CustomerNotifications;
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Notifications</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title"><i class="fa-solid fa-bell text-primary-custom me-2"></i>Notifications</h1><p class="page-desc">Stay updated with the latest activity on your policies and claims.</p></div>
+    <button class="btn btn-outline-custom btn-sm"><i class="fa-solid fa-check-double me-1"></i>Mark All Read</button>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        @foreach (var n in notifs)
+        {
+        <div class="notif-item @(n.IsRead?"":"unread") mb-3">
+            <div class="notif-icon" style="background:@(n.Type=="success"?"#DCFCE7":n.Type=="warning"?"#FEF9C3":n.Type=="danger"?"#FEE2E2":"#DBEAFE");color:@(n.Type=="success"?"#16A34A":n.Type=="warning"?"#CA8A04":n.Type=="danger"?"#DC2626":"#2563EB");">
+                <i class="fa-solid @n.Icon"></i>
+            </div>
+            <div class="notif-content flex-grow-1">
+                <div class="notif-title">@n.Title @(n.IsRead?"":"") @if(!n.IsRead){<span class="badge bg-primary ms-1" style="font-size:0.65rem;">New</span>}</div>
+                <div class="notif-msg">@n.Message</div>
+                <div class="notif-date"><i class="fa-solid fa-clock me-1"></i>@n.Date</div>
+            </div>
+            <div class="ms-3" style="flex-shrink:0;">
+                @if(n.Type=="success" || n.Type=="info") {
+                    <a href="/Customer/ClaimDetails" class="btn btn-sm btn-outline-custom">View</a>
+                } else if(n.Type=="warning") {
+                    <a href="/Customer/Policies" class="btn btn-sm btn-accent">Renew</a>
+                }
+            </div>
+        </div>
+        }
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-bar text-primary-custom me-2"></i>Notification Summary</h6>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>Total</span><span style="font-weight:700;">@notifs.Count</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>Unread</span><span style="font-weight:700;color:var(--primary);">@notifs.Count(n=>!n.IsRead)</span></div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:0.875rem;"><span>Read</span><span style="font-weight:700;color:var(--text-muted);">@notifs.Count(n=>n.IsRead)</span></div>
+            <div class="divider"></div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Notifications are retained for 90 days. Enable email alerts in your <a href="/Customer/Profile" style="color:var(--primary);">Profile settings</a>.</div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

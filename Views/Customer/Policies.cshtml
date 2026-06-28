@@ -1,0 +1,55 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "My Policies";
+    ViewData["Active"] = "Policies";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var policies = SampleData.Policies.Where(p => p.CustomerName == "Arjun Sharma").ToList();
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">My Policies</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title">My Insurance Policies</h1><p class="page-desc">View and manage all your active and expired insurance policies.</p></div>
+    <div class="page-actions">
+        <a href="/Customer/BuyCarInsurance" class="btn btn-accent"><i class="fa-solid fa-car me-2"></i>Buy Car Policy</a>
+        <a href="/Customer/BuyMotorcycleInsurance" class="btn btn-primary-custom"><i class="fa-solid fa-motorcycle me-2"></i>Buy Motorcycle Policy</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    @foreach (var p in policies)
+    {
+    <div class="col-lg-6">
+        <div class="card-custom" style="border-top:4px solid @(p.Status=="Active"?"var(--primary)":"#EF4444");">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Policy Number</div>
+                    <div style="font-size:1.1rem;font-weight:800;color:var(--text-dark);font-family:'Poppins',sans-serif;">@p.PolicyNumber</div>
+                </div>
+                @if(p.Status=="Active") { <span class="status-badge badge-active">Active</span> } else { <span class="status-badge badge-expired">Expired</span> }
+            </div>
+            <div class="info-grid" style="grid-template-columns:1fr 1fr;">
+                <div class="info-item"><div class="info-label">Vehicle Type</div><div class="info-value"><i class="fa-solid @(p.VehicleType=="Car"?"fa-car":"fa-motorcycle") text-primary-custom me-1"></i> @p.VehicleType</div></div>
+                <div class="info-item"><div class="info-label">Vehicle Model</div><div class="info-value">@p.VehicleModel</div></div>
+                <div class="info-item"><div class="info-label">License Plate</div><div class="info-value">@p.LicensePlate</div></div>
+                <div class="info-item"><div class="info-label">Plan</div><div class="info-value">@p.PlanName</div></div>
+                <div class="info-item"><div class="info-label">Annual Premium</div><div class="info-value" style="color:var(--primary);font-weight:700;">Rs. @p.Premium.ToString("N0")</div></div>
+                <div class="info-item"><div class="info-label">Coverage Amount</div><div class="info-value" style="color:#2E7D32;font-weight:700;">Rs. @p.CoverageAmount.ToString("N0")</div></div>
+                <div class="info-item"><div class="info-label">Start Date</div><div class="info-value">@p.StartDate</div></div>
+                <div class="info-item"><div class="info-label">End Date</div><div class="info-value">@p.EndDate</div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="/Customer/RegisterClaim" class="btn btn-sm btn-primary-custom"><i class="fa-solid fa-plus me-1"></i>File Claim</a>
+                <a href="#" class="btn btn-sm btn-outline-custom"><i class="fa-solid fa-download me-1"></i>Download PDF</a>
+                @if(p.Status=="Expired") { <a href="/Customer/BuyCarInsurance" class="btn btn-sm btn-accent"><i class="fa-solid fa-rotate-right me-1"></i>Renew</a> }
+            </div>
+        </div>
+    </div>
+    }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

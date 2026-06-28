@@ -1,0 +1,63 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "New Claims";
+    ViewData["Active"] = "NewClaims";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var newClaims = SampleData.Claims.Where(c => c.Status == "Under Review" || c.Status == "Compliance Review").ToList();
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">New Claims</li></ol></nav>
+<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div><h1 class="page-title"><i class="fa-solid fa-file-circle-plus text-accent me-2"></i>New & Pending Claims</h1><p class="page-desc">Review and process all newly submitted claims requiring your action.</p></div>
+    <div><a href="/ClaimsOfficer/RegisteredClaims" class="btn btn-outline-custom">View All Registered</a></div>
+</div>
+
+<div class="row g-4">
+    @foreach(var c in SampleData.Claims.Where(c=>c.Status!="Settled").ToList())
+    {
+    <div class="col-12">
+        <div class="card-custom" style="border-left:4px solid @(c.FraudScore>65?"#EF4444":c.FraudScore>30?"#EAB308":"var(--primary)");">
+            <div class="row align-items-center g-3">
+                <div class="col-md-2">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Claim ID</div>
+                    <div style="font-weight:800;font-size:0.95rem;font-family:'Poppins',sans-serif;color:var(--text-dark);">@c.ClaimId</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">@c.SubmittedDate</div>
+                </div>
+                <div class="col-md-2">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Customer</div>
+                    <div style="font-weight:600;font-size:0.88rem;">@c.CustomerName</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">@c.PolicyNumber</div>
+                </div>
+                <div class="col-md-2">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Vehicle</div>
+                    <div style="font-weight:600;font-size:0.85rem;">@c.VehicleModel</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">@c.IncidentType</div>
+                </div>
+                <div class="col-md-2">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Amount</div>
+                    <div style="font-weight:700;color:var(--primary);">Rs. @c.ClaimAmount.ToString("N0")</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">@c.IncidentDate</div>
+                </div>
+                <div class="col-md-2">
+                    <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Fraud Score</div>
+                    @if(c.FraudScore<=30){<span class="status-badge badge-settled">@c.FraudScore — Low</span>}
+                    else if(c.FraudScore<=65){<span class="status-badge badge-review">@c.FraudScore — Medium</span>}
+                    else{<span class="status-badge badge-rejected">@c.FraudScore — High</span>}
+                </div>
+                <div class="col-md-2">
+                    <div class="d-flex flex-column gap-1">
+                        <a href="/ClaimsOfficer/VerifyDocuments" class="btn btn-sm btn-primary-custom">Verify Docs</a>
+                        <a href="/ClaimsOfficer/AssignSurveyOfficer" class="btn btn-sm btn-outline-custom">Assign Survey</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

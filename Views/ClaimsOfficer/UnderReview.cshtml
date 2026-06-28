@@ -1,0 +1,39 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Claims Under Review";
+    ViewData["Active"] = "UnderReview";
+    ViewData["UserName"] = "Rajesh Kumar";
+    ViewData["UserInitials"] = "RK";
+    ViewData["UserRole"] = "Claims Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    var underReview = SampleData.Claims.Where(c=>c.Status=="Under Review"||c.Status=="Compliance Review").ToList();
+}
+@section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Under Review</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-magnifying-glass text-primary-custom me-2"></i>Claims Under Review</h1><p class="page-desc">@underReview.Count claims are currently being processed and reviewed.</p></div>
+
+<div class="table-wrapper">
+    <div class="table-header"><span class="table-title">Active Reviews</span></div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>Claim ID</th><th>Customer</th><th>Type</th><th>Survey Officer</th><th>Current Stage</th><th>Days Open</th><th>Fraud Score</th><th>Action</th></tr></thead>
+            <tbody>
+                @foreach(var c in underReview){
+                <tr>
+                    <td><strong>@c.ClaimId</strong><div class="text-muted">@c.SubmittedDate</div></td>
+                    <td>@c.CustomerName<div class="text-muted">@c.PolicyNumber</div></td>
+                    <td>@c.IncidentType</td>
+                    <td>@(string.IsNullOrEmpty(c.SurveyOfficer)?"Not Assigned":c.SurveyOfficer)</td>
+                    <td>@if(c.Status=="Under Review"){<span class="status-badge badge-review">Survey/Review</span>}else{<span class="status-badge badge-compliance">Compliance</span>}</td>
+                    <td><span style="font-weight:700;color:@(c.Status=="Compliance Review"?"#EF4444":"var(--primary)");">@(c.Status=="Compliance Review"?"18":"5") days</span></td>
+                    <td>@if(c.FraudScore<=30){<span class="status-badge badge-settled">@c.FraudScore</span>}else if(c.FraudScore<=65){<span class="status-badge badge-review">@c.FraudScore</span>}else{<span class="status-badge badge-rejected">@c.FraudScore</span>}</td>
+                    <td><a href="/ClaimsOfficer/VerifyDocuments" class="btn btn-sm btn-primary-custom">Manage</a></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

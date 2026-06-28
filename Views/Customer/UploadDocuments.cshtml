@@ -1,0 +1,132 @@
+@{
+    ViewData["Title"] = "Upload Documents";
+    ViewData["Active"] = "UploadDocuments";
+    ViewData["UserName"] = "Arjun Sharma";
+    ViewData["UserInitials"] = "AS";
+    ViewData["UserRole"] = "Customer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/Customer/Claims">My Claims</a></li><li class="breadcrumb-item active">Upload Documents</li></ol></nav>
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-upload text-primary-custom me-2"></i>Upload Claim Documents</h1>
+    <p class="page-desc">Upload all required documents for your claim. Ensure files are clear, legible, and in supported formats (PDF, JPG, PNG).</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <!-- Claim Selector -->
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-file-shield"></i>Select Claim</div>
+            <select class="form-select form-control-custom">
+                <option>CLM-2024-0112 — Honda CB150 — Theft — Under Review</option>
+                <option>CLM-2024-0089 — Toyota Corolla — Collision — Settled</option>
+            </select>
+        </div>
+        <!-- Required Documents -->
+        <div class="card-custom mb-4">
+            <div class="form-section-title"><i class="fa-solid fa-list-check"></i>Required Documents Checklist</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div style="border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-weight:600;font-size:0.85rem;"><i class="fa-solid fa-id-card text-primary-custom me-2"></i>Aadhaar/PAN (Front & Back)</span>
+                            <span class="status-badge badge-settled">Uploaded</span>
+                        </div>
+                        <div class="doc-item" style="margin-bottom:0;"><div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div><div><div class="doc-name">Aadhaar/PAN_Ahmed.pdf</div><div class="doc-size">0.5 MB</div></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-weight:600;font-size:0.85rem;"><i class="fa-solid fa-car text-primary-custom me-2"></i>Vehicle Registration</span>
+                            <span class="status-badge badge-settled">Uploaded</span>
+                        </div>
+                        <div class="doc-item" style="margin-bottom:0;"><div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div><div><div class="doc-name">Registration.pdf</div><div class="doc-size">1.1 MB</div></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-weight:600;font-size:0.85rem;"><i class="fa-solid fa-id-badge text-primary-custom me-2"></i>Driving License</span>
+                            <span class="status-badge badge-settled">Uploaded</span>
+                        </div>
+                        <div class="doc-item" style="margin-bottom:0;"><div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div><div><div class="doc-name">License.pdf</div><div class="doc-size">0.7 MB</div></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="border:2px dashed var(--accent);border-radius:10px;padding:14px;background:#FFF8F0;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-weight:600;font-size:0.85rem;"><i class="fa-solid fa-file-lines text-accent me-2"></i>FIR Copy</span>
+                            <span class="status-badge badge-pending">Required</span>
+                        </div>
+                        <button class="btn btn-sm btn-accent w-100"><i class="fa-solid fa-upload me-1"></i>Upload FIR</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-weight:600;font-size:0.85rem;"><i class="fa-solid fa-images text-primary-custom me-2"></i>Damage Photos</span>
+                            <span class="status-badge badge-settled">Uploaded</span>
+                        </div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);">3 photos uploaded</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-weight:600;font-size:0.85rem;"><i class="fa-solid fa-file-shield text-primary-custom me-2"></i>Insurance Policy</span>
+                            <span class="status-badge badge-settled">Auto-Linked</span>
+                        </div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);">POL-2024-002 auto-linked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Upload Area -->
+        <div class="card-custom">
+            <div class="form-section-title"><i class="fa-solid fa-cloud-arrow-up"></i>Upload Additional Documents</div>
+            <div class="upload-zone">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h6>Drag & drop files here</h6>
+                <p>Supported: PDF, JPG, PNG, HEIC • Maximum file size: 10 MB per file • Up to 10 files</p>
+                <button class="btn btn-primary-custom mt-3 px-5">Choose Files</button>
+            </div>
+            <div style="margin-top:16px;">
+                <label class="form-label-custom">Document Type</label>
+                <select class="form-select form-control-custom mb-3">
+                    <option>FIR Copy</option><option>Medical Report</option><option>Repair Quote</option><option>Witness Statement</option><option>Police Report</option><option>Other</option>
+                </select>
+                <label class="form-label-custom">Notes (Optional)</label>
+                <textarea class="form-control form-control-custom" rows="2" placeholder="Any notes about this document..."></textarea>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <button class="btn btn-primary-custom"><i class="fa-solid fa-upload me-2"></i>Upload Documents</button>
+                <a href="/Customer/Claims" class="btn btn-outline-custom">Done</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom mb-4">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i>Upload Guidelines</h6>
+            <ul style="font-size:0.82rem;color:var(--text-muted);padding-left:18px;line-height:2;">
+                <li>Ensure all documents are clearly readable</li>
+                <li>Photos must show full vehicle and damage clearly</li>
+                <li>FIR must be a certified police copy</li>
+                <li>All IDs must be valid and not expired</li>
+                <li>File names should be descriptive</li>
+                <li>Maximum 10 MB per file, 10 files total</li>
+                <li>Password-protected PDFs will be rejected</li>
+            </ul>
+        </div>
+        <div class="card-custom">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-chart-pie text-primary-custom me-2"></i>Upload Progress</h6>
+            <div style="font-size:0.82rem;margin-bottom:8px;"><span style="font-weight:600;">5 of 6 required documents</span> uploaded</div>
+            <div style="background:#E2E8F0;border-radius:4px;height:8px;overflow:hidden;margin-bottom:12px;"><div style="width:83%;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:4px;"></div></div>
+            <div style="font-size:0.78rem;color:var(--accent);font-weight:600;"><i class="fa-solid fa-triangle-exclamation me-1"></i>FIR Copy still required</div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

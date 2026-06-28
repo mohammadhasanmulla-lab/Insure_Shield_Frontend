@@ -1,0 +1,44 @@
+@using InsuranceClaimsSystem.Models
+@{
+    ViewData["Title"] = "Risk Analysis";
+    ViewData["Active"] = "RiskAnalysis";
+    ViewData["UserName"] = "Anil Desai";
+    ViewData["UserInitials"] = "AD";
+    ViewData["UserRole"] = "Compliance Officer";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+@section sidebar { @await Html.PartialAsync("_ComplianceSidebar") }
+@section topbar { @await Html.PartialAsync("_DashboardTopbar") }
+<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Risk Analysis</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-chart-mixed text-primary-custom me-2"></i>Risk Analysis</h1><p class="page-desc">Detailed risk scoring and factor analysis for all pending claims.</p></div>
+<div class="row g-4">
+    @foreach(var c in SampleData.Claims){
+    <div class="col-lg-6">
+        <div class="card-custom" style="border-top:4px solid @(c.FraudScore>65?"#EF4444":c.FraudScore>30?"#EAB308":"#22C55E");">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div><div style="font-weight:800;font-size:0.95rem;">@c.ClaimId</div><div style="font-size:0.78rem;color:var(--text-muted);">@c.CustomerName • @c.IncidentType</div></div>
+                <div class="fraud-gauge @(c.FraudScore>65?"high":c.FraudScore>30?"medium":"low")" style="width:60px;height:60px;border-width:3px;">
+                    <span class="score" style="font-size:0.9rem;">@c.FraudScore</span>
+                    <span class="label" style="font-size:0.55rem;">@c.RiskLevel</span>
+                </div>
+            </div>
+            <div class="row g-2 mb-3">
+                @foreach(var (factor, score, maxScore) in new []{
+                    ("Document Authenticity",(c.FraudScore>65?2:c.FraudScore>30?8:9),10),
+                    ("Location Verification",(c.FraudScore>65?1:c.FraudScore>30?6:9),10),
+                    ("Policy History",(c.FraudScore>65?4:c.FraudScore>30?6:9),10),
+                    ("Incident Consistency",(c.FraudScore>65?3:c.FraudScore>30?7:9),10)
+                }){
+                <div class="col-6">
+                    <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:3px;">@factor</div>
+                    <div style="background:#E2E8F0;border-radius:3px;height:5px;overflow:hidden;"><div style="width:@(score*10)%;height:100%;background:@(score<=3?"#EF4444":score<=6?"#EAB308":"#22C55E");border-radius:3px;"></div></div>
+                    <div style="font-size:0.7rem;font-weight:700;margin-top:2px;color:@(score<=3?"#EF4444":score<=6?"#EAB308":"#22C55E");">@score/@maxScore</div>
+                </div>
+                }
+            </div>
+            <a href="/ComplianceOfficer/FraudCheck" class="btn btn-sm btn-primary-custom">Full Fraud Analysis</a>
+        </div>
+    </div>
+    }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
