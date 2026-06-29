@@ -10,30 +10,30 @@
 @section sidebar { @await Html.PartialAsync("_AdminSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item active">Admin Dashboard</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
-    <div><h1 class="page-title"><i class="fa-solid fa-crown text-accent me-2"></i>System Administration</h1><p class="page-desc">ShieldInsure Management Portal — Full System Overview</p></div>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item active">Admin Dashboard</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
+    <div><h1 class="page-title"><i class="fa-solid fa-crown text-accent margin-right-sm"></i>System Administration</h1><p class="page-desc">ShieldInsure Management Portal — Full System Overview</p></div>
     <div class="page-actions">
-        <a href="/Admin/Reports" class="btn btn-primary-custom"><i class="fa-solid fa-chart-pie me-2"></i>View Reports</a>
-        <a href="/Admin/Settings" class="btn btn-outline-custom"><i class="fa-solid fa-gear me-2"></i>Settings</a>
+        <a href="/Admin/Reports" class="action-btn primary-btn"><i class="fa-solid fa-chart-pie margin-right-sm"></i>View Reports</a>
+        <a href="/Admin/Settings" class="action-btn outline-btn"><i class="fa-solid fa-gear margin-right-sm"></i>Settings</a>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-xl-2 col-md-4 col-6"><div class="stat-card" style="border-left-color:#1565C0;padding:16px;"><div class="stat-label">Total Customers</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Customers.Count</div></div></div>
-    <div class="col-xl-2 col-md-4 col-6"><div class="stat-card" style="border-left-color:#7C3AED;padding:16px;"><div class="stat-label">Staff Members</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Staff.Count</div></div></div>
-    <div class="col-xl-2 col-md-4 col-6"><div class="stat-card" style="border-left-color:#22C55E;padding:16px;"><div class="stat-label">Active Policies</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Policies.Count(p=>p.Status=="Active")</div></div></div>
-    <div class="col-xl-2 col-md-4 col-6"><div class="stat-card" style="border-left-color:#FF6F00;padding:16px;"><div class="stat-label">Total Claims</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Claims.Count</div></div></div>
-    <div class="col-xl-2 col-md-4 col-6"><div class="stat-card" style="border-left-color:#059669;padding:16px;"><div class="stat-label">Settled</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Claims.Count(c=>c.Status=="Settled")</div></div></div>
-    <div class="col-xl-2 col-md-4 col-6"><div class="stat-card" style="border-left-color:#EF4444;padding:16px;"><div class="stat-label">High Risk Claims</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Claims.Count(c=>c.FraudScore>65)</div></div></div>
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
+    <div class="span-xl-sixth span-md-third span-half"><div class="stat-card" style="border-left-color:#1565C0;padding:16px;"><div class="stat-label">Total Customers</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Customers.Count</div></div></div>
+    <div class="span-xl-sixth span-md-third span-half"><div class="stat-card" style="border-left-color:#7C3AED;padding:16px;"><div class="stat-label">Staff Members</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Staff.Count</div></div></div>
+    <div class="span-xl-sixth span-md-third span-half"><div class="stat-card" style="border-left-color:#22C55E;padding:16px;"><div class="stat-label">Active Policies</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Policies.Count(p=>p.Status=="Active")</div></div></div>
+    <div class="span-xl-sixth span-md-third span-half"><div class="stat-card" style="border-left-color:#FF6F00;padding:16px;"><div class="stat-label">Total Claims</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Claims.Count</div></div></div>
+    <div class="span-xl-sixth span-md-third span-half"><div class="stat-card" style="border-left-color:#059669;padding:16px;"><div class="stat-label">Settled</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Claims.Count(c=>c.Status=="Settled")</div></div></div>
+    <div class="span-xl-sixth span-md-third span-half"><div class="stat-card" style="border-left-color:#EF4444;padding:16px;"><div class="stat-label">High Risk Claims</div><div class="stat-value" style="font-size:1.6rem;">@SampleData.Claims.Count(c=>c.FraudScore>65)</div></div></div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="table-wrapper mb-4">
-            <div class="table-header"><span class="table-title"><i class="fa-solid fa-folder-open text-primary-custom me-2"></i>Recent Claims</span><a href="/Admin/Claims" class="btn btn-sm btn-outline-custom">View All</a></div>
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-main">
+        <div class="table-wrapper margin-bottom-lg">
+            <div class="table-header"><span class="table-title"><i class="fa-solid fa-folder-open text-brand margin-right-sm"></i>Recent Claims</span><a href="/Admin/Claims" class="action-btn action-compact outline-btn">View All</a></div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>Claim ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Fraud</th><th>Status</th></tr></thead>
                     <tbody>
                         @foreach(var c in SampleData.Claims.Take(5))
@@ -43,8 +43,8 @@
                             <td>@c.CustomerName</td>
                             <td>@c.IncidentType</td>
                             <td>Rs. @c.ClaimAmount.ToString("N0")</td>
-                            <td>@if(c.FraudScore<=30){<span class="status-badge badge-settled" style="font-size:0.7rem;">@c.FraudScore</span>}else if(c.FraudScore<=65){<span class="status-badge badge-review" style="font-size:0.7rem;">@c.FraudScore</span>}else{<span class="status-badge badge-rejected" style="font-size:0.7rem;">@c.FraudScore</span>}</td>
-                            <td>@if(c.Status=="Settled"){<span class="status-badge badge-settled">@c.Status</span>}else if(c.Status=="Approved"){<span class="status-badge badge-approved">@c.Status</span>}else if(c.Status=="Under Review"){<span class="status-badge badge-review">@c.Status</span>}else if(c.Status=="Rejected"){<span class="status-badge badge-rejected">@c.Status</span>}else{<span class="status-badge badge-compliance">@c.Status</span>}</td>
+                            <td>@if(c.FraudScore<=30){<span class="status-badge status-settled" style="font-size:0.7rem;">@c.FraudScore</span>}else if(c.FraudScore<=65){<span class="status-badge status-review" style="font-size:0.7rem;">@c.FraudScore</span>}else{<span class="status-badge status-rejected" style="font-size:0.7rem;">@c.FraudScore</span>}</td>
+                            <td>@if(c.Status=="Settled"){<span class="status-badge status-settled">@c.Status</span>}else if(c.Status=="Approved"){<span class="status-badge status-approved">@c.Status</span>}else if(c.Status=="Under Review"){<span class="status-badge status-review">@c.Status</span>}else if(c.Status=="Rejected"){<span class="status-badge status-rejected">@c.Status</span>}else{<span class="status-badge status-compliance">@c.Status</span>}</td>
                         </tr>
                         }
                     </tbody>
@@ -52,36 +52,35 @@
             </div>
         </div>
         <div class="table-wrapper">
-            <div class="table-header"><span class="table-title"><i class="fa-solid fa-users text-primary-custom me-2"></i>Recent Customers</span><a href="/Admin/Customers" class="btn btn-sm btn-outline-custom">View All</a></div>
+            <div class="table-header"><span class="table-title"><i class="fa-solid fa-users text-brand margin-right-sm"></i>Recent Customers</span><a href="/Admin/Customers" class="action-btn action-compact outline-btn">View All</a></div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>ID</th><th>Name</th><th>Policies</th><th>Claims</th><th>Joined</th><th>Status</th></tr></thead>
                     <tbody>
                         @foreach(var c in SampleData.Customers.Take(4)){
-                        <tr><td>@c.CustomerId</td><td>@c.FullName<div class="text-muted">@c.Email</div></td><td>@c.TotalPolicies</td><td>@c.TotalClaims</td><td>@c.JoinDate</td><td>@if(c.Status=="Active"){<span class="status-badge badge-active">@c.Status</span>}else{<span class="status-badge badge-rejected">@c.Status</span>}</td></tr>
+                        <tr><td>@c.CustomerId</td><td>@c.FullName<div class="text-subtle">@c.Email</div></td><td>@c.TotalPolicies</td><td>@c.TotalClaims</td><td>@c.JoinDate</td><td>@if(c.Status=="Active"){<span class="status-badge status-active">@c.Status</span>}else{<span class="status-badge status-rejected">@c.Status</span>}</td></tr>
                         }
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-users text-primary-custom me-2"></i>Staff Overview</h6>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-users text-brand margin-right-sm"></i>Staff Overview</h6>
             @foreach(var s in SampleData.Staff){
             <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-color);">
                 <div class="user-avatar" style="width:34px;height:34px;font-size:0.72rem;">@(s.FullName.Split(' ').Select(w=>w[0]).Take(2).Aggregate("",(a,b)=>a+b))</div>
                 <div style="flex:1;"><div style="font-weight:600;font-size:0.82rem;">@s.FullName</div><div style="font-size:0.72rem;color:var(--text-muted);">@s.Role</div></div>
-                <span class="status-badge badge-active" style="font-size:0.65rem;">@s.Status</span>
+                <span class="status-badge status-active" style="font-size:0.65rem;">@s.Status</span>
             </div>
             }
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-chart-bar text-primary-custom me-2"></i>System Stats</h6>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-chart-bar text-brand margin-right-sm"></i>System Stats</h6>
             @foreach(var (label, value, color) in new []{("Total Payouts 2024","Rs. 23,14,000","#22C55E"),("Active Policies","3","var(--primary)"),("Settlement Rate","80%","#22C55E"),("Avg. Fraud Score","45.2","#EAB308"),("Claims This Month","3","var(--primary)")}){
             <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:0.875rem;"><span>@label</span><span style="font-weight:700;color:@color;">@value</span></div>
             }
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

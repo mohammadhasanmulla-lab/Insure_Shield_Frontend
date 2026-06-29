@@ -10,62 +10,62 @@
 @section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item active">Dashboard</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item active">Dashboard</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
     <div><h1 class="page-title">Claims Officer Dashboard</h1><p class="page-desc">Welcome back, Tariq. You have 2 new claims and 1 final review pending your attention.</p></div>
     <div class="page-actions">
-        <a href="/ClaimsOfficer/NewClaims" class="btn btn-accent"><i class="fa-solid fa-eye me-2"></i>View New Claims</a>
-        <a href="/ClaimsOfficer/FinalReview" class="btn btn-primary-custom"><i class="fa-solid fa-gavel me-2"></i>Final Review</a>
+        <a href="/ClaimsOfficer/NewClaims" class="action-btn accent-btn"><i class="fa-solid fa-eye margin-right-sm"></i>View New Claims</a>
+        <a href="/ClaimsOfficer/FinalReview" class="action-btn primary-btn"><i class="fa-solid fa-gavel margin-right-sm"></i>Final Review</a>
     </div>
 </div>
 
 <!-- Stat Cards -->
-<div class="row g-4 mb-4">
-    <div class="col-xl-3 col-md-6"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="d-flex justify-content-between"><div><div class="stat-label">New Claims</div><div class="stat-value">2</div><div class="stat-change text-accent"><i class="fa-solid fa-triangle-exclamation me-1"></i>Action Required</div></div><div class="stat-icon bg-accent-soft"><i class="fa-solid fa-file-circle-plus fa-lg text-accent"></i></div></div></div></div>
-    <div class="col-xl-3 col-md-6"><div class="stat-card" style="border-left-color:#EAB308;"><div class="d-flex justify-content-between"><div><div class="stat-label">Under Review</div><div class="stat-value">3</div><div class="stat-change" style="color:#CA8A04;"><i class="fa-solid fa-spinner me-1"></i>In Progress</div></div><div class="stat-icon bg-warning-soft"><i class="fa-solid fa-folder-open fa-lg" style="color:#CA8A04;"></i></div></div></div></div>
-    <div class="col-xl-3 col-md-6"><div class="stat-card" style="border-left-color:#22C55E;"><div class="d-flex justify-content-between"><div><div class="stat-label">Approved (This Month)</div><div class="stat-value">8</div><div class="stat-change text-success"><i class="fa-solid fa-arrow-up me-1"></i>+3 from last month</div></div><div class="stat-icon bg-success-soft"><i class="fa-solid fa-check-circle fa-lg" style="color:#16A34A;"></i></div></div></div></div>
-    <div class="col-xl-3 col-md-6"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="d-flex justify-content-between"><div><div class="stat-label">Rejected (This Month)</div><div class="stat-value">2</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-x-circle me-1"></i>Rejection rate: 20%</div></div><div class="stat-icon" style="background:#EDE9FE;"><i class="fa-solid fa-ban fa-lg" style="color:#7C3AED;"></i></div></div></div></div>
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
+    <div class="span-xl-quarter span-md-half"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="flex justify-between"><div><div class="stat-label">New Claims</div><div class="stat-value">2</div><div class="stat-change text-accent"><i class="fa-solid fa-triangle-exclamation margin-right-xs"></i>Action Required</div></div><div class="stat-icon bg-accent-soft"><i class="fa-solid fa-file-circle-plus fa-lg text-accent"></i></div></div></div></div>
+    <div class="span-xl-quarter span-md-half"><div class="stat-card" style="border-left-color:#EAB308;"><div class="flex justify-between"><div><div class="stat-label">Under Review</div><div class="stat-value">3</div><div class="stat-change" style="color:#CA8A04;"><i class="fa-solid fa-spinner margin-right-xs"></i>In Progress</div></div><div class="stat-icon bg-warning-soft"><i class="fa-solid fa-folder-open fa-lg" style="color:#CA8A04;"></i></div></div></div></div>
+    <div class="span-xl-quarter span-md-half"><div class="stat-card" style="border-left-color:#22C55E;"><div class="flex justify-between"><div><div class="stat-label">Approved (This Month)</div><div class="stat-value">8</div><div class="stat-change text-success"><i class="fa-solid fa-arrow-up margin-right-xs"></i>+3 from last month</div></div><div class="stat-icon bg-success-soft"><i class="fa-solid fa-check-circle fa-lg" style="color:#16A34A;"></i></div></div></div></div>
+    <div class="span-xl-quarter span-md-half"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="flex justify-between"><div><div class="stat-label">Rejected (This Month)</div><div class="stat-value">2</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-x-circle margin-right-xs"></i>Rejection rate: 20%</div></div><div class="stat-icon" style="background:#EDE9FE;"><i class="fa-solid fa-ban fa-lg" style="color:#7C3AED;"></i></div></div></div></div>
 </div>
 
 <!-- Alerts -->
-<div class="row g-3 mb-4">
-    <div class="col-12">
+<div class="layout-row layout-row--gap-md margin-bottom-lg">
+    <div class="span-full">
         <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;">
             <i class="fa-solid fa-triangle-exclamation" style="color:#DC2626;font-size:1.2rem;"></i>
             <div><strong style="color:#991B1B;font-size:0.88rem;">High Fraud Alert — CLM-2024-0134</strong><p style="margin:2px 0 0;font-size:0.82rem;color:#7F1D1D;">Priya Patel's flood damage claim has received a Fraud Score of 89 (High Risk). Immediate compliance review required before any further action.</p></div>
-            <a href="/ClaimsOfficer/ComplianceReports" class="btn btn-sm ms-auto" style="background:#DC2626;color:white;font-weight:600;">Review Now</a>
+            <a href="/ClaimsOfficer/ComplianceReports" class="action-btn action-compact margin-left-auto" style="background:#DC2626;color:white;font-weight:600;">Review Now</a>
         </div>
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-main">
         <div class="table-wrapper">
-            <div class="table-header"><span class="table-title"><i class="fa-solid fa-list text-primary-custom me-2"></i>All Active Claims</span><a href="/ClaimsOfficer/RegisteredClaims" class="btn btn-sm btn-outline-custom">View All</a></div>
+            <div class="table-header"><span class="table-title"><i class="fa-solid fa-list text-brand margin-right-sm"></i>All Active Claims</span><a href="/ClaimsOfficer/RegisteredClaims" class="action-btn action-compact outline-btn">View All</a></div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>Claim ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Fraud Score</th><th>Status</th><th>Action</th></tr></thead>
                     <tbody>
                         @foreach (var c in SampleData.Claims)
                         {
                         <tr>
-                            <td><strong>@c.ClaimId</strong><div class="text-muted">@c.SubmittedDate</div></td>
+                            <td><strong>@c.ClaimId</strong><div class="text-subtle">@c.SubmittedDate</div></td>
                             <td>@c.CustomerName</td>
                             <td>@c.IncidentType</td>
                             <td>Rs. @c.ClaimAmount.ToString("N0")</td>
                             <td>
-                                @if(c.FraudScore<=30){<span class="status-badge badge-settled">@c.FraudScore — Low</span>}
-                                else if(c.FraudScore<=65){<span class="status-badge badge-review">@c.FraudScore — Medium</span>}
-                                else{<span class="status-badge badge-rejected">@c.FraudScore — High</span>}
+                                @if(c.FraudScore<=30){<span class="status-badge status-settled">@c.FraudScore — Low</span>}
+                                else if(c.FraudScore<=65){<span class="status-badge status-review">@c.FraudScore — Medium</span>}
+                                else{<span class="status-badge status-rejected">@c.FraudScore — High</span>}
                             </td>
                             <td>
-                                @if(c.Status=="Settled"){<span class="status-badge badge-settled">@c.Status</span>}
-                                else if(c.Status=="Approved"){<span class="status-badge badge-approved">@c.Status</span>}
-                                else if(c.Status=="Under Review"){<span class="status-badge badge-review">@c.Status</span>}
-                                else if(c.Status=="Rejected"){<span class="status-badge badge-rejected">@c.Status</span>}
-                                else{<span class="status-badge badge-compliance">@c.Status</span>}
+                                @if(c.Status=="Settled"){<span class="status-badge status-settled">@c.Status</span>}
+                                else if(c.Status=="Approved"){<span class="status-badge status-approved">@c.Status</span>}
+                                else if(c.Status=="Under Review"){<span class="status-badge status-review">@c.Status</span>}
+                                else if(c.Status=="Rejected"){<span class="status-badge status-rejected">@c.Status</span>}
+                                else{<span class="status-badge status-compliance">@c.Status</span>}
                             </td>
-                            <td><a href="/ClaimsOfficer/VerifyDocuments" class="btn btn-sm btn-primary-custom">Manage</a></td>
+                            <td><a href="/ClaimsOfficer/VerifyDocuments" class="action-btn action-compact primary-btn">Manage</a></td>
                         </tr>
                         }
                     </tbody>
@@ -73,34 +73,33 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-bell text-accent me-2"></i>Notifications</h6>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-bell text-accent margin-right-sm"></i>Notifications</h6>
             @foreach(var n in SampleData.StaffNotifications.Take(3)){
-            <div class="notif-item @(n.IsRead?"":"unread") mb-2" style="padding:10px 12px;border-radius:8px;">
+            <div class="notif-item @(n.IsRead?"":"unread") margin-bottom-sm" style="padding:10px 12px;border-radius:8px;">
                 <div class="notif-icon" style="width:32px;height:32px;background:@(n.Type=="danger"?"#FEE2E2":n.Type=="success"?"#DCFCE7":"#DBEAFE");color:@(n.Type=="danger"?"#DC2626":n.Type=="success"?"#16A34A":"#2563EB");border-radius:8px;font-size:0.85rem;">
                     <i class="fa-solid @n.Icon"></i>
                 </div>
                 <div class="notif-content"><div class="notif-title" style="font-size:0.82rem;">@n.Title</div><div class="notif-date">@n.Date</div></div>
             </div>
             }
-            <a href="/ClaimsOfficer/Notifications" class="btn btn-sm btn-outline-custom w-100 mt-1">View All</a>
+            <a href="/ClaimsOfficer/Notifications" class="action-btn action-compact outline-btn width-full margin-top-xs">View All</a>
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-clock text-primary-custom me-2"></i>Pending Actions</h6>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-clock text-brand margin-right-sm"></i>Pending Actions</h6>
             <div style="border:1px solid var(--border-color);border-radius:8px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
                 <div><div style="font-weight:600;font-size:0.83rem;">Verify Documents</div><div style="font-size:0.75rem;color:var(--text-muted);">CLM-2024-0134</div></div>
-                <a href="/ClaimsOfficer/VerifyDocuments" class="btn btn-sm btn-accent" style="font-size:0.75rem;">Go</a>
+                <a href="/ClaimsOfficer/VerifyDocuments" class="action-btn action-compact accent-btn" style="font-size:0.75rem;">Go</a>
             </div>
             <div style="border:1px solid var(--border-color);border-radius:8px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
                 <div><div style="font-weight:600;font-size:0.83rem;">Final Approval</div><div style="font-size:0.75rem;color:var(--text-muted);">CLM-2024-0056</div></div>
-                <a href="/ClaimsOfficer/FinalReview" class="btn btn-sm btn-primary-custom" style="font-size:0.75rem;">Review</a>
+                <a href="/ClaimsOfficer/FinalReview" class="action-btn action-compact primary-btn" style="font-size:0.75rem;">Review</a>
             </div>
             <div style="border:1px solid var(--border-color);border-radius:8px;padding:12px;display:flex;justify-content:space-between;align-items:center;">
                 <div><div style="font-weight:600;font-size:0.83rem;">Assign Surveyor</div><div style="font-size:0.75rem;color:var(--text-muted);">CLM-2024-0134</div></div>
-                <a href="/ClaimsOfficer/AssignSurveyOfficer" class="btn btn-sm btn-outline-custom" style="font-size:0.75rem;">Assign</a>
+                <a href="/ClaimsOfficer/AssignSurveyOfficer" class="action-btn action-compact outline-btn" style="font-size:0.75rem;">Assign</a>
             </div>
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

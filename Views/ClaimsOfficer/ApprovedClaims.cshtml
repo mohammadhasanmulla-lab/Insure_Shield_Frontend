@@ -11,13 +11,13 @@
 @section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Approved Claims</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-check-circle text-success me-2"></i>Approved & Settled Claims</h1><p class="page-desc">Claims that have been approved and settled. Total of @approved.Count claims.</p></div>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Approved Claims</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-check-circle text-success margin-right-sm"></i>Approved & Settled Claims</h1><p class="page-desc">Claims that have been approved and settled. Total of @approved.Count claims.</p></div>
 
 <div class="table-wrapper">
-    <div class="table-header"><span class="table-title"><i class="fa-solid fa-list text-primary-custom me-2"></i>Approved Claims</span></div>
+    <div class="table-header"><span class="table-title"><i class="fa-solid fa-list text-brand margin-right-sm"></i>Approved Claims</span></div>
     <div class="table-responsive">
-        <table class="table-custom">
+        <table class="data-table">
             <thead><tr><th>Claim ID</th><th>Customer</th><th>Vehicle</th><th>Claim Amount</th><th>Settled Amount</th><th>Settlement Date</th><th>Status</th></tr></thead>
             <tbody>
                 @foreach(var c in approved)
@@ -25,15 +25,14 @@
                 <tr>
                     <td><strong>@c.ClaimId</strong></td>
                     <td>@c.CustomerName</td>
-                    <td>@c.VehicleModel<div class="text-muted">@c.IncidentType</div></td>
+                    <td>@c.VehicleModel<div class="text-subtle">@c.IncidentType</div></td>
                     <td>Rs. @c.ClaimAmount.ToString("N0")</td>
                     <td style="color:#16A34A;font-weight:700;">Rs. @c.SettledAmount.ToString("N0")</td>
                     <td>@(c.Status=="Settled"?"20 Jun 2024":"10 May 2024")</td>
-                    <td>@if(c.Status=="Settled"){<span class="status-badge badge-settled">Settled</span>}else{<span class="status-badge badge-approved">Approved</span>}</td>
+                    <td>@if(c.Status=="Settled"){<span class="status-badge status-settled">Settled</span>}else{<span class="status-badge status-approved">Approved</span>}</td>
                 </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

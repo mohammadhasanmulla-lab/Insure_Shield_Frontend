@@ -9,27 +9,26 @@
 }
 @section sidebar { @await Html.PartialAsync("_ComplianceSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Survey Report Review</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-clipboard-list text-primary-custom me-2"></i>Survey Report Review</h1><p class="page-desc">Review and validate survey officer assessment reports before fraud analysis.</p></div>
-<div class="row g-4">
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Survey Report Review</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-clipboard-list text-brand margin-right-sm"></i>Survey Report Review</h1><p class="page-desc">Review and validate survey officer assessment reports before fraud analysis.</p></div>
+<div class="layout-row layout-row--gap-lg">
     @foreach(var r in SampleData.SurveyReports){
-    <div class="col-lg-6">
-        <div class="card-custom">
-            <div class="d-flex justify-content-between align-items-start mb-3">
+    <div class="span-lg-half">
+        <div class="panel-card">
+            <div class="flex justify-between align-start margin-bottom-md">
                 <div><div style="font-weight:800;">@r.ReportId</div><div style="font-size:0.78rem;color:var(--text-muted);">Claim: @r.ClaimId • By: @r.SurveyOfficer</div></div>
-                <span class="status-badge badge-approved">Received</span>
+                <span class="status-badge status-approved">Received</span>
             </div>
-            <div class="row g-2 mb-3">
-                <div class="col-6"><div class="info-label">Damage Level</div><div class="info-value" style="font-size:0.85rem;"><span class="badge" style="background:#FEF9C3;color:#854D0E;">@r.DamageLevel</span></div></div>
-                <div class="col-6"><div class="info-label">Repair Estimate</div><div class="info-value" style="font-size:0.85rem;color:var(--accent);">Rs. @r.EstimatedRepairCost.ToString("N0")</div></div>
-                <div class="col-12"><div class="info-label">Recommendation</div><div style="font-size:0.82rem;background:#F0F7FF;border-radius:6px;padding:8px;border-left:3px solid var(--primary);">@r.Recommendation</div></div>
+            <div class="layout-row layout-row--gap-sm margin-bottom-md">
+                <div class="span-half"><div class="info-label">Damage Level</div><div class="info-value" style="font-size:0.85rem;"><span class="notify-count" style="background:#FEF9C3;color:#854D0E;">@r.DamageLevel</span></div></div>
+                <div class="span-half"><div class="info-label">Repair Estimate</div><div class="info-value" style="font-size:0.85rem;color:var(--accent);">Rs. @r.EstimatedRepairCost.ToString("N0")</div></div>
+                <div class="span-full"><div class="info-label">Recommendation</div><div style="font-size:0.82rem;background:#F0F7FF;border-radius:6px;padding:8px;border-left:3px solid var(--primary);">@r.Recommendation</div></div>
             </div>
-            <div class="d-flex gap-2">
-                <a href="/ComplianceOfficer/FraudCheck" class="btn btn-sm btn-primary-custom">Proceed to Fraud Check</a>
-                <button class="btn btn-sm btn-outline-custom">Request Revision</button>
+            <div class="flex gap-sm">
+                <a href="/ComplianceOfficer/FraudCheck" class="action-btn action-compact primary-btn">Proceed to Fraud Check</a>
+                <button class="action-btn action-compact outline-btn">Request Revision</button>
             </div>
         </div>
     </div>
     }
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

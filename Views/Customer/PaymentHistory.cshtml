@@ -10,32 +10,31 @@
 @section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Payment History</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
-    <div><h1 class="page-title"><i class="fa-solid fa-receipt text-primary-custom me-2"></i>Payment History</h1><p class="page-desc">Complete record of all premium payments and claim settlements.</p></div>
-    <a href="#" class="btn btn-outline-custom"><i class="fa-solid fa-download me-2"></i>Export Statement</a>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="trail-item active">Payment History</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
+    <div><h1 class="page-title"><i class="fa-solid fa-receipt text-brand margin-right-sm"></i>Payment History</h1><p class="page-desc">Complete record of all premium payments and claim settlements.</p></div>
+    <a href="#" class="action-btn outline-btn"><i class="fa-solid fa-download margin-right-sm"></i>Export Statement</a>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Total Received</div><div class="stat-value" style="font-size:1.6rem;">1,62,000</div><div style="font-size:0.78rem;color:var(--text-muted);">Claim Settlements</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Total Paid</div><div class="stat-value" style="font-size:1.6rem;">47,112</div><div style="font-size:0.78rem;color:var(--text-muted);">Premiums Paid</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Net Benefit</div><div class="stat-value" style="font-size:1.6rem;">1,14,888</div><div style="font-size:0.78rem;color:var(--text-muted);">Received minus paid</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Transactions</div><div class="stat-value">5</div><div style="font-size:0.78rem;color:var(--text-muted);">All time</div></div></div>
+<div class="layout-row layout-row--gap-md margin-bottom-lg">
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Total Received</div><div class="stat-value" style="font-size:1.6rem;">1,62,000</div><div style="font-size:0.78rem;color:var(--text-muted);">Claim Settlements</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Total Paid</div><div class="stat-value" style="font-size:1.6rem;">47,112</div><div style="font-size:0.78rem;color:var(--text-muted);">Premiums Paid</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Net Benefit</div><div class="stat-value" style="font-size:1.6rem;">1,14,888</div><div style="font-size:0.78rem;color:var(--text-muted);">Received minus paid</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Transactions</div><div class="stat-value">5</div><div style="font-size:0.78rem;color:var(--text-muted);">All time</div></div></div>
 </div>
 
 <div class="table-wrapper">
-    <div class="table-header"><span class="table-title"><i class="fa-solid fa-list text-primary-custom me-2"></i>All Transactions</span></div>
+    <div class="table-header"><span class="table-title"><i class="fa-solid fa-list text-brand margin-right-sm"></i>All Transactions</span></div>
     <div class="table-responsive">
-        <table class="table-custom">
+        <table class="data-table">
             <thead><tr><th>Date</th><th>Transaction ID</th><th>Description</th><th>Type</th><th>Amount (Rs.)</th><th>Status</th></tr></thead>
             <tbody>
-                <tr><td>20 Jun 2024</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20240617-4521</td><td>Settlement — CLM-2024-0089 (Toyota Corolla Collision)</td><td><span class="badge bg-success-soft" style="color:#065F46;font-size:0.75rem;">Credit</span></td><td style="color:#16A34A;font-weight:700;">+1,62,000</td><td><span class="status-badge badge-settled">Completed</span></td></tr>
-                <tr><td>01 Jan 2024</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20240101-1120</td><td>Annual Premium — POL-2024-001 (Toyota Corolla)</td><td><span class="badge" style="background:#FEE2E2;color:#991B1B;font-size:0.75rem;">Debit</span></td><td style="color:#EF4444;font-weight:700;">-21,960</td><td><span class="status-badge badge-settled">Completed</span></td></tr>
-                <tr><td>15 Feb 2024</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20240215-3340</td><td>Annual Premium — POL-2024-002 (Honda CB150)</td><td><span class="badge" style="background:#FEE2E2;color:#991B1B;font-size:0.75rem;">Debit</span></td><td style="color:#EF4444;font-weight:700;">-9,152</td><td><span class="status-badge badge-settled">Completed</span></td></tr>
-                <tr><td>01 Mar 2023</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20230301-0891</td><td>Annual Premium — POL-2023-047 (Suzuki Swift)</td><td><span class="badge" style="background:#FEE2E2;color:#991B1B;font-size:0.75rem;">Debit</span></td><td style="color:#EF4444;font-weight:700;">-8,500</td><td><span class="status-badge badge-settled">Completed</span></td></tr>
-                <tr><td>15 Jan 2023</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20230115-0042</td><td>Initial Enrollment — Customer Account Setup</td><td><span class="badge bg-primary-soft" style="color:var(--primary);font-size:0.75rem;">System</span></td><td style="color:var(--text-muted);font-weight:600;">-</td><td><span class="status-badge badge-settled">Completed</span></td></tr>
+                <tr><td>20 Jun 2024</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20240617-4521</td><td>Settlement — CLM-2024-0089 (Toyota Corolla Collision)</td><td><span class="notify-count bg-success-soft" style="color:#065F46;font-size:0.75rem;">Credit</span></td><td style="color:#16A34A;font-weight:700;">+1,62,000</td><td><span class="status-badge status-settled">Completed</span></td></tr>
+                <tr><td>01 Jan 2024</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20240101-1120</td><td>Annual Premium — POL-2024-001 (Toyota Corolla)</td><td><span class="notify-count" style="background:#FEE2E2;color:#991B1B;font-size:0.75rem;">Debit</span></td><td style="color:#EF4444;font-weight:700;">-21,960</td><td><span class="status-badge status-settled">Completed</span></td></tr>
+                <tr><td>15 Feb 2024</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20240215-3340</td><td>Annual Premium — POL-2024-002 (Honda CB150)</td><td><span class="notify-count" style="background:#FEE2E2;color:#991B1B;font-size:0.75rem;">Debit</span></td><td style="color:#EF4444;font-weight:700;">-9,152</td><td><span class="status-badge status-settled">Completed</span></td></tr>
+                <tr><td>01 Mar 2023</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20230301-0891</td><td>Annual Premium — POL-2023-047 (Suzuki Swift)</td><td><span class="notify-count" style="background:#FEE2E2;color:#991B1B;font-size:0.75rem;">Debit</span></td><td style="color:#EF4444;font-weight:700;">-8,500</td><td><span class="status-badge status-settled">Completed</span></td></tr>
+                <tr><td>15 Jan 2023</td><td style="font-family:monospace;font-size:0.82rem;">TXN-20230115-0042</td><td>Initial Enrollment — Customer Account Setup</td><td><span class="notify-count bg-brand-soft" style="color:var(--primary);font-size:0.75rem;">System</span></td><td style="color:var(--text-muted);font-weight:600;">-</td><td><span class="status-badge status-settled">Completed</span></td></tr>
             </tbody>
         </table>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

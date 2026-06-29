@@ -10,12 +10,12 @@
 }
 @section sidebar { @await Html.PartialAsync("_ComplianceSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Approved Reviews</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-check-circle text-success me-2"></i>Approved Compliance Reviews</h1><p class="page-desc">Claims that passed compliance review. @approved.Count approved.</p></div>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Approved Reviews</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-check-circle text-success margin-right-sm"></i>Approved Compliance Reviews</h1><p class="page-desc">Claims that passed compliance review. @approved.Count approved.</p></div>
 <div class="table-wrapper">
     <div class="table-header"><span class="table-title">Approved Reviews</span></div>
     <div class="table-responsive">
-        <table class="table-custom">
+        <table class="data-table">
             <thead><tr><th>Claim ID</th><th>Customer</th><th>Incident</th><th>Fraud Score</th><th>Risk Level</th><th>Decision</th><th>Date</th></tr></thead>
             <tbody>
                 @foreach(var c in approved){
@@ -23,9 +23,9 @@
                     <td><strong>@c.ClaimId</strong></td>
                     <td>@c.CustomerName</td>
                     <td>@c.IncidentType</td>
-                    <td><span class="status-badge badge-settled">@c.FraudScore — @c.RiskLevel</span></td>
+                    <td><span class="status-badge status-settled">@c.FraudScore — @c.RiskLevel</span></td>
                     <td>@c.RiskLevel Risk</td>
-                    <td><span class="status-badge badge-settled">Approved</span></td>
+                    <td><span class="status-badge status-settled">Approved</span></td>
                     <td>@(c.Status=="Settled"?"19 Jun 2024":"09 May 2024")</td>
                 </tr>
                 }
@@ -33,4 +33,3 @@
         </table>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

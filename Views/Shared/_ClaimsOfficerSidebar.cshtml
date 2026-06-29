@@ -11,7 +11,7 @@
         <div class="sidebar-section-label">Claims</div>
         <a href="/ClaimsOfficer/NewClaims" class="@(ViewData["Active"]?.ToString()=="NewClaims"?"active":"")">
             <i class="fa-solid fa-file-circle-plus"></i> New Claims
-            <span class="badge bg-danger">2</span>
+            <span class="notify-count bg-red">2</span>
         </a>
         <div class="sidebar-submenu">
             <a href="/ClaimsOfficer/RegisteredClaims" class="@(ViewData["Active"]?.ToString()=="RegisteredClaims"?"active":"")">Registered Claims</a>
@@ -29,12 +29,12 @@
         </a>
         <a href="/ClaimsOfficer/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
             <i class="fa-solid fa-bell"></i> Notifications
-            <span class="badge bg-danger">4</span>
+            <span class="notify-count bg-red">4</span>
         </a>
         <a href="/ClaimsOfficer/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
             <i class="fa-solid fa-circle-user"></i> Profile
         </a>
-        <div class="divider mx-3"></div>
+        <div class="divider margin-x-md"></div>
         <a href="/Home/Index"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
     </nav>
 </aside>

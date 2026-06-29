@@ -10,28 +10,28 @@
 @section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/ClaimsOfficer/NewClaims">New Claims</a></li><li class="breadcrumb-item active">Verify Documents</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
-    <div><h1 class="page-title"><i class="fa-solid fa-file-check text-primary-custom me-2"></i>Verify Claim Documents</h1><p class="page-desc">Review and verify all documents submitted by the customer for claim CLM-2024-0134.</p></div>
-    <div class="d-flex gap-2">
-        <a href="/ClaimsOfficer/AssignSurveyOfficer" class="btn btn-primary-custom"><i class="fa-solid fa-check me-1"></i>Mark Verified & Assign Surveyor</a>
-        <button class="btn btn-outline-custom" style="border-color:#EF4444;color:#EF4444;"><i class="fa-solid fa-x me-1"></i>Reject Documents</button>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="trail-item"><a href="/ClaimsOfficer/NewClaims">New Claims</a></li><li class="trail-item active">Verify Documents</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
+    <div><h1 class="page-title"><i class="fa-solid fa-file-check text-brand margin-right-sm"></i>Verify Claim Documents</h1><p class="page-desc">Review and verify all documents submitted by the customer for claim CLM-2024-0134.</p></div>
+    <div class="flex gap-sm">
+        <a href="/ClaimsOfficer/AssignSurveyOfficer" class="action-btn primary-btn"><i class="fa-solid fa-check margin-right-xs"></i>Mark Verified & Assign Surveyor</a>
+        <button class="action-btn outline-btn" style="border-color:#EF4444;color:#EF4444;"><i class="fa-solid fa-x margin-right-xs"></i>Reject Documents</button>
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-main">
         <!-- Claim Summary -->
         <div style="background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);border-radius:var(--radius);padding:20px 24px;color:white;margin-bottom:20px;">
-            <div class="row g-2">
-                <div class="col-md-3"><div style="font-size:0.72rem;opacity:0.7;">Claim ID</div><div style="font-weight:700;">CLM-2024-0134</div></div>
-                <div class="col-md-3"><div style="font-size:0.72rem;opacity:0.7;">Customer</div><div style="font-weight:700;">Priya Patel</div></div>
-                <div class="col-md-3"><div style="font-size:0.72rem;opacity:0.7;">Incident</div><div style="font-weight:700;">Flood Damage</div></div>
-                <div class="col-md-3"><div style="font-size:0.72rem;opacity:0.7;">Amount</div><div style="font-weight:700;">Rs. 5,50,000</div></div>
+            <div class="layout-row layout-row--gap-sm">
+                <div class="span-md-quarter"><div style="font-size:0.72rem;opacity:0.7;">Claim ID</div><div style="font-weight:700;">CLM-2024-0134</div></div>
+                <div class="span-md-quarter"><div style="font-size:0.72rem;opacity:0.7;">Customer</div><div style="font-weight:700;">Priya Patel</div></div>
+                <div class="span-md-quarter"><div style="font-size:0.72rem;opacity:0.7;">Incident</div><div style="font-weight:700;">Flood Damage</div></div>
+                <div class="span-md-quarter"><div style="font-size:0.72rem;opacity:0.7;">Amount</div><div style="font-weight:700;">Rs. 5,50,000</div></div>
             </div>
         </div>
         <!-- Documents -->
-        <div class="card-custom">
+        <div class="panel-card">
             <div class="form-section-title"><i class="fa-solid fa-folder-open"></i>Submitted Documents</div>
             @foreach(var (docName, docSize, docType, status, color) in new []{
                 ("Aadhaar/PAN_priya_patel.pdf","0.5 MB","Identity Document","Verified","#22C55E"),
@@ -50,16 +50,16 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
                     <span style="font-size:0.78rem;font-weight:700;color:@color;">@status</span>
-                    <button class="btn btn-sm btn-outline-custom" style="font-size:0.72rem;padding:3px 10px;border-color:@color;color:@color;">@(status=="Verified"?"Re-check":"Verify")</button>
-                    <button class="btn btn-sm" style="font-size:0.72rem;padding:3px 8px;background:#F8FAFF;border:1px solid var(--border-color);"><i class="fa-solid fa-eye"></i></button>
+                    <button class="action-btn action-compact outline-btn" style="font-size:0.72rem;padding:3px 10px;border-color:@color;color:@color;">@(status=="Verified"?"Re-check":"Verify")</button>
+                    <button class="action-btn action-compact" style="font-size:0.72rem;padding:3px 8px;background:#F8FAFF;border:1px solid var(--border-color);"><i class="fa-solid fa-eye"></i></button>
                 </div>
             </div>
             }
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-clipboard-check text-primary-custom me-2"></i>Verification Checklist</h6>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-clipboard-check text-brand margin-right-sm"></i>Verification Checklist</h6>
             @foreach(var (item, done) in new []{
                 ("Aadhaar/PAN matches policy holder name",true),
                 ("Vehicle registration is valid",true),
@@ -70,21 +70,20 @@
                 ("No prior claims for same incident",true)
             }){
             <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4FF;">
-                <input type="checkbox" class="form-check-input" @(done?"checked":"") style="width:16px;height:16px;" />
+                <input type="checkbox" class="field-check-input" @(done?"checked":"") style="width:16px;height:16px;" />
                 <span style="font-size:0.82rem;color:@(done?"var(--text-dark)":"var(--text-muted)");">@item</span>
             </div>
             }
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-comment text-primary-custom me-2"></i>Officer Notes</h6>
-            <textarea class="form-control form-control-custom" rows="4" placeholder="Add verification notes, remarks or flags...">Checking FIR authenticity with Dharavi Police Station. Vehicle photos are inconsistent with flood damage pattern. Flagging for enhanced review.</textarea>
-            <div class="mt-3">
-                <div class="d-flex gap-2 flex-wrap">
-                    <button class="btn btn-primary-custom btn-sm"><i class="fa-solid fa-check me-1"></i>Verify All & Proceed</button>
-                    <button class="btn btn-sm" style="border:1px solid #EF4444;color:#EF4444;border-radius:8px;background:transparent;font-weight:600;font-size:0.82rem;"><i class="fa-solid fa-flag me-1"></i>Flag Suspicious</button>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-comment text-brand margin-right-sm"></i>Officer Notes</h6>
+            <textarea class="field-input" rows="4" placeholder="Add verification notes, remarks or flags...">Checking FIR authenticity with Dharavi Police Station. Vehicle photos are inconsistent with flood damage pattern. Flagging for enhanced review.</textarea>
+            <div class="margin-top-md">
+                <div class="flex gap-sm flex-wrap">
+                    <button class="action-btn primary-btn action-compact"><i class="fa-solid fa-check margin-right-xs"></i>Verify All & Proceed</button>
+                    <button class="action-btn action-compact" style="border:1px solid #EF4444;color:#EF4444;border-radius:8px;background:transparent;font-weight:600;font-size:0.82rem;"><i class="fa-solid fa-flag margin-right-xs"></i>Flag Suspicious</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

@@ -9,38 +9,37 @@
 }
 @section sidebar { @await Html.PartialAsync("_AdminSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Staff</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
-    <div><h1 class="page-title"><i class="fa-solid fa-user-tie text-primary-custom me-2"></i>Staff Management</h1><p class="page-desc">Manage all staff members. @SampleData.Staff.Count staff registered.</p></div>
-    <a href="#" class="btn btn-accent"><i class="fa-solid fa-user-plus me-2"></i>Add Staff Member</a>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="trail-item active">Staff</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
+    <div><h1 class="page-title"><i class="fa-solid fa-user-tie text-brand margin-right-sm"></i>Staff Management</h1><p class="page-desc">Manage all staff members. @SampleData.Staff.Count staff registered.</p></div>
+    <a href="#" class="action-btn accent-btn"><i class="fa-solid fa-user-plus margin-right-sm"></i>Add Staff Member</a>
 </div>
-<div class="row g-4 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Claims Officers</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Claims Officer")</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Survey Officers</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Survey Officer")</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Compliance Officers</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Compliance Officer")</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="stat-label">Admins</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Admin")</div></div></div>
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Claims Officers</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Claims Officer")</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Survey Officers</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Survey Officer")</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Compliance Officers</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Compliance Officer")</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="stat-label">Admins</div><div class="stat-value">@SampleData.Staff.Count(s=>s.Role=="Admin")</div></div></div>
 </div>
 <div class="table-wrapper">
     <div class="table-header"><span class="table-title">Staff Register</span></div>
     <div class="table-responsive">
-        <table class="table-custom">
+        <table class="data-table">
             <thead><tr><th>Staff ID</th><th>Name</th><th>Role</th><th>Department</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
                 @foreach(var s in SampleData.Staff){
                 <tr>
                     <td style="font-weight:600;">@s.StaffId</td>
                     <td><div style="font-weight:600;">@s.FullName</div></td>
-                    <td><span class="badge" style="background:@(s.Role=="Claims Officer"?"#DBEAFE":s.Role=="Survey Officer"?"#D1FAE5":s.Role=="Compliance Officer"?"#EDE9FE":"#FEF9C3");color:@(s.Role=="Claims Officer"?"#1D4ED8":s.Role=="Survey Officer"?"#065F46":s.Role=="Compliance Officer"?"#7C3AED":"#854D0E");font-size:0.75rem;">@s.Role</span></td>
+                    <td><span class="notify-count" style="background:@(s.Role=="Claims Officer"?"#DBEAFE":s.Role=="Survey Officer"?"#D1FAE5":s.Role=="Compliance Officer"?"#EDE9FE":"#FEF9C3");color:@(s.Role=="Claims Officer"?"#1D4ED8":s.Role=="Survey Officer"?"#065F46":s.Role=="Compliance Officer"?"#7C3AED":"#854D0E");font-size:0.75rem;">@s.Role</span></td>
                     <td>@s.Department</td>
                     <td style="font-size:0.82rem;">@s.Email</td>
                     <td style="font-size:0.82rem;">@s.Phone</td>
                     <td style="font-size:0.82rem;">@s.JoinDate</td>
-                    <td><span class="status-badge badge-active">@s.Status</span></td>
-                    <td><a href="#" class="btn btn-sm btn-primary-custom">Edit</a></td>
+                    <td><span class="status-badge status-active">@s.Status</span></td>
+                    <td><a href="#" class="action-btn action-compact primary-btn">Edit</a></td>
                 </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

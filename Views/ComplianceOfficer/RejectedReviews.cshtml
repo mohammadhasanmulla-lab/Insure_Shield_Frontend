@@ -10,12 +10,12 @@
 }
 @section sidebar { @await Html.PartialAsync("_ComplianceSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Rejected Reviews</li></ol></nav>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ComplianceOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Rejected Reviews</li></ol></nav>
 <div class="page-header"><h1 class="page-title"><i class="fa-solid fa-ban" style="color:#EF4444;margin-right:8px;"></i>Rejected Compliance Reviews</h1><p class="page-desc">Claims rejected due to high fraud risk. @rejected.Count rejection(s).</p></div>
 <div class="table-wrapper">
     <div class="table-header"><span class="table-title">Rejected Reviews</span></div>
     <div class="table-responsive">
-        <table class="table-custom">
+        <table class="data-table">
             <thead><tr><th>Claim ID</th><th>Customer</th><th>Incident</th><th>Fraud Score</th><th>Key Reason</th><th>Decision</th></tr></thead>
             <tbody>
                 @foreach(var c in rejected){
@@ -23,13 +23,12 @@
                     <td><strong>@c.ClaimId</strong></td>
                     <td>@c.CustomerName</td>
                     <td>@c.IncidentType</td>
-                    <td><span class="status-badge badge-rejected">@c.FraudScore — High Risk</span></td>
+                    <td><span class="status-badge status-rejected">@c.FraudScore — High Risk</span></td>
                     <td style="font-size:0.82rem;color:var(--text-muted);">@(c.FraudScore==89?"Vehicle not found, social media inconsistency":"Multiple claims, damage inconsistency")</td>
-                    <td><span class="status-badge badge-rejected">Rejected</span></td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
                 </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

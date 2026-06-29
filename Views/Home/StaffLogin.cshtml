@@ -5,13 +5,13 @@
 @section navbar { @await Html.PartialAsync("_PublicNavbar") }
 
 <div style="min-height:100vh;background:var(--bg-light);display:flex;align-items:center;padding:60px 0;">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                <div class="row g-0 shadow-lg rounded-4 overflow-hidden">
-                    <div class="col-lg-5 d-none d-lg-flex" style="background:linear-gradient(135deg,#1B2B4B 0%,#263238 100%);padding:48px;flex-direction:column;justify-content:space-between;">
+    <div class="site-container">
+        <div class="layout-row justify-center">
+            <div class="span-lg-wide">
+                <div class="layout-row layout-row--flush shadow-deep rounded-lg clip-overflow">
+                    <div class="span-lg-five hidden flex-on-desktop" style="background:linear-gradient(135deg,#1B2B4B 0%,#263238 100%);padding:48px;flex-direction:column;justify-content:space-between;">
                         <div>
-                            <div class="d-flex align-items-center gap-2 mb-4">
+                            <div class="flex align-center gap-sm margin-bottom-lg">
                                 <div class="brand-logo"><i class="fa-solid fa-shield-halved" style="color:var(--primary);font-size:18px;"></i></div>
                                 <span class="brand-name" style="color:white;">Shield<span style="color:#FFD54F;">Insure</span></span>
                             </div>
@@ -20,58 +20,58 @@
                         </div>
                         <div>
                             <h6 style="color:rgba(255,255,255,0.5);font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">Staff Roles</h6>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span style="background:rgba(21,101,192,0.3);color:#90CAF9;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-crown me-1"></i>Admin</span>
-                                <span style="background:rgba(255,111,0,0.2);color:#FFCC80;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-file-check me-1"></i>Claims Officer</span>
-                                <span style="background:rgba(76,175,80,0.2);color:#A5D6A7;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-car me-1"></i>Survey Officer</span>
-                                <span style="background:rgba(156,39,176,0.2);color:#CE93D8;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-shield me-1"></i>Compliance</span>
+                            <div class="flex flex-wrap gap-sm">
+                                <span style="background:rgba(21,101,192,0.3);color:#90CAF9;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-crown margin-right-xs"></i>Admin</span>
+                                <span style="background:rgba(255,111,0,0.2);color:#FFCC80;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-file-check margin-right-xs"></i>Claims Officer</span>
+                                <span style="background:rgba(76,175,80,0.2);color:#A5D6A7;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-car margin-right-xs"></i>Survey Officer</span>
+                                <span style="background:rgba(156,39,176,0.2);color:#CE93D8;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;"><i class="fa-solid fa-shield margin-right-xs"></i>Compliance</span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-7" style="background:white;padding:48px;">
+                    <div class="span-lg-seven" style="background:white;padding:48px;">
                         <a href="/Home/LoginSelection" style="color:var(--text-muted);font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:28px;"><i class="fa-solid fa-arrow-left"></i> Back to Login Selection</a>
                         <h3 style="font-weight:800;margin-bottom:6px;font-family:'Poppins',sans-serif;">Staff Login</h3>
                         <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:24px;">Sign in with your staff credentials.</p>
                         <div style="background:#FFF8E1;border:1px solid #FFE082;border-radius:10px;padding:14px 16px;margin-bottom:24px;">
-                            <p style="margin:0 0 8px 0;font-size:0.8rem;color:#B45309;font-weight:700;"><i class="fa-solid fa-circle-info me-2"></i>Demo Staff Accounts:</p>
-                            <div class="row g-1" style="font-size:0.75rem;color:#92400E;">
-                                <div class="col-6"><strong>Admin:</strong> anita.kapoor / admin@123</div>
-                                <div class="col-6"><strong>Claims Officer:</strong> rajesh.kumar / claims@123</div>
-                                <div class="col-6"><strong>Survey Officer:</strong> suresh.reddy / survey@123</div>
-                                <div class="col-6"><strong>Compliance:</strong> anil.desai / comp@123</div>
+                            <p style="margin:0 0 8px 0;font-size:0.8rem;color:#B45309;font-weight:700;"><i class="fa-solid fa-circle-info margin-right-sm"></i>Demo Staff Accounts:</p>
+                            <div class="layout-row layout-row--gap-xs" style="font-size:0.75rem;color:#92400E;">
+                                <div class="span-half"><strong>Admin:</strong> anita.kapoor / admin@123</div>
+                                <div class="span-half"><strong>Claims Officer:</strong> rajesh.kumar / claims@123</div>
+                                <div class="span-half"><strong>Survey Officer:</strong> suresh.reddy / survey@123</div>
+                                <div class="span-half"><strong>Compliance:</strong> anil.desai / comp@123</div>
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label-custom">Staff Role <span class="required-star">*</span></label>
-                            <select class="form-select form-control-custom">
+                        <div class="margin-bottom-md">
+                            <label class="field-label">Staff Role <span class="required-star">*</span></label>
+                            <select class="field-select field-input">
                                 <option value="claims">Claims Officer</option>
                                 <option value="survey">Survey Officer</option>
                                 <option value="compliance">Compliance Officer</option>
                                 <option value="admin">Admin</option>
                             </select>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label-custom">Staff ID / Username <span class="required-star">*</span></label>
+                        <div class="margin-bottom-md">
+                            <label class="field-label">Staff ID / Username <span class="required-star">*</span></label>
                             <div style="position:relative;">
                                 <i class="fa-solid fa-id-badge" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                <input type="text" class="form-control form-control-custom" value="rajesh.kumar" style="padding-left:40px;" />
+                                <input type="text" class="field-input" value="rajesh.kumar" style="padding-left:40px;" />
                             </div>
                         </div>
-                        <div class="mb-4">
-                            <label class="form-label-custom">Password <span class="required-star">*</span></label>
+                        <div class="margin-bottom-lg">
+                            <label class="field-label">Password <span class="required-star">*</span></label>
                             <div style="position:relative;">
                                 <i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                <input type="password" class="form-control form-control-custom" value="claims@123" style="padding-left:40px;" />
+                                <input type="password" class="field-input" value="claims@123" style="padding-left:40px;" />
                             </div>
                         </div>
-                        <div class="row g-2 mb-3">
-                            <div class="col-6"><a href="/ClaimsOfficer/Dashboard" class="btn btn-primary-custom w-100"><i class="fa-solid fa-file-check me-1"></i>Claims Officer</a></div>
-                            <div class="col-6"><a href="/SurveyOfficer/Dashboard" class="btn w-100" style="background:#37474F;color:white;font-weight:600;border-radius:8px;"><i class="fa-solid fa-car me-1"></i>Survey Officer</a></div>
-                            <div class="col-6"><a href="/ComplianceOfficer/Dashboard" class="btn w-100" style="background:#6A1B9A;color:white;font-weight:600;border-radius:8px;"><i class="fa-solid fa-shield me-1"></i>Compliance</a></div>
-                            <div class="col-6"><a href="/Admin/Dashboard" class="btn btn-accent w-100"><i class="fa-solid fa-crown me-1"></i>Admin Portal</a></div>
+                        <div class="layout-row layout-row--gap-sm margin-bottom-md">
+                            <div class="span-half"><a href="/ClaimsOfficer/Dashboard" class="action-btn primary-btn width-full"><i class="fa-solid fa-file-check margin-right-xs"></i>Claims Officer</a></div>
+                            <div class="span-half"><a href="/SurveyOfficer/Dashboard" class="action-btn width-full" style="background:#37474F;color:white;font-weight:600;border-radius:8px;"><i class="fa-solid fa-car margin-right-xs"></i>Survey Officer</a></div>
+                            <div class="span-half"><a href="/ComplianceOfficer/Dashboard" class="action-btn width-full" style="background:#6A1B9A;color:white;font-weight:600;border-radius:8px;"><i class="fa-solid fa-shield margin-right-xs"></i>Compliance</a></div>
+                            <div class="span-half"><a href="/Admin/Dashboard" class="action-btn accent-btn width-full"><i class="fa-solid fa-crown margin-right-xs"></i>Admin Portal</a></div>
                         </div>
                         <div style="text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--border-color);">
-                            <p style="font-size:0.78rem;color:var(--text-muted);margin:0;"><i class="fa-solid fa-lock me-1"></i>Secured with 256-bit SSL Encryption &nbsp;|&nbsp; <i class="fa-solid fa-circle-check text-success me-1"></i>Activity Logged</p>
+                            <p style="font-size:0.78rem;color:var(--text-muted);margin:0;"><i class="fa-solid fa-lock margin-right-xs"></i>Secured with 256-bit SSL Encryption &nbsp;|&nbsp; <i class="fa-solid fa-circle-check text-success margin-right-xs"></i>Activity Logged</p>
                         </div>
                     </div>
                 </div>
@@ -80,4 +80,3 @@
     </div>
 </div>
 @section footer { @await Html.PartialAsync("_PublicFooter") }
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

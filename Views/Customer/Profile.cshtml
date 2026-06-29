@@ -11,69 +11,68 @@
 @section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Profile</li></ol></nav>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="trail-item active">Profile</li></ol></nav>
 <div class="profile-header">
-    <div class="d-flex align-items-center gap-4">
+    <div class="flex align-center gap-lg">
         <div class="profile-avatar-lg">AS</div>
         <div>
             <h3 style="font-weight:800;margin-bottom:4px;font-family:'Poppins',sans-serif;">@customer.FullName</h3>
-            <div style="opacity:0.8;font-size:0.88rem;"><i class="fa-solid fa-id-card me-2"></i>Customer ID: @customer.CustomerId</div>
-            <div style="opacity:0.8;font-size:0.88rem;margin-top:4px;"><i class="fa-solid fa-calendar me-2"></i>Member since @customer.JoinDate</div>
+            <div style="opacity:0.8;font-size:0.88rem;"><i class="fa-solid fa-id-card margin-right-sm"></i>Customer ID: @customer.CustomerId</div>
+            <div style="opacity:0.8;font-size:0.88rem;margin-top:4px;"><i class="fa-solid fa-calendar margin-right-sm"></i>Member since @customer.JoinDate</div>
         </div>
-        <div class="ms-auto"><span class="status-badge badge-active">Active Customer</span></div>
+        <div class="margin-left-auto"><span class="status-badge status-active">Active Customer</span></div>
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="form-card mb-4">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-main">
+        <div class="form-card margin-bottom-lg">
             <div class="form-section-title"><i class="fa-solid fa-user"></i>Personal Information</div>
-            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label-custom">Full Name</label><input type="text" class="form-control form-control-custom" value="@customer.FullName" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Aadhaar/PAN Number</label><input type="text" class="form-control form-control-custom" value="@customer.NIC" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Email Address</label><input type="email" class="form-control form-control-custom" value="@customer.Email" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Phone Number</label><input type="text" class="form-control form-control-custom" value="@customer.Phone" /></div>
-                <div class="col-12"><label class="form-label-custom">Address</label><textarea class="form-control form-control-custom" rows="2">@customer.Address</textarea></div>
+            <div class="layout-row layout-row--gap-md">
+                <div class="span-md-half"><label class="field-label">Full Name</label><input type="text" class="field-input" value="@customer.FullName" /></div>
+                <div class="span-md-half"><label class="field-label">Aadhaar/PAN Number</label><input type="text" class="field-input" value="@customer.NIC" /></div>
+                <div class="span-md-half"><label class="field-label">Email Address</label><input type="email" class="field-input" value="@customer.Email" /></div>
+                <div class="span-md-half"><label class="field-label">Phone Number</label><input type="text" class="field-input" value="@customer.Phone" /></div>
+                <div class="span-full"><label class="field-label">Address</label><textarea class="field-input" rows="2">@customer.Address</textarea></div>
             </div>
             <div class="divider"></div>
-            <div class="d-flex gap-2"><button class="btn btn-primary-custom"><i class="fa-solid fa-save me-2"></i>Save Changes</button><button class="btn btn-outline-custom">Cancel</button></div>
+            <div class="flex gap-sm"><button class="action-btn primary-btn"><i class="fa-solid fa-save margin-right-sm"></i>Save Changes</button><button class="action-btn outline-btn">Cancel</button></div>
         </div>
-        <div class="form-card mb-4">
+        <div class="form-card margin-bottom-lg">
             <div class="form-section-title"><i class="fa-solid fa-lock"></i>Change Password</div>
-            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label-custom">Current Password</label><input type="password" class="form-control form-control-custom" placeholder="Current password" /></div>
-                <div class="col-md-6"><label class="form-label-custom">New Password</label><input type="password" class="form-control form-control-custom" placeholder="New password" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Confirm New Password</label><input type="password" class="form-control form-control-custom" placeholder="Repeat new password" /></div>
+            <div class="layout-row layout-row--gap-md">
+                <div class="span-md-half"><label class="field-label">Current Password</label><input type="password" class="field-input" placeholder="Current password" /></div>
+                <div class="span-md-half"><label class="field-label">New Password</label><input type="password" class="field-input" placeholder="New password" /></div>
+                <div class="span-md-half"><label class="field-label">Confirm New Password</label><input type="password" class="field-input" placeholder="Repeat new password" /></div>
             </div>
-            <div class="mt-3"><button class="btn btn-primary-custom">Update Password</button></div>
+            <div class="margin-top-md"><button class="action-btn primary-btn">Update Password</button></div>
         </div>
         <div class="form-card">
             <div class="form-section-title"><i class="fa-solid fa-bell"></i>Notification Preferences</div>
-            <div class="row g-2">
-                <div class="col-md-6"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" checked class="form-check-input" /><span style="font-size:0.85rem;">Email Notifications</span></div></div>
-                <div class="col-md-6"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" checked class="form-check-input" /><span style="font-size:0.85rem;">SMS Alerts</span></div></div>
-                <div class="col-md-6"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" checked class="form-check-input" /><span style="font-size:0.85rem;">Claim Status Updates</span></div></div>
-                <div class="col-md-6"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" class="form-check-input" /><span style="font-size:0.85rem;">Marketing Emails</span></div></div>
+            <div class="layout-row layout-row--gap-sm">
+                <div class="span-md-half"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" checked class="field-check-input" /><span style="font-size:0.85rem;">Email Notifications</span></div></div>
+                <div class="span-md-half"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" checked class="field-check-input" /><span style="font-size:0.85rem;">SMS Alerts</span></div></div>
+                <div class="span-md-half"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" checked class="field-check-input" /><span style="font-size:0.85rem;">Claim Status Updates</span></div></div>
+                <div class="span-md-half"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" class="field-check-input" /><span style="font-size:0.85rem;">Marketing Emails</span></div></div>
             </div>
-            <div class="mt-3"><button class="btn btn-primary-custom">Save Preferences</button></div>
+            <div class="margin-top-md"><button class="action-btn primary-btn">Save Preferences</button></div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-bar text-primary-custom me-2"></i>Account Summary</h6>
-            <div class="d-flex justify-content-between py-2 border-bottom"><span style="font-size:0.85rem;">Total Policies</span><span style="font-weight:700;">@customer.TotalPolicies</span></div>
-            <div class="d-flex justify-content-between py-2 border-bottom"><span style="font-size:0.85rem;">Total Claims Filed</span><span style="font-weight:700;">@customer.TotalClaims</span></div>
-            <div class="d-flex justify-content-between py-2 border-bottom"><span style="font-size:0.85rem;">Claims Settled</span><span style="font-weight:700;color:#16A34A;">1</span></div>
-            <div class="d-flex justify-content-between py-2"><span style="font-size:0.85rem;">Account Status</span><span class="status-badge badge-active">@customer.Status</span></div>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-bar text-brand margin-right-sm"></i>Account Summary</h6>
+            <div class="flex justify-between pad-y-sm border-bottom"><span style="font-size:0.85rem;">Total Policies</span><span style="font-weight:700;">@customer.TotalPolicies</span></div>
+            <div class="flex justify-between pad-y-sm border-bottom"><span style="font-size:0.85rem;">Total Claims Filed</span><span style="font-weight:700;">@customer.TotalClaims</span></div>
+            <div class="flex justify-between pad-y-sm border-bottom"><span style="font-size:0.85rem;">Claims Settled</span><span style="font-weight:700;color:#16A34A;">1</span></div>
+            <div class="flex justify-between pad-y-sm"><span style="font-size:0.85rem;">Account Status</span><span class="status-badge status-active">@customer.Status</span></div>
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-shield-check text-primary-custom me-2"></i>KYC Status</h6>
-            <div class="d-flex align-items-center gap-2 mb-2"><i class="fa-solid fa-check-circle text-success"></i><span style="font-size:0.85rem;">Aadhaar/PAN Verified</span></div>
-            <div class="d-flex align-items-center gap-2 mb-2"><i class="fa-solid fa-check-circle text-success"></i><span style="font-size:0.85rem;">Email Verified</span></div>
-            <div class="d-flex align-items-center gap-2 mb-2"><i class="fa-solid fa-check-circle text-success"></i><span style="font-size:0.85rem;">Phone Verified</span></div>
-            <div class="d-flex align-items-center gap-2"><i class="fa-solid fa-times-circle" style="color:#EF4444;"></i><span style="font-size:0.85rem;color:var(--text-muted);">Bank Account Not Linked</span></div>
-            <button class="btn btn-sm btn-primary-custom mt-3 w-100">Link Bank Account</button>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-shield-check text-brand margin-right-sm"></i>KYC Status</h6>
+            <div class="flex align-center gap-sm margin-bottom-sm"><i class="fa-solid fa-check-circle text-success"></i><span style="font-size:0.85rem;">Aadhaar/PAN Verified</span></div>
+            <div class="flex align-center gap-sm margin-bottom-sm"><i class="fa-solid fa-check-circle text-success"></i><span style="font-size:0.85rem;">Email Verified</span></div>
+            <div class="flex align-center gap-sm margin-bottom-sm"><i class="fa-solid fa-check-circle text-success"></i><span style="font-size:0.85rem;">Phone Verified</span></div>
+            <div class="flex align-center gap-sm"><i class="fa-solid fa-times-circle" style="color:#EF4444;"></i><span style="font-size:0.85rem;color:var(--text-muted);">Bank Account Not Linked</span></div>
+            <button class="action-btn action-compact primary-btn margin-top-md width-full">Link Bank Account</button>
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

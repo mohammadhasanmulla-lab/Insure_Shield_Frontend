@@ -11,36 +11,36 @@
 @section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Assessment Report</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
-    <div><h1 class="page-title"><i class="fa-solid fa-file-lines text-primary-custom me-2"></i>Assessment Report — @report.ReportId</h1><p class="page-desc">Final vehicle assessment report ready for submission to the Claims Officer.</p></div>
-    <div class="d-flex gap-2">
-        <a href="#" class="btn btn-outline-custom"><i class="fa-solid fa-print me-1"></i>Print</a>
-        <a href="/SurveyOfficer/SubmitAssessment" class="btn btn-accent"><i class="fa-solid fa-paper-plane me-2"></i>Submit Report</a>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Assessment Report</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
+    <div><h1 class="page-title"><i class="fa-solid fa-file-lines text-brand margin-right-sm"></i>Assessment Report — @report.ReportId</h1><p class="page-desc">Final vehicle assessment report ready for submission to the Claims Officer.</p></div>
+    <div class="flex gap-sm">
+        <a href="#" class="action-btn outline-btn"><i class="fa-solid fa-print margin-right-xs"></i>Print</a>
+        <a href="/SurveyOfficer/SubmitAssessment" class="action-btn accent-btn"><i class="fa-solid fa-paper-plane margin-right-sm"></i>Submit Report</a>
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-12">
-        <div class="card-custom" style="border:2px solid var(--primary);">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-full">
+        <div class="panel-card" style="border:2px solid var(--primary);">
             <div style="text-align:center;padding-bottom:16px;border-bottom:1px solid var(--border-color);margin-bottom:20px;">
                 <h4 style="font-weight:800;font-family:'Poppins',sans-serif;color:var(--primary);">ShieldInsure — Vehicle Survey Assessment Report</h4>
                 <div style="color:var(--text-muted);font-size:0.85rem;">Report ID: @report.ReportId &nbsp;|&nbsp; Claim: @report.ClaimId &nbsp;|&nbsp; Date: @report.InspectionDate</div>
             </div>
-            <div class="row g-4">
-                <div class="col-md-6">
+            <div class="layout-row layout-row--gap-lg">
+                <div class="span-md-half">
                     <div class="form-section-title" style="margin-bottom:12px;"><i class="fa-solid fa-file-shield"></i>Claim Information</div>
-                    <div class="info-grid"><div class="info-item"><div class="info-label">Claim ID</div><div class="info-value">@report.ClaimId</div></div><div class="info-item"><div class="info-label">Survey Officer</div><div class="info-value">@report.SurveyOfficer</div></div><div class="info-item"><div class="info-label">Inspection Date</div><div class="info-value">@report.InspectionDate</div></div><div class="info-item"><div class="info-label">Report Status</div><div class="info-value"><span class="status-badge badge-approved">@report.Status</span></div></div></div>
+                    <div class="info-grid"><div class="info-item"><div class="info-label">Claim ID</div><div class="info-value">@report.ClaimId</div></div><div class="info-item"><div class="info-label">Survey Officer</div><div class="info-value">@report.SurveyOfficer</div></div><div class="info-item"><div class="info-label">Inspection Date</div><div class="info-value">@report.InspectionDate</div></div><div class="info-item"><div class="info-label">Report Status</div><div class="info-value"><span class="status-badge status-approved">@report.Status</span></div></div></div>
                 </div>
-                <div class="col-md-6">
+                <div class="span-md-half">
                     <div class="form-section-title" style="margin-bottom:12px;"><i class="fa-solid fa-car"></i>Assessment Results</div>
-                    <div class="info-grid"><div class="info-item"><div class="info-label">Vehicle Condition</div><div class="info-value">@report.VehicleCondition</div></div><div class="info-item"><div class="info-label">Damage Level</div><div class="info-value"><span class="badge" style="background:#FEF9C3;color:#854D0E;">@report.DamageLevel</span></div></div><div class="info-item"><div class="info-label">Market Value</div><div class="info-value">Rs. @report.MarketValue.ToString("N0")</div></div><div class="info-item"><div class="info-label">Estimated Repair</div><div class="info-value" style="color:var(--accent);font-weight:700;">Rs. @report.EstimatedRepairCost.ToString("N0")</div></div></div>
+                    <div class="info-grid"><div class="info-item"><div class="info-label">Vehicle Condition</div><div class="info-value">@report.VehicleCondition</div></div><div class="info-item"><div class="info-label">Damage Level</div><div class="info-value"><span class="notify-count" style="background:#FEF9C3;color:#854D0E;">@report.DamageLevel</span></div></div><div class="info-item"><div class="info-label">Market Value</div><div class="info-value">Rs. @report.MarketValue.ToString("N0")</div></div><div class="info-item"><div class="info-label">Estimated Repair</div><div class="info-value" style="color:var(--accent);font-weight:700;">Rs. @report.EstimatedRepairCost.ToString("N0")</div></div></div>
                 </div>
             </div>
             <div class="divider"></div>
-            <div class="mb-4"><div class="form-section-title" style="margin-bottom:8px;"><i class="fa-solid fa-clipboard-list"></i>Damage Description</div><p style="font-size:0.875rem;line-height:1.8;color:var(--text-dark);">@report.DamageDescription</p></div>
+            <div class="margin-bottom-lg"><div class="form-section-title" style="margin-bottom:8px;"><i class="fa-solid fa-clipboard-list"></i>Damage Description</div><p style="font-size:0.875rem;line-height:1.8;color:var(--text-dark);">@report.DamageDescription</p></div>
             <div style="background:#F0F7FF;border-radius:10px;padding:18px;border-left:4px solid var(--primary);">
-                <div style="font-weight:800;font-size:0.95rem;color:var(--primary);margin-bottom:6px;"><i class="fa-solid fa-gavel me-2"></i>Survey Officer Recommendation</div>
+                <div style="font-weight:800;font-size:0.95rem;color:var(--primary);margin-bottom:6px;"><i class="fa-solid fa-gavel margin-right-sm"></i>Survey Officer Recommendation</div>
                 <p style="font-size:0.9rem;font-weight:600;color:var(--text-dark);margin:0;">@report.Recommendation</p>
             </div>
             <div class="divider"></div>
@@ -51,4 +51,3 @@
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

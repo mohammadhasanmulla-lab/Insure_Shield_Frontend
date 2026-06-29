@@ -10,9 +10,9 @@
 @section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item"><a href="/Customer/Claims">My Claims</a></li><li class="breadcrumb-item active">Fraud Review</li></ol></nav>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="trail-item"><a href="/Customer/Claims">My Claims</a></li><li class="trail-item active">Fraud Review</li></ol></nav>
 <div class="page-header">
-    <h1 class="page-title"><i class="fa-solid fa-shield-halved text-primary-custom me-2"></i>Compliance & Fraud Review</h1>
+    <h1 class="page-title"><i class="fa-solid fa-shield-halved text-brand margin-right-sm"></i>Compliance & Fraud Review</h1>
     <p class="page-desc">Your claim is currently undergoing compliance review. This is a standard procedure to ensure claim integrity.</p>
 </div>
 
@@ -21,18 +21,18 @@
     <div><strong style="color:#B45309;">Claim CLM-2024-0112 Under Compliance Review</strong><p style="margin:4px 0 0;font-size:0.82rem;color:#92400E;">Your motorcycle theft claim is being reviewed by our Compliance Officer Anil Desai. Expected completion: 3–5 working days. You will be notified upon completion.</p></div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-4">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-third">
         <div class="fraud-score-card">
-            <h6 style="font-weight:700;margin-bottom:20px;"><i class="fa-solid fa-shield-halved text-primary-custom me-2"></i>Current Fraud Score</h6>
-            <div class="fraud-gauge medium mx-auto mb-3"><span class="score">52</span><span class="label">Medium</span></div>
+            <h6 style="font-weight:700;margin-bottom:20px;"><i class="fa-solid fa-shield-halved text-brand margin-right-sm"></i>Current Fraud Score</h6>
+            <div class="fraud-gauge medium center-block margin-bottom-md"><span class="score">52</span><span class="label">Medium</span></div>
             <div style="font-weight:800;color:#CA8A04;font-size:1rem;margin-bottom:8px;">Medium Risk Level</div>
             <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.6;">Score 52/100 indicates medium risk. The Compliance Officer is conducting a detailed investigation before reaching a decision.</div>
         </div>
     </div>
-    <div class="col-lg-8">
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-list-check text-primary-custom me-2"></i>Compliance Check Progress</h6>
+    <div class="span-lg-main">
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-list-check text-brand margin-right-sm"></i>Compliance Check Progress</h6>
             @foreach (var (item, status, color, done) in new []{
                 ("Document Authenticity Verification","Completed","#22C55E",true),
                 ("FIR Cross-Reference with Police Records","Completed","#22C55E",true),
@@ -54,17 +54,17 @@
     </div>
 </div>
 
-<div class="row g-4 mt-0">
-    <div class="col-lg-6">
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-primary-custom me-2"></i>What is a Fraud Check?</h6>
+<div class="layout-row layout-row--gap-lg margin-top-none">
+    <div class="span-lg-half">
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-circle-info text-brand margin-right-sm"></i>What is a Fraud Check?</h6>
             <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.7;">A compliance and fraud check is a standard procedure conducted on all claims above Rs. 1,00,000. Our Compliance Officer reviews the survey report, verifies documents against external databases, analyzes historical claim patterns, and assigns a fraud risk score.</p>
             <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.7;margin-top:10px;">A medium risk score does not mean your claim is fraudulent — it simply means additional verification steps are required before a final decision.</p>
         </div>
     </div>
-    <div class="col-lg-6">
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-scale-balanced text-primary-custom me-2"></i>Risk Score Guide</h6>
+    <div class="span-lg-half">
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-scale-balanced text-brand margin-right-sm"></i>Risk Score Guide</h6>
             <div style="display:flex;align-items:center;gap:12px;padding:10px;background:#F0FDF4;border-radius:8px;margin-bottom:8px;">
                 <div class="fraud-gauge low" style="width:50px;height:50px;border-width:3px;"><span class="score" style="font-size:0.9rem;">0–30</span></div>
                 <div><div style="font-weight:700;color:#16A34A;font-size:0.88rem;">Low Risk</div><div style="font-size:0.78rem;color:var(--text-muted);">Fast-tracked for approval</div></div>
@@ -80,4 +80,3 @@
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

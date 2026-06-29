@@ -9,22 +9,22 @@
 @section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Reports</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-chart-bar text-primary-custom me-2"></i>Claims Reports</h1><p class="page-desc">Performance metrics and claims analytics for this period.</p></div>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Reports</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-chart-bar text-brand margin-right-sm"></i>Claims Reports</h1><p class="page-desc">Performance metrics and claims analytics for this period.</p></div>
 
-<div class="row g-4 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Claims This Month</div><div class="stat-value">12</div><div class="stat-change text-success"><i class="fa-solid fa-arrow-up me-1"></i>+4 from last month</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Settled</div><div class="stat-value">8</div><div class="stat-change text-success">66.7% success rate</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Rejected</div><div class="stat-value">2</div><div class="stat-change" style="color:#EF4444;">16.7% rejection rate</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Avg. Settlement (days)</div><div class="stat-value">3.2</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-arrow-down me-1"></i>0.8 days faster</div></div></div>
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Claims This Month</div><div class="stat-value">12</div><div class="stat-change text-success"><i class="fa-solid fa-arrow-up margin-right-xs"></i>+4 from last month</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Settled</div><div class="stat-value">8</div><div class="stat-change text-success">66.7% success rate</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Rejected</div><div class="stat-value">2</div><div class="stat-change" style="color:#EF4444;">16.7% rejection rate</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Avg. Settlement (days)</div><div class="stat-value">3.2</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-arrow-down margin-right-xs"></i>0.8 days faster</div></div></div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-line text-primary-custom me-2"></i>Monthly Claims Summary</h6>
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-main">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-line text-brand margin-right-sm"></i>Monthly Claims Summary</h6>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>Month</th><th>Registered</th><th>Settled</th><th>Rejected</th><th>Pending</th><th>Settlement Rate</th></tr></thead>
                     <tbody>
                         @foreach(var (month, reg, set, rej, pen, rate) in new []{
@@ -34,16 +34,16 @@
                             ("May 2024",9,7,1,1,"77%"),
                             ("April 2024",7,6,1,0,"85%")
                         }){
-                        <tr><td>@month</td><td>@reg</td><td style="color:#16A34A;font-weight:600;">@set</td><td style="color:#EF4444;font-weight:600;">@rej</td><td>@pen</td><td><span class="status-badge badge-approved">@rate</span></td></tr>
+                        <tr><td>@month</td><td>@reg</td><td style="color:#16A34A;font-weight:600;">@set</td><td style="color:#EF4444;font-weight:600;">@rej</td><td>@pen</td><td><span class="status-badge status-approved">@rate</span></td></tr>
                         }
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-pie text-primary-custom me-2"></i>Claim Type Distribution</h6>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-chart-pie text-brand margin-right-sm"></i>Claim Type Distribution</h6>
             @foreach(var (type, count, pct, color) in new []{
                 ("Collision/Accident","18","42%","var(--primary)"),
                 ("Theft","10","23%","#EF4444"),
@@ -57,14 +57,13 @@
             </div>
             }
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-download text-primary-custom me-2"></i>Export Reports</h6>
-            <div class="d-flex flex-column gap-2">
-                <button class="btn btn-outline-custom btn-sm w-100"><i class="fa-solid fa-file-excel me-1"></i>Monthly Summary (Excel)</button>
-                <button class="btn btn-outline-custom btn-sm w-100"><i class="fa-solid fa-file-pdf me-1"></i>Claims Register (PDF)</button>
-                <button class="btn btn-outline-custom btn-sm w-100"><i class="fa-solid fa-chart-bar me-1"></i>Performance Report</button>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-download text-brand margin-right-sm"></i>Export Reports</h6>
+            <div class="flex flex-col gap-sm">
+                <button class="action-btn outline-btn action-compact width-full"><i class="fa-solid fa-file-excel margin-right-xs"></i>Monthly Summary (Excel)</button>
+                <button class="action-btn outline-btn action-compact width-full"><i class="fa-solid fa-file-pdf margin-right-xs"></i>Claims Register (PDF)</button>
+                <button class="action-btn outline-btn action-compact width-full"><i class="fa-solid fa-chart-bar margin-right-xs"></i>Performance Report</button>
             </div>
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

@@ -9,8 +9,8 @@
 @section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Submit Assessment</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-paper-plane text-primary-custom me-2"></i>Submit Assessment Report</h1><p class="page-desc">Final confirmation before submitting the assessment report to the Claims Officer.</p></div>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Submit Assessment</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-paper-plane text-brand margin-right-sm"></i>Submit Assessment Report</h1><p class="page-desc">Final confirmation before submitting the assessment report to the Claims Officer.</p></div>
 
 <div style="background:white;border-radius:var(--radius);padding:20px 28px;border:1px solid var(--border-color);margin-bottom:24px;">
     <div class="workflow-progress">
@@ -22,10 +22,10 @@
     </div>
 </div>
 
-<div class="row g-4 justify-content-center">
-    <div class="col-lg-8">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-list-check text-primary-custom me-2"></i>Pre-Submission Checklist</h6>
+<div class="layout-row layout-row--gap-lg justify-center">
+    <div class="span-lg-main">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-list-check text-brand margin-right-sm"></i>Pre-Submission Checklist</h6>
             @foreach(var (item, done) in new []{
                 ("Vehicle inspection completed on-site",true),("All damage components documented",true),
                 ("Workshop repair quote obtained",true),("Estimated repair cost calculated",true),
@@ -36,29 +36,28 @@
             <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F0F4FF;">
                 <i class="fa-solid @(done?"fa-check-circle":"fa-circle")" style="color:@(done?"#22C55E":"#9CA3AF");font-size:1rem;"></i>
                 <span style="font-size:0.875rem;">@item</span>
-                @if(!done){<span class="badge ms-auto" style="background:#FEF9C3;color:#854D0E;font-size:0.68rem;">Pending</span>}
+                @if(!done){<span class="notify-count margin-left-auto" style="background:#FEF9C3;color:#854D0E;font-size:0.68rem;">Pending</span>}
             </div>
             }
         </div>
-        <div class="form-card mb-4">
+        <div class="form-card margin-bottom-lg">
             <div class="form-section-title"><i class="fa-solid fa-pen"></i>Final Confirmation Notes</div>
-            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label-custom">Final Recommendation</label><select class="form-select form-control-custom"><option>Recommend Approval</option><option>Recommend Partial Approval</option><option>Recommend Rejection</option><option>Requires Further Investigation</option></select></div>
-                <div class="col-md-6"><label class="form-label-custom">Overall Assessment Confidence</label><select class="form-select form-control-custom"><option>High (90–100%)</option><option selected>Moderate (70–89%)</option><option>Low (below 70%)</option></select></div>
-                <div class="col-12"><label class="form-label-custom">Final Notes to Claims Officer</label><textarea class="form-control form-control-custom" rows="3">Flood damage is confirmed and consistent with the reported incident. Vehicle is repairable. All findings documented with photographic evidence. Recommend approval for Rs. 5,38,000 repair cost. Fraud score is elevated (89) — recommend compliance review before settlement.</textarea></div>
+            <div class="layout-row layout-row--gap-md">
+                <div class="span-md-half"><label class="field-label">Final Recommendation</label><select class="field-select field-input"><option>Recommend Approval</option><option>Recommend Partial Approval</option><option>Recommend Rejection</option><option>Requires Further Investigation</option></select></div>
+                <div class="span-md-half"><label class="field-label">Overall Assessment Confidence</label><select class="field-select field-input"><option>High (90–100%)</option><option selected>Moderate (70–89%)</option><option>Low (below 70%)</option></select></div>
+                <div class="span-full"><label class="field-label">Final Notes to Claims Officer</label><textarea class="field-input" rows="3">Flood damage is confirmed and consistent with the reported incident. Vehicle is repairable. All findings documented with photographic evidence. Recommend approval for Rs. 5,38,000 repair cost. Fraud score is elevated (89) — recommend compliance review before settlement.</textarea></div>
             </div>
         </div>
-        <div class="card-custom" style="border:2px solid var(--accent);">
+        <div class="panel-card" style="border:2px solid var(--accent);">
             <div style="text-align:center;padding:20px 0;">
                 <i class="fa-solid fa-paper-plane fa-3x" style="color:var(--accent);margin-bottom:14px;"></i>
                 <h5 style="font-weight:800;font-family:'Poppins',sans-serif;">Ready to Submit?</h5>
                 <p style="font-size:0.875rem;color:var(--text-muted);max-width:400px;margin:0 auto 20px;">Once submitted, the assessment report will be forwarded to Claims Officer Rajesh Kumar for final review. This action cannot be undone.</p>
-                <div class="d-flex gap-2 justify-content-center">
-                    <button class="btn btn-accent btn-lg px-5"><i class="fa-solid fa-paper-plane me-2"></i>Submit Assessment Report</button>
-                    <a href="/SurveyOfficer/AssessmentReport" class="btn btn-outline-custom btn-lg">Preview Report</a>
+                <div class="flex gap-sm justify-center">
+                    <button class="action-btn accent-btn action-large pad-x-xl"><i class="fa-solid fa-paper-plane margin-right-sm"></i>Submit Assessment Report</button>
+                    <a href="/SurveyOfficer/AssessmentReport" class="action-btn outline-btn action-large">Preview Report</a>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

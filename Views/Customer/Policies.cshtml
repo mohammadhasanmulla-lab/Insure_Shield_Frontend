@@ -11,29 +11,29 @@
 @section sidebar { @await Html.PartialAsync("_CustomerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">My Policies</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Customer/Dashboard">Dashboard</a></li><li class="trail-item active">My Policies</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
     <div><h1 class="page-title">My Insurance Policies</h1><p class="page-desc">View and manage all your active and expired insurance policies.</p></div>
     <div class="page-actions">
-        <a href="/Customer/BuyCarInsurance" class="btn btn-accent"><i class="fa-solid fa-car me-2"></i>Buy Car Policy</a>
-        <a href="/Customer/BuyMotorcycleInsurance" class="btn btn-primary-custom"><i class="fa-solid fa-motorcycle me-2"></i>Buy Motorcycle Policy</a>
+        <a href="/Customer/BuyCarInsurance" class="action-btn accent-btn"><i class="fa-solid fa-car margin-right-sm"></i>Buy Car Policy</a>
+        <a href="/Customer/BuyMotorcycleInsurance" class="action-btn primary-btn"><i class="fa-solid fa-motorcycle margin-right-sm"></i>Buy Motorcycle Policy</a>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
     @foreach (var p in policies)
     {
-    <div class="col-lg-6">
-        <div class="card-custom" style="border-top:4px solid @(p.Status=="Active"?"var(--primary)":"#EF4444");">
-            <div class="d-flex justify-content-between align-items-start mb-3">
+    <div class="span-lg-half">
+        <div class="panel-card" style="border-top:4px solid @(p.Status=="Active"?"var(--primary)":"#EF4444");">
+            <div class="flex justify-between align-start margin-bottom-md">
                 <div>
                     <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Policy Number</div>
                     <div style="font-size:1.1rem;font-weight:800;color:var(--text-dark);font-family:'Poppins',sans-serif;">@p.PolicyNumber</div>
                 </div>
-                @if(p.Status=="Active") { <span class="status-badge badge-active">Active</span> } else { <span class="status-badge badge-expired">Expired</span> }
+                @if(p.Status=="Active") { <span class="status-badge status-active">Active</span> } else { <span class="status-badge status-expired">Expired</span> }
             </div>
             <div class="info-grid" style="grid-template-columns:1fr 1fr;">
-                <div class="info-item"><div class="info-label">Vehicle Type</div><div class="info-value"><i class="fa-solid @(p.VehicleType=="Car"?"fa-car":"fa-motorcycle") text-primary-custom me-1"></i> @p.VehicleType</div></div>
+                <div class="info-item"><div class="info-label">Vehicle Type</div><div class="info-value"><i class="fa-solid @(p.VehicleType=="Car"?"fa-car":"fa-motorcycle") text-brand margin-right-xs"></i> @p.VehicleType</div></div>
                 <div class="info-item"><div class="info-label">Vehicle Model</div><div class="info-value">@p.VehicleModel</div></div>
                 <div class="info-item"><div class="info-label">License Plate</div><div class="info-value">@p.LicensePlate</div></div>
                 <div class="info-item"><div class="info-label">Plan</div><div class="info-value">@p.PlanName</div></div>
@@ -43,13 +43,12 @@
                 <div class="info-item"><div class="info-label">End Date</div><div class="info-value">@p.EndDate</div></div>
             </div>
             <div class="divider"></div>
-            <div class="d-flex gap-2 flex-wrap">
-                <a href="/Customer/RegisterClaim" class="btn btn-sm btn-primary-custom"><i class="fa-solid fa-plus me-1"></i>File Claim</a>
-                <a href="#" class="btn btn-sm btn-outline-custom"><i class="fa-solid fa-download me-1"></i>Download PDF</a>
-                @if(p.Status=="Expired") { <a href="/Customer/BuyCarInsurance" class="btn btn-sm btn-accent"><i class="fa-solid fa-rotate-right me-1"></i>Renew</a> }
+            <div class="flex gap-sm flex-wrap">
+                <a href="/Customer/RegisterClaim" class="action-btn action-compact primary-btn"><i class="fa-solid fa-plus margin-right-xs"></i>File Claim</a>
+                <a href="#" class="action-btn action-compact outline-btn"><i class="fa-solid fa-download margin-right-xs"></i>Download PDF</a>
+                @if(p.Status=="Expired") { <a href="/Customer/BuyCarInsurance" class="action-btn action-compact accent-btn"><i class="fa-solid fa-rotate-right margin-right-xs"></i>Renew</a> }
             </div>
         </div>
     </div>
     }
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

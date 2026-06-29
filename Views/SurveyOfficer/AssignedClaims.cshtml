@@ -9,33 +9,32 @@
 }
 @section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Assigned Claims</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-clipboard-list text-primary-custom me-2"></i>Assigned Claims</h1><p class="page-desc">All claims assigned to you for vehicle inspection and damage assessment.</p></div>
-<div class="row g-4">
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Assigned Claims</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-clipboard-list text-brand margin-right-sm"></i>Assigned Claims</h1><p class="page-desc">All claims assigned to you for vehicle inspection and damage assessment.</p></div>
+<div class="layout-row layout-row--gap-lg">
     @foreach(var (id, cust, veh, inc, location, date, priority, done) in new []{
         ("CLM-2024-0089","Arjun Sharma","Toyota Corolla 2022","Collision","Marine Drive","17 Jun 2024","Normal",true),
         ("CLM-2024-0056","Rahul Verma","Honda Civic 2023","Side Impact","Dwarka Phase 4","05 May 2024","Normal",true),
         ("CLM-2024-0134","Priya Patel","Suzuki Swift 2021","Flood Damage","Dharavi, Mumbai","13 Aug 2024","Urgent",false)
     }){
-    <div class="col-12">
-        <div class="card-custom" style="border-left:4px solid @(done?"#22C55E":priority=="Urgent"?"#EF4444":"var(--primary)");">
-            <div class="row align-items-center g-3">
-                <div class="col-md-2"><div style="font-weight:800;font-size:0.95rem;">@id</div><div style="font-size:0.78rem;color:var(--text-muted);">Assigned: @date</div></div>
-                <div class="col-md-2"><div style="font-weight:600;font-size:0.875rem;">@cust</div><div style="font-size:0.78rem;color:var(--text-muted);">Customer</div></div>
-                <div class="col-md-2"><div style="font-weight:600;font-size:0.875rem;">@veh</div><div style="font-size:0.78rem;color:var(--text-muted);">@inc</div></div>
-                <div class="col-md-2"><div style="font-size:0.875rem;">@location</div><div style="font-size:0.78rem;color:var(--text-muted);">Location</div></div>
-                <div class="col-md-2 text-center">
-                    @if(done){<span class="status-badge badge-settled">Completed</span>}
-                    else if(priority=="Urgent"){<span class="status-badge badge-rejected">Urgent</span>}
-                    else{<span class="status-badge badge-review">Pending</span>}
+    <div class="span-full">
+        <div class="panel-card" style="border-left:4px solid @(done?"#22C55E":priority=="Urgent"?"#EF4444":"var(--primary)");">
+            <div class="layout-row align-center layout-row--gap-md">
+                <div class="span-md-sixth"><div style="font-weight:800;font-size:0.95rem;">@id</div><div style="font-size:0.78rem;color:var(--text-muted);">Assigned: @date</div></div>
+                <div class="span-md-sixth"><div style="font-weight:600;font-size:0.875rem;">@cust</div><div style="font-size:0.78rem;color:var(--text-muted);">Customer</div></div>
+                <div class="span-md-sixth"><div style="font-weight:600;font-size:0.875rem;">@veh</div><div style="font-size:0.78rem;color:var(--text-muted);">@inc</div></div>
+                <div class="span-md-sixth"><div style="font-size:0.875rem;">@location</div><div style="font-size:0.78rem;color:var(--text-muted);">Location</div></div>
+                <div class="span-md-sixth text-center">
+                    @if(done){<span class="status-badge status-settled">Completed</span>}
+                    else if(priority=="Urgent"){<span class="status-badge status-rejected">Urgent</span>}
+                    else{<span class="status-badge status-review">Pending</span>}
                 </div>
-                <div class="col-md-2">
-                    @if(done){<a href="/SurveyOfficer/AssessmentReport" class="btn btn-sm btn-outline-custom d-block">View Report</a>}
-                    else{<a href="/SurveyOfficer/VehicleInspection" class="btn btn-sm btn-accent d-block">Start Inspection</a>}
+                <div class="span-md-sixth">
+                    @if(done){<a href="/SurveyOfficer/AssessmentReport" class="action-btn action-compact outline-btn block-display">View Report</a>}
+                    else{<a href="/SurveyOfficer/VehicleInspection" class="action-btn action-compact accent-btn block-display">Start Inspection</a>}
                 </div>
             </div>
         </div>
     </div>
     }
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

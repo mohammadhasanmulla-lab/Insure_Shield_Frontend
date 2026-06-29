@@ -10,42 +10,42 @@
 @section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item active">Dashboard</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item active">Dashboard</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
     <div><h1 class="page-title">Survey Officer Dashboard</h1><p class="page-desc">Welcome back, Usman. You have 3 assigned claims awaiting vehicle inspection.</p></div>
-    <a href="/SurveyOfficer/AssignedClaims" class="btn btn-accent"><i class="fa-solid fa-clipboard-list me-2"></i>View Assigned Claims</a>
+    <a href="/SurveyOfficer/AssignedClaims" class="action-btn accent-btn"><i class="fa-solid fa-clipboard-list margin-right-sm"></i>View Assigned Claims</a>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="d-flex justify-content-between"><div><div class="stat-label">Assigned (Pending)</div><div class="stat-value">3</div></div><div class="stat-icon bg-accent-soft"><i class="fa-solid fa-clipboard-list fa-lg text-accent"></i></div></div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="d-flex justify-content-between"><div><div class="stat-label">Inspections Today</div><div class="stat-value">1</div></div><div class="stat-icon bg-primary-soft"><i class="fa-solid fa-car fa-lg text-primary-custom"></i></div></div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#22C55E;"><div class="d-flex justify-content-between"><div><div class="stat-label">Reports Submitted</div><div class="stat-value">3</div><div class="stat-change text-success">This month</div></div><div class="stat-icon bg-success-soft"><i class="fa-solid fa-file-check fa-lg" style="color:#16A34A;"></i></div></div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="d-flex justify-content-between"><div><div class="stat-label">Accuracy Rating</div><div class="stat-value">4.8</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-star me-1"></i>/5.0</div></div><div class="stat-icon" style="background:#EDE9FE;"><i class="fa-solid fa-star fa-lg" style="color:#7C3AED;"></i></div></div></div></div>
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#FF6F00;"><div class="flex justify-between"><div><div class="stat-label">Assigned (Pending)</div><div class="stat-value">3</div></div><div class="stat-icon bg-accent-soft"><i class="fa-solid fa-clipboard-list fa-lg text-accent"></i></div></div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#1565C0;"><div class="flex justify-between"><div><div class="stat-label">Inspections Today</div><div class="stat-value">1</div></div><div class="stat-icon bg-brand-soft"><i class="fa-solid fa-car fa-lg text-brand"></i></div></div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#22C55E;"><div class="flex justify-between"><div><div class="stat-label">Reports Submitted</div><div class="stat-value">3</div><div class="stat-change text-success">This month</div></div><div class="stat-icon bg-success-soft"><i class="fa-solid fa-file-check fa-lg" style="color:#16A34A;"></i></div></div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="flex justify-between"><div><div class="stat-label">Accuracy Rating</div><div class="stat-value">4.8</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-star margin-right-xs"></i>/5.0</div></div><div class="stat-icon" style="background:#EDE9FE;"><i class="fa-solid fa-star fa-lg" style="color:#7C3AED;"></i></div></div></div></div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-7">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-seven">
         <div class="table-wrapper">
-            <div class="table-header"><span class="table-title"><i class="fa-solid fa-clipboard-list text-primary-custom me-2"></i>Assigned Claims</span><a href="/SurveyOfficer/AssignedClaims" class="btn btn-sm btn-outline-custom">View All</a></div>
+            <div class="table-header"><span class="table-title"><i class="fa-solid fa-clipboard-list text-brand margin-right-sm"></i>Assigned Claims</span><a href="/SurveyOfficer/AssignedClaims" class="action-btn action-compact outline-btn">View All</a></div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>Claim ID</th><th>Vehicle</th><th>Incident</th><th>Location</th><th>Priority</th><th>Action</th></tr></thead>
                     <tbody>
-                        <tr><td><strong>CLM-2024-0089</strong><div class="text-muted">Assigned 17 Jun</div></td><td>Toyota Corolla 2022</td><td>Collision</td><td>Marine Drive</td><td><span class="status-badge badge-settled">Done</span></td><td><a href="/SurveyOfficer/AssessmentReport" class="btn btn-sm btn-outline-custom">View Report</a></td></tr>
-                        <tr><td><strong>CLM-2024-0056</strong><div class="text-muted">Assigned 05 May</div></td><td>Honda Civic 2023</td><td>Side Impact</td><td>Dwarka Phase 4</td><td><span class="status-badge badge-settled">Done</span></td><td><a href="/SurveyOfficer/AssessmentReport" class="btn btn-sm btn-outline-custom">View Report</a></td></tr>
-                        <tr><td><strong>CLM-2024-0134</strong><div class="text-muted">Assigned 13 Aug</div></td><td>Suzuki Swift 2021</td><td>Flood Damage</td><td>Dharavi, Mumbai</td><td><span class="status-badge badge-review">Urgent</span></td><td><a href="/SurveyOfficer/VehicleInspection" class="btn btn-sm btn-accent">Inspect</a></td></tr>
+                        <tr><td><strong>CLM-2024-0089</strong><div class="text-subtle">Assigned 17 Jun</div></td><td>Toyota Corolla 2022</td><td>Collision</td><td>Marine Drive</td><td><span class="status-badge status-settled">Done</span></td><td><a href="/SurveyOfficer/AssessmentReport" class="action-btn action-compact outline-btn">View Report</a></td></tr>
+                        <tr><td><strong>CLM-2024-0056</strong><div class="text-subtle">Assigned 05 May</div></td><td>Honda Civic 2023</td><td>Side Impact</td><td>Dwarka Phase 4</td><td><span class="status-badge status-settled">Done</span></td><td><a href="/SurveyOfficer/AssessmentReport" class="action-btn action-compact outline-btn">View Report</a></td></tr>
+                        <tr><td><strong>CLM-2024-0134</strong><div class="text-subtle">Assigned 13 Aug</div></td><td>Suzuki Swift 2021</td><td>Flood Damage</td><td>Dharavi, Mumbai</td><td><span class="status-badge status-review">Urgent</span></td><td><a href="/SurveyOfficer/VehicleInspection" class="action-btn action-compact accent-btn">Inspect</a></td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-    <div class="col-lg-5">
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-calendar text-primary-custom me-2"></i>Today's Schedule</h6>
+    <div class="span-lg-five">
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-calendar text-brand margin-right-sm"></i>Today's Schedule</h6>
             <div style="border-left:4px solid var(--accent);padding:12px 16px;background:#FFF8F0;border-radius:0 8px 8px 0;margin-bottom:12px;">
                 <div style="font-weight:700;font-size:0.88rem;">10:00 AM — Vehicle Inspection</div>
                 <div style="font-size:0.78rem;color:var(--text-muted);">CLM-2024-0134 • Suzuki Swift • Dharavi, Mumbai</div>
-                <a href="/SurveyOfficer/VehicleInspection" class="btn btn-sm btn-accent mt-2">Start Inspection</a>
+                <a href="/SurveyOfficer/VehicleInspection" class="action-btn action-compact accent-btn margin-top-sm">Start Inspection</a>
             </div>
             <div style="border-left:4px solid var(--border-color);padding:12px 16px;background:#F8FAFF;border-radius:0 8px 8px 0;margin-bottom:12px;">
                 <div style="font-weight:600;font-size:0.88rem;color:var(--text-muted);">2:00 PM — Report Submission</div>
@@ -58,4 +58,3 @@
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

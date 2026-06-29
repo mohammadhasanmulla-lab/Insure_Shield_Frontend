@@ -8,12 +8,12 @@
         </a>
         <a href="#" class="topbar-icon-btn" title="Notifications">
             <i class="fa-solid fa-bell" style="font-size:0.85rem;"></i>
-            <span class="badge bg-danger">3</span>
+            <span class="notify-count bg-red">3</span>
         </a>
         <a href="#" class="topbar-icon-btn" title="Settings">
             <i class="fa-solid fa-gear" style="font-size:0.85rem;"></i>
         </a>
-        <div class="topbar-user ms-2">
+        <div class="topbar-user margin-left-sm">
             <div class="topbar-avatar">@(ViewData["UserInitials"]?.ToString() ?? "US")</div>
             <div class="topbar-user-info">
                 <div class="name">@(ViewData["UserName"]?.ToString() ?? "User")</div>

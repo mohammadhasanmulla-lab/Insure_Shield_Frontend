@@ -14,19 +14,19 @@
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
 <!-- BREADCRUMB -->
-<nav aria-label="breadcrumb" class="breadcrumb-area">
-    <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Home/Index">Home</a></li><li class="breadcrumb-item active">Dashboard</li></ol>
+<nav aria-label="Breadcrumb" class="breadcrumb-area">
+    <ol class="page-trail"><li class="trail-item"><a href="/Home/Index">Home</a></li><li class="trail-item active">Dashboard</li></ol>
 </nav>
 
 <!-- PAGE HEADER -->
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
     <div>
-        <h1 class="page-title"><i class="fa-solid fa-sun text-accent me-2"></i>Good Morning, SAKSHI</h1>
+        <h1 class="page-title"><i class="fa-solid fa-sun text-accent margin-right-sm"></i>Good Morning, SAKSHI</h1>
         <p class="page-desc">Here's an overview of your insurance portfolio. You have 1 active claim requiring your attention.</p>
     </div>
     <div class="page-actions">
-        <a href="/Customer/RegisterClaim" class="btn btn-accent"><i class="fa-solid fa-plus me-2"></i>File New Claim</a>
-        <a href="/Customer/BuyCarInsurance" class="btn btn-primary-custom"><i class="fa-solid fa-shield-halved me-2"></i>Buy Policy</a>
+        <a href="/Customer/RegisterClaim" class="action-btn accent-btn"><i class="fa-solid fa-plus margin-right-sm"></i>File New Claim</a>
+        <a href="/Customer/BuyCarInsurance" class="action-btn primary-btn"><i class="fa-solid fa-shield-halved margin-right-sm"></i>Buy Policy</a>
     </div>
 </div>
 
@@ -37,72 +37,72 @@
         <strong style="font-size:0.88rem;color:#B45309;">Claim Under Compliance Review</strong>
         <p style="margin:0;font-size:0.82rem;color:#92400E;">Claim <strong>CLM-2024-0112</strong> (Honda CB150 Theft) has been forwarded to the Compliance Officer. Fraud Score: <strong>52 (Medium Risk)</strong>. Expected resolution within 5 days.</p>
     </div>
-    <a href="/Customer/TrackClaim" class="btn btn-sm ms-auto" style="background:#FF8F00;color:white;font-weight:600;white-space:nowrap;">Track Now</a>
+    <a href="/Customer/TrackClaim" class="action-btn action-compact margin-left-auto" style="background:#FF8F00;color:white;font-weight:600;white-space:nowrap;">Track Now</a>
 </div>
 
 <!-- STAT CARDS -->
-<div class="row g-4 mb-4">
-    <div class="col-xl-3 col-md-6">
+<div class="layout-row layout-row--gap-lg margin-bottom-lg">
+    <div class="span-xl-quarter span-md-half">
         <div class="stat-card" style="border-left-color:#1565C0;">
-            <div class="d-flex justify-content-between align-items-start">
-                <div><div class="stat-label">Active Policies</div><div class="stat-value">2</div><div class="stat-change text-success"><i class="fa-solid fa-check-circle me-1"></i>Both policies active</div></div>
-                <div class="stat-icon" style="background:#E3F0FF;"><i class="fa-solid fa-file-shield text-primary-custom fa-lg"></i></div>
+            <div class="flex justify-between align-start">
+                <div><div class="stat-label">Active Policies</div><div class="stat-value">2</div><div class="stat-change text-success"><i class="fa-solid fa-check-circle margin-right-xs"></i>Both policies active</div></div>
+                <div class="stat-icon" style="background:#E3F0FF;"><i class="fa-solid fa-file-shield text-brand fa-lg"></i></div>
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-md-6">
+    <div class="span-xl-quarter span-md-half">
         <div class="stat-card" style="border-left-color:#FF6F00;">
-            <div class="d-flex justify-content-between align-items-start">
-                <div><div class="stat-label">Total Claims</div><div class="stat-value">2</div><div class="stat-change" style="color:#FF6F00;"><i class="fa-solid fa-clock me-1"></i>1 in progress</div></div>
+            <div class="flex justify-between align-start">
+                <div><div class="stat-label">Total Claims</div><div class="stat-value">2</div><div class="stat-change" style="color:#FF6F00;"><i class="fa-solid fa-clock margin-right-xs"></i>1 in progress</div></div>
                 <div class="stat-icon" style="background:#FFF3E0;"><i class="fa-solid fa-folder-open fa-lg" style="color:#FF6F00;"></i></div>
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-md-6">
+    <div class="span-xl-quarter span-md-half">
         <div class="stat-card" style="border-left-color:#2E7D32;">
-            <div class="d-flex justify-content-between align-items-start">
-                <div><div class="stat-label">Amount Settled</div><div class="stat-value" style="font-size:1.5rem;">1,62,000</div><div class="stat-change text-success"><i class="fa-solid fa-rupee-sign me-1"></i>PKR</div></div>
+            <div class="flex justify-between align-start">
+                <div><div class="stat-label">Amount Settled</div><div class="stat-value" style="font-size:1.5rem;">1,62,000</div><div class="stat-change text-success"><i class="fa-solid fa-rupee-sign margin-right-xs"></i>PKR</div></div>
                 <div class="stat-icon" style="background:#DCFCE7;"><i class="fa-solid fa-money-bill-trend-up fa-lg" style="color:#2E7D32;"></i></div>
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-md-6">
+    <div class="span-xl-quarter span-md-half">
         <div class="stat-card" style="border-left-color:#7C3AED;">
-            <div class="d-flex justify-content-between align-items-start">
-                <div><div class="stat-label">Total Coverage</div><div class="stat-value" style="font-size:1.5rem;">33L</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-umbrella me-1"></i>Rs. 33,00,000</div></div>
+            <div class="flex justify-between align-start">
+                <div><div class="stat-label">Total Coverage</div><div class="stat-value" style="font-size:1.5rem;">33L</div><div class="stat-change" style="color:#7C3AED;"><i class="fa-solid fa-umbrella margin-right-xs"></i>Rs. 33,00,000</div></div>
                 <div class="stat-icon" style="background:#EDE9FE;"><i class="fa-solid fa-umbrella fa-lg" style="color:#7C3AED;"></i></div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4">
+<div class="layout-row layout-row--gap-lg">
     <!-- RECENT CLAIMS -->
-    <div class="col-lg-8">
+    <div class="span-lg-main">
         <div class="table-wrapper">
             <div class="table-header">
-                <span class="table-title"><i class="fa-solid fa-folder-open text-primary-custom me-2"></i>My Recent Claims</span>
-                <a href="/Customer/Claims" class="btn btn-sm btn-outline-custom">View All</a>
+                <span class="table-title"><i class="fa-solid fa-folder-open text-brand margin-right-sm"></i>My Recent Claims</span>
+                <a href="/Customer/Claims" class="action-btn action-compact outline-btn">View All</a>
             </div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>Claim ID</th><th>Vehicle</th><th>Incident</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
                     <tbody>
                         @foreach (var c in claims)
                         {
                         <tr>
-                            <td><strong>@c.ClaimId</strong><div class="text-muted">@c.SubmittedDate</div></td>
+                            <td><strong>@c.ClaimId</strong><div class="text-subtle">@c.SubmittedDate</div></td>
                             <td>@c.VehicleModel</td>
-                            <td><span class="badge bg-light text-dark">@c.IncidentType</span></td>
+                            <td><span class="notify-count bg-subtle text-body">@c.IncidentType</span></td>
                             <td><strong>Rs. @c.ClaimAmount.ToString("N0")</strong></td>
                             <td>
-                                @if(c.Status=="Settled") { <span class="status-badge badge-settled">@c.Status</span> }
-                                else if(c.Status=="Approved") { <span class="status-badge badge-approved">@c.Status</span> }
-                                else if(c.Status=="Under Review") { <span class="status-badge badge-review">@c.Status</span> }
-                                else if(c.Status=="Rejected") { <span class="status-badge badge-rejected">@c.Status</span> }
-                                else { <span class="status-badge badge-compliance">@c.Status</span> }
+                                @if(c.Status=="Settled") { <span class="status-badge status-settled">@c.Status</span> }
+                                else if(c.Status=="Approved") { <span class="status-badge status-approved">@c.Status</span> }
+                                else if(c.Status=="Under Review") { <span class="status-badge status-review">@c.Status</span> }
+                                else if(c.Status=="Rejected") { <span class="status-badge status-rejected">@c.Status</span> }
+                                else { <span class="status-badge status-compliance">@c.Status</span> }
                             </td>
-                            <td><a href="/Customer/ClaimDetails" class="btn btn-sm btn-primary-custom">Details</a></td>
+                            <td><a href="/Customer/ClaimDetails" class="action-btn action-compact primary-btn">Details</a></td>
                         </tr>
                         }
                     </tbody>
@@ -111,33 +111,32 @@
         </div>
     </div>
     <!-- POLICIES & NOTIFICATIONS -->
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-file-shield text-primary-custom me-2"></i>Active Policies</h6>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-file-shield text-brand margin-right-sm"></i>Active Policies</h6>
             @foreach (var p in policies.Where(p=>p.Status=="Active"))
             {
             <div style="background:#F8FAFF;border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid var(--border-color);">
-                <div class="d-flex justify-content-between align-items-center mb-1">
+                <div class="flex justify-between align-center margin-bottom-xs">
                     <span style="font-weight:700;font-size:0.88rem;">@p.PolicyNumber</span>
-                    <span class="status-badge badge-active">Active</span>
+                    <span class="status-badge status-active">Active</span>
                 </div>
                 <div style="font-size:0.8rem;color:var(--text-muted);">@p.VehicleModel</div>
-                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;"><i class="fa-solid fa-calendar me-1"></i>Expires: @p.EndDate</div>
-                <div style="margin-top:8px;"><a href="/Customer/Policies" class="btn btn-sm btn-outline-custom py-1 px-3" style="font-size:0.75rem;">View Policy</a></div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;"><i class="fa-solid fa-calendar margin-right-xs"></i>Expires: @p.EndDate</div>
+                <div style="margin-top:8px;"><a href="/Customer/Policies" class="action-btn action-compact outline-btn pad-y-xs pad-x-md" style="font-size:0.75rem;">View Policy</a></div>
             </div>
             }
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-bell text-accent me-2"></i>Recent Notifications</h6>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:16px;"><i class="fa-solid fa-bell text-accent margin-right-sm"></i>Recent Notifications</h6>
             @foreach (var n in SampleData.CustomerNotifications.Take(3))
             {
-            <div class="notif-item @(n.IsRead?"":"unread") mb-2 p-3" style="border-radius:8px;">
+            <div class="notif-item @(n.IsRead?"":"unread") margin-bottom-sm pad-md" style="border-radius:8px;">
                 <div style="font-weight:@(n.IsRead?"500":"700");font-size:0.82rem;color:var(--text-dark);">@n.Title</div>
                 <div style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">@n.Date</div>
             </div>
             }
-            <a href="/Customer/Notifications" class="btn btn-sm btn-outline-custom w-100 mt-2">View All</a>
+            <a href="/Customer/Notifications" class="action-btn action-compact outline-btn width-full margin-top-sm">View All</a>
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

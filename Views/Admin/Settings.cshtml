@@ -8,54 +8,54 @@
 }
 @section sidebar { @await Html.PartialAsync("_AdminSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Settings</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-gear text-primary-custom me-2"></i>System Settings</h1><p class="page-desc">Configure system-wide settings, policy rules, and notifications.</p></div>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="trail-item active">Settings</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-gear text-brand margin-right-sm"></i>System Settings</h1><p class="page-desc">Configure system-wide settings, policy rules, and notifications.</p></div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="form-card mb-4">
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-lg-main">
+        <div class="form-card margin-bottom-lg">
             <div class="form-section-title"><i class="fa-solid fa-building"></i>Company Information</div>
-            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label-custom">Company Name</label><input type="text" class="form-control form-control-custom" value="ShieldInsure Ltd." /></div>
-                <div class="col-md-6"><label class="form-label-custom">License No. (IRDAI)</label><input type="text" class="form-control form-control-custom" value="INS-IRDAI-2005-0012345" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Head Office</label><input type="text" class="form-control form-control-custom" value="ShieldInsure Tower, I.I. Chundrigar Road, Mumbai" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Emergency Hotline</label><input type="text" class="form-control form-control-custom" value="0800-0-12345" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Support Email</label><input type="email" class="form-control form-control-custom" value="claims@shieldinsure.com" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Portal Version</label><input type="text" class="form-control form-control-custom" value="v3.2.1 — Released Aug 2024" readonly style="background:#F8FAFF;" /></div>
+            <div class="layout-row layout-row--gap-md">
+                <div class="span-md-half"><label class="field-label">Company Name</label><input type="text" class="field-input" value="ShieldInsure Ltd." /></div>
+                <div class="span-md-half"><label class="field-label">License No. (IRDAI)</label><input type="text" class="field-input" value="INS-IRDAI-2005-0012345" /></div>
+                <div class="span-md-half"><label class="field-label">Head Office</label><input type="text" class="field-input" value="ShieldInsure Tower, I.I. Chundrigar Road, Mumbai" /></div>
+                <div class="span-md-half"><label class="field-label">Emergency Hotline</label><input type="text" class="field-input" value="0800-0-12345" /></div>
+                <div class="span-md-half"><label class="field-label">Support Email</label><input type="email" class="field-input" value="claims@shieldinsure.com" /></div>
+                <div class="span-md-half"><label class="field-label">Portal Version</label><input type="text" class="field-input" value="v3.2.1 — Released Aug 2024" readonly style="background:#F8FAFF;" /></div>
             </div>
-            <div class="mt-3"><button class="btn btn-primary-custom">Save Company Info</button></div>
+            <div class="margin-top-md"><button class="action-btn primary-btn">Save Company Info</button></div>
         </div>
-        <div class="form-card mb-4">
+        <div class="form-card margin-bottom-lg">
             <div class="form-section-title"><i class="fa-solid fa-sliders"></i>Claims Processing Rules</div>
-            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label-custom">Standard Deductible (%)</label><input type="text" class="form-control form-control-custom" value="10" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Max Claim Days from Incident</label><input type="text" class="form-control form-control-custom" value="48 hours" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Survey Assignment SLA (hrs)</label><input type="text" class="form-control form-control-custom" value="24 hours" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Compliance Review Threshold (Rs.)</label><input type="text" class="form-control form-control-custom" value="100,000" /></div>
-                <div class="col-md-6"><label class="form-label-custom">High Fraud Score Threshold</label><input type="text" class="form-control form-control-custom" value="66" /></div>
-                <div class="col-md-6"><label class="form-label-custom">Auto-Settlement Limit (Rs.)</label><input type="text" class="form-control form-control-custom" value="500,000" /></div>
+            <div class="layout-row layout-row--gap-md">
+                <div class="span-md-half"><label class="field-label">Standard Deductible (%)</label><input type="text" class="field-input" value="10" /></div>
+                <div class="span-md-half"><label class="field-label">Max Claim Days from Incident</label><input type="text" class="field-input" value="48 hours" /></div>
+                <div class="span-md-half"><label class="field-label">Survey Assignment SLA (hrs)</label><input type="text" class="field-input" value="24 hours" /></div>
+                <div class="span-md-half"><label class="field-label">Compliance Review Threshold (Rs.)</label><input type="text" class="field-input" value="100,000" /></div>
+                <div class="span-md-half"><label class="field-label">High Fraud Score Threshold</label><input type="text" class="field-input" value="66" /></div>
+                <div class="span-md-half"><label class="field-label">Auto-Settlement Limit (Rs.)</label><input type="text" class="field-input" value="500,000" /></div>
             </div>
-            <div class="mt-3"><button class="btn btn-primary-custom">Save Rules</button></div>
+            <div class="margin-top-md"><button class="action-btn primary-btn">Save Rules</button></div>
         </div>
         <div class="form-card">
             <div class="form-section-title"><i class="fa-solid fa-bell"></i>Notification Settings</div>
-            <div class="row g-2">
+            <div class="layout-row layout-row--gap-sm">
                 @foreach(var (label, checked_) in new []{("Email alerts for new claims",true),("SMS for claim status changes",true),("High fraud score alerts",true),("Daily claims digest email",false),("Settlement confirmation emails",true),("Policy expiry reminders (30 days)",true)}){
-                <div class="col-md-6"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" class="form-check-input" @(checked_?"checked":"") /><span style="font-size:0.85rem;">@label</span></div></div>
+                <div class="span-md-half"><div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-color);border-radius:8px;"><input type="checkbox" class="field-check-input" @(checked_?"checked":"") /><span style="font-size:0.85rem;">@label</span></div></div>
                 }
             </div>
-            <div class="mt-3"><button class="btn btn-primary-custom">Save Notifications</button></div>
+            <div class="margin-top-md"><button class="action-btn primary-btn">Save Notifications</button></div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card-custom mb-4">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-shield-check text-primary-custom me-2"></i>System Health</h6>
+    <div class="span-lg-third">
+        <div class="panel-card margin-bottom-lg">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-shield-check text-brand margin-right-sm"></i>System Health</h6>
             @foreach(var (service, status, color) in new []{("Portal API","Operational","#22C55E"),("Database","Operational","#22C55E"),("Email Service","Operational","#22C55E"),("SMS Gateway","Operational","#22C55E"),("Payment Gateway","Operational","#22C55E"),("Fraud Detection Engine","Operational","#22C55E")}){
             <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:0.85rem;"><span>@service</span><span style="font-weight:700;color:@color;">● @status</span></div>
             }
         </div>
-        <div class="card-custom">
-            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-info-circle text-primary-custom me-2"></i>System Info</h6>
+        <div class="panel-card">
+            <h6 style="font-weight:700;margin-bottom:14px;"><i class="fa-solid fa-info-circle text-brand margin-right-sm"></i>System Info</h6>
             <div style="font-size:0.82rem;line-height:2;color:var(--text-muted);">
                 <div><strong style="color:var(--text-dark);">Framework:</strong> ASP.NET Core MVC (.NET 10)</div>
                 <div><strong style="color:var(--text-dark);">Deployed:</strong> 01 Aug 2024</div>
@@ -66,4 +66,3 @@
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

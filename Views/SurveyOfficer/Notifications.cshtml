@@ -9,14 +9,13 @@
 }
 @section sidebar { @await Html.PartialAsync("_SurveyOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Notifications</li></ol></nav>
-<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-bell text-primary-custom me-2"></i>Notifications</h1><p class="page-desc">System alerts and assignment notifications.</p></div>
-<div class="col-lg-8">
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/SurveyOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Notifications</li></ol></nav>
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-bell text-brand margin-right-sm"></i>Notifications</h1><p class="page-desc">System alerts and assignment notifications.</p></div>
+<div class="span-lg-main">
     @foreach(var n in SampleData.StaffNotifications){
-    <div class="notif-item @(n.IsRead?"":"unread") mb-3">
+    <div class="notif-item @(n.IsRead?"":"unread") margin-bottom-md">
         <div class="notif-icon" style="background:#DBEAFE;color:#2563EB;"><i class="fa-solid @n.Icon"></i></div>
-        <div class="notif-content flex-grow-1"><div class="notif-title">@n.Title @if(!n.IsRead){<span class="badge bg-primary ms-1" style="font-size:0.65rem;">New</span>}</div><div class="notif-msg">@n.Message</div><div class="notif-date">@n.Date</div></div>
+        <div class="notif-content flex-grow"><div class="notif-title">@n.Title @if(!n.IsRead){<span class="notify-count bg-brand margin-left-xs" style="font-size:0.65rem;">New</span>}</div><div class="notif-msg">@n.Message</div><div class="notif-date">@n.Date</div></div>
     </div>
     }
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

@@ -11,30 +11,29 @@
 @section sidebar { @await Html.PartialAsync("_ClaimsOfficerSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
 
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Rejected Claims</li></ol></nav>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/ClaimsOfficer/Dashboard">Dashboard</a></li><li class="trail-item active">Rejected Claims</li></ol></nav>
 <div class="page-header"><h1 class="page-title"><i class="fa-solid fa-x-circle" style="color:#EF4444;margin-right:8px;"></i>Rejected Claims</h1><p class="page-desc">Claims that have been rejected. @rejected.Count rejection(s) recorded.</p></div>
 
 <div class="table-wrapper">
     <div class="table-header"><span class="table-title"><i class="fa-solid fa-ban" style="color:#EF4444;margin-right:8px;"></i>Rejected Claims</span></div>
     <div class="table-responsive">
-        <table class="table-custom">
+        <table class="data-table">
             <thead><tr><th>Claim ID</th><th>Customer</th><th>Vehicle</th><th>Incident</th><th>Amount</th><th>Fraud Score</th><th>Rejection Reason</th><th>Status</th></tr></thead>
             <tbody>
                 @foreach(var c in rejected)
                 {
                 <tr>
-                    <td><strong>@c.ClaimId</strong><div class="text-muted">@c.SubmittedDate</div></td>
+                    <td><strong>@c.ClaimId</strong><div class="text-subtle">@c.SubmittedDate</div></td>
                     <td>@c.CustomerName</td>
                     <td>@c.VehicleModel</td>
                     <td>@c.IncidentType</td>
                     <td>Rs. @c.ClaimAmount.ToString("N0")</td>
-                    <td><span class="status-badge badge-rejected">@c.FraudScore — High</span></td>
+                    <td><span class="status-badge status-rejected">@c.FraudScore — High</span></td>
                     <td style="font-size:0.82rem;color:var(--text-muted);">High fraud score (65). Damage inconsistent with reported incident. History of multiple claims.</td>
-                    <td><span class="status-badge badge-rejected">Rejected</span></td>
+                    <td><span class="status-badge status-rejected">Rejected</span></td>
                 </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

@@ -5,14 +5,14 @@
 @section navbar { @await Html.PartialAsync("_PublicNavbar") }
 
 <div style="min-height:100vh;background:var(--bg-light);display:flex;align-items:center;padding:60px 0;">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                <div class="row g-0 shadow-lg rounded-4 overflow-hidden">
+    <div class="site-container">
+        <div class="layout-row justify-center">
+            <div class="span-lg-wide">
+                <div class="layout-row layout-row--flush shadow-deep rounded-lg clip-overflow">
                     <!-- Left panel -->
-                    <div class="col-lg-5 d-none d-lg-flex" style="background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);padding:48px;flex-direction:column;justify-content:space-between;">
+                    <div class="span-lg-five hidden flex-on-desktop" style="background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);padding:48px;flex-direction:column;justify-content:space-between;">
                         <div>
-                            <div class="d-flex align-items-center gap-2 mb-4">
+                            <div class="flex align-center gap-sm margin-bottom-lg">
                                 <div class="brand-logo"><i class="fa-solid fa-shield-halved" style="color:var(--primary);font-size:18px;"></i></div>
                                 <span class="brand-name" style="color:white;">Shield<span style="color:#FFD54F;">Insure</span></span>
                             </div>
@@ -21,90 +21,90 @@
                         </div>
                         <div>
                             <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.15);">
-                                <div class="d-flex align-items-center gap-2"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Instant policy issuance</span></div>
+                                <div class="flex align-center gap-sm"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Instant policy issuance</span></div>
                             </div>
                             <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.15);">
-                                <div class="d-flex align-items-center gap-2"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Real-time claim tracking</span></div>
+                                <div class="flex align-center gap-sm"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Real-time claim tracking</span></div>
                             </div>
                             <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.15);">
-                                <div class="d-flex align-items-center gap-2"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Secure 48-hr settlements</span></div>
+                                <div class="flex align-center gap-sm"><i class="fa-solid fa-check-circle" style="color:#A5D6A7;"></i><span style="color:white;font-size:0.85rem;font-weight:600;">Secure 48-hr settlements</span></div>
                             </div>
                         </div>
                     </div>
                     <!-- Right panel – Registration form -->
-                    <div class="col-lg-7" style="background:white;padding:48px;">
+                    <div class="span-lg-seven" style="background:white;padding:48px;">
                         <a href="/Home/CustomerLogin" style="color:var(--text-muted);font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;"><i class="fa-solid fa-arrow-left"></i> Back to Login</a>
                         <h3 style="font-weight:800;margin-bottom:4px;font-family:'Poppins',sans-serif;">Create Account</h3>
                         <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:28px;">Fill in your details to register as a new customer.</p>
 
-                        <div class="row g-3 mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label-custom">Full Name <span class="required-star">*</span></label>
+                        <div class="layout-row layout-row--gap-md margin-bottom-md">
+                            <div class="span-md-half">
+                                <label class="field-label">Full Name <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="text" class="form-control form-control-custom" placeholder="Your full name" style="padding-left:40px;" />
+                                    <input type="text" class="field-input" placeholder="Your full name" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label-custom">Email Address <span class="required-star">*</span></label>
+                            <div class="span-md-half">
+                                <label class="field-label">Email Address <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-envelope" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="email" class="form-control form-control-custom" placeholder="your@email.com" style="padding-left:40px;" />
+                                    <input type="email" class="field-input" placeholder="your@email.com" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label-custom">Phone Number <span class="required-star">*</span></label>
+                            <div class="span-md-half">
+                                <label class="field-label">Phone Number <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-phone" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="text" class="form-control form-control-custom" placeholder="+91-XXXXX-XXXXX" style="padding-left:40px;" />
+                                    <input type="text" class="field-input" placeholder="+91-XXXXX-XXXXX" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label-custom">Aadhaar / PAN Number <span class="required-star">*</span></label>
+                            <div class="span-md-half">
+                                <label class="field-label">Aadhaar / PAN Number <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-id-card" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="text" class="form-control form-control-custom" placeholder="e.g. ABCDE1234F" style="padding-left:40px;" />
+                                    <input type="text" class="field-input" placeholder="e.g. ABCDE1234F" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <label class="form-label-custom">Address <span class="required-star">*</span></label>
-                                <textarea class="form-control form-control-custom" rows="2" placeholder="Full address with city and PIN code"></textarea>
+                            <div class="span-full">
+                                <label class="field-label">Address <span class="required-star">*</span></label>
+                                <textarea class="field-input" rows="2" placeholder="Full address with city and PIN code"></textarea>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label-custom">Username <span class="required-star">*</span></label>
+                            <div class="span-md-half">
+                                <label class="field-label">Username <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-at" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="text" class="form-control form-control-custom" placeholder="Choose a username" style="padding-left:40px;" />
+                                    <input type="text" class="field-input" placeholder="Choose a username" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label-custom">Password <span class="required-star">*</span></label>
+                            <div class="span-md-half">
+                                <label class="field-label">Password <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="password" class="form-control form-control-custom" placeholder="Minimum 8 characters" style="padding-left:40px;" />
+                                    <input type="password" class="field-input" placeholder="Minimum 8 characters" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <label class="form-label-custom">Confirm Password <span class="required-star">*</span></label>
+                            <div class="span-full">
+                                <label class="field-label">Confirm Password <span class="required-star">*</span></label>
                                 <div style="position:relative;">
                                     <i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem;"></i>
-                                    <input type="password" class="form-control form-control-custom" placeholder="Re-enter your password" style="padding-left:40px;" />
+                                    <input type="password" class="field-input" placeholder="Re-enter your password" style="padding-left:40px;" />
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <div class="form-check" style="margin:0;">
-                                    <input class="form-check-input" type="checkbox" id="agreeTerms" />
-                                    <label class="form-check-label" for="agreeTerms" style="font-size:0.85rem;">
+                            <div class="span-full">
+                                <div class="field-check" style="margin:0;">
+                                    <input class="field-check-input" type="checkbox" id="agreeTerms" />
+                                    <label class="field-check-label" for="agreeTerms" style="font-size:0.85rem;">
                                         I agree to the <a href="#" style="color:var(--primary);">Terms & Conditions</a> and <a href="#" style="color:var(--primary);">Privacy Policy</a>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
-                        <a href="/Home/CustomerLogin" class="btn btn-primary-custom w-100 btn-lg mb-3"><i class="fa-solid fa-user-plus me-2"></i>Create Account</a>
+                        <a href="/Home/CustomerLogin" class="action-btn primary-btn width-full action-large margin-bottom-md"><i class="fa-solid fa-user-plus margin-right-sm"></i>Create Account</a>
                         <p style="text-align:center;font-size:0.82rem;color:var(--text-muted);">Already have an account? <a href="/Home/CustomerLogin" style="color:var(--primary);font-weight:600;">Sign In</a></p>
                         <div style="text-align:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border-color);">
-                            <p style="font-size:0.78rem;color:var(--text-muted);margin:0;"><i class="fa-solid fa-lock me-1"></i>Your data is protected with 256-bit SSL Encryption</p>
+                            <p style="font-size:0.78rem;color:var(--text-muted);margin:0;"><i class="fa-solid fa-lock margin-right-xs"></i>Your data is protected with 256-bit SSL Encryption</p>
                         </div>
                     </div>
                 </div>
@@ -114,4 +114,3 @@
 </div>
 
 @section footer { @await Html.PartialAsync("_PublicFooter") }
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>

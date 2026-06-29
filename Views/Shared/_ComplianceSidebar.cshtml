@@ -11,7 +11,7 @@
         <div class="sidebar-section-label">Reviews</div>
         <a href="/ComplianceOfficer/PendingReviews" class="@(ViewData["Active"]?.ToString()=="PendingReviews"?"active":"")">
             <i class="fa-solid fa-hourglass-half"></i> Pending Reviews
-            <span class="badge bg-warning text-dark">3</span>
+            <span class="notify-count bg-yellow text-body">3</span>
         </a>
         <div class="sidebar-submenu">
             <a href="/ComplianceOfficer/SurveyReportReview" class="@(ViewData["Active"]?.ToString()=="SurveyReportReview"?"active":"")">Survey Report Review</a>
@@ -26,12 +26,12 @@
         </a>
         <a href="/ComplianceOfficer/Notifications" class="@(ViewData["Active"]?.ToString()=="Notifications"?"active":"")">
             <i class="fa-solid fa-bell"></i> Notifications
-            <span class="badge bg-danger">3</span>
+            <span class="notify-count bg-red">3</span>
         </a>
         <a href="/ComplianceOfficer/Profile" class="@(ViewData["Active"]?.ToString()=="Profile"?"active":"")">
             <i class="fa-solid fa-circle-user"></i> Profile
         </a>
-        <div class="divider mx-3"></div>
+        <div class="divider margin-x-md"></div>
         <a href="/Home/Index"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
     </nav>
 </aside>

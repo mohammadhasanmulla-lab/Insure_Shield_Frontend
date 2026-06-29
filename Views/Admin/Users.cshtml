@@ -9,45 +9,45 @@
 }
 @section sidebar { @await Html.PartialAsync("_AdminSidebar") }
 @section topbar { @await Html.PartialAsync("_DashboardTopbar") }
-<nav aria-label="breadcrumb" class="breadcrumb-area"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="breadcrumb-item active">Users</li></ol></nav>
-<div class="page-header d-flex flex-wrap align-items-start justify-content-between gap-3">
-    <div><h1 class="page-title"><i class="fa-solid fa-users text-primary-custom me-2"></i>User Management</h1><p class="page-desc">Manage customers and staff across the portal.</p></div>
-    <div class="d-flex gap-2">
-        <a href="/Admin/Customers" class="btn btn-primary-custom">Manage Customers</a>
-        <a href="/Admin/Staff" class="btn btn-outline-custom">Manage Staff</a>
+<nav aria-label="Breadcrumb" class="breadcrumb-area"><ol class="page-trail"><li class="trail-item"><a href="/Admin/Dashboard">Dashboard</a></li><li class="trail-item active">Users</li></ol></nav>
+<div class="page-header flex flex-wrap align-start justify-between gap-md">
+    <div><h1 class="page-title"><i class="fa-solid fa-users text-brand margin-right-sm"></i>User Management</h1><p class="page-desc">Manage customers and staff across the portal.</p></div>
+    <div class="flex gap-sm">
+        <a href="/Admin/Customers" class="action-btn primary-btn">Manage Customers</a>
+        <a href="/Admin/Staff" class="action-btn outline-btn">Manage Staff</a>
     </div>
 </div>
-<div class="row g-4">
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Total Users</div><div class="stat-value">@(SampleData.Customers.Count + SampleData.Staff.Count)</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Customers</div><div class="stat-value">@SampleData.Customers.Count</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Staff Members</div><div class="stat-value">@SampleData.Staff.Count</div></div></div>
-    <div class="col-md-3"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Suspended</div><div class="stat-value">@SampleData.Customers.Count(c=>c.Status=="Suspended")</div></div></div>
+<div class="layout-row layout-row--gap-lg">
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#1565C0;"><div class="stat-label">Total Users</div><div class="stat-value">@(SampleData.Customers.Count + SampleData.Staff.Count)</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#7C3AED;"><div class="stat-label">Customers</div><div class="stat-value">@SampleData.Customers.Count</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#22C55E;"><div class="stat-label">Staff Members</div><div class="stat-value">@SampleData.Staff.Count</div></div></div>
+    <div class="span-md-quarter"><div class="stat-card" style="border-left-color:#EF4444;"><div class="stat-label">Suspended</div><div class="stat-value">@SampleData.Customers.Count(c=>c.Status=="Suspended")</div></div></div>
 </div>
-<div class="row g-4 mt-1">
-    <div class="col-lg-6">
+<div class="layout-row layout-row--gap-lg margin-top-xs">
+    <div class="span-lg-half">
         <div class="table-wrapper">
-            <div class="table-header"><span class="table-title">Recent Customers</span><a href="/Admin/Customers" class="btn btn-sm btn-outline-custom">View All</a></div>
+            <div class="table-header"><span class="table-title">Recent Customers</span><a href="/Admin/Customers" class="action-btn action-compact outline-btn">View All</a></div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>ID</th><th>Name</th><th>Policies</th><th>Status</th></tr></thead>
                     <tbody>
                         @foreach(var c in SampleData.Customers){
-                        <tr><td>@c.CustomerId</td><td>@c.FullName<div class="text-muted" style="font-size:0.75rem;">@c.Email</div></td><td>@c.TotalPolicies</td><td>@if(c.Status=="Active"){<span class="status-badge badge-active">@c.Status</span>}else{<span class="status-badge badge-rejected">@c.Status</span>}</td></tr>
+                        <tr><td>@c.CustomerId</td><td>@c.FullName<div class="text-subtle" style="font-size:0.75rem;">@c.Email</div></td><td>@c.TotalPolicies</td><td>@if(c.Status=="Active"){<span class="status-badge status-active">@c.Status</span>}else{<span class="status-badge status-rejected">@c.Status</span>}</td></tr>
                         }
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-    <div class="col-lg-6">
+    <div class="span-lg-half">
         <div class="table-wrapper">
-            <div class="table-header"><span class="table-title">Staff Members</span><a href="/Admin/Staff" class="btn btn-sm btn-outline-custom">View All</a></div>
+            <div class="table-header"><span class="table-title">Staff Members</span><a href="/Admin/Staff" class="action-btn action-compact outline-btn">View All</a></div>
             <div class="table-responsive">
-                <table class="table-custom">
+                <table class="data-table">
                     <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
                     <tbody>
                         @foreach(var s in SampleData.Staff){
-                        <tr><td>@s.StaffId</td><td>@s.FullName</td><td style="font-size:0.82rem;">@s.Role</td><td><span class="status-badge badge-active">@s.Status</span></td></tr>
+                        <tr><td>@s.StaffId</td><td>@s.FullName</td><td style="font-size:0.82rem;">@s.Role</td><td><span class="status-badge status-active">@s.Status</span></td></tr>
                         }
                     </tbody>
                 </table>
@@ -55,4 +55,3 @@
         </div>
     </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
