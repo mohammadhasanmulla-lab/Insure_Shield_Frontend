@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InsuranceClaimsSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f6754bfd6f93d1c2237e0f5fc355d64f58f6dacc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0b2648cc3477e2d691d9e070ab9b0223e617c9e")]
 [assembly: System.Reflection.AssemblyProductAttribute("InsuranceClaimsSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InsuranceClaimsSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

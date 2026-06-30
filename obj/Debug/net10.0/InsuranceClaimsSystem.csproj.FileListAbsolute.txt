@@ -194,24 +194,6 @@ D:\ShieldInsure_Frontend\obj\Debug\net10.0\compressed\e75ycnkt81-{0}-2sgxeads02-
 D:\ShieldInsure_Frontend\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\appsettings.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\appsettings.Development.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\appsettings.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\bin-verify\appsettings.Development.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\bin-verify\appsettings.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\bin-verify\InsuranceClaimsSystem.deps.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\bin-verify\InsuranceClaimsSystem.runtimeconfig.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\bin-verify\InsuranceClaimsSystem.staticwebassets.endpoints.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\bin-verify\InsuranceClaimsSystem.staticwebassets.runtime.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\InsuranceClaimsSystem.deps.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\InsuranceClaimsSystem.runtimeconfig.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\InsuranceClaimsSystem.staticwebassets.endpoints.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify2\InsuranceClaimsSystem.staticwebassets.runtime.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify\appsettings.Development.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify\appsettings.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify\InsuranceClaimsSystem.deps.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify\InsuranceClaimsSystem.runtimeconfig.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify\InsuranceClaimsSystem.staticwebassets.endpoints.json
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\bin-verify\InsuranceClaimsSystem.staticwebassets.runtime.json
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\InsuranceClaimsSystem.staticwebassets.runtime.json
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\InsuranceClaimsSystem.staticwebassets.endpoints.json
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\bin\Debug\net10.0\InsuranceClaimsSystem.exe
@@ -264,4 +246,4 @@ C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\obj\Debug\ne
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\obj\Debug\net10.0\InsuranceClaimsSystem.pdb
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\obj\Debug\net10.0\InsuranceClaimsSystem.genruntimeconfig.cache
 C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\obj\Debug\net10.0\ref\InsuranceClaimsSystem.dll
-C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\obj\Debug\net10.0\compressed\e75ycnkt81-{0}-kr712zarxt-kr712zarxt.gz
+C:\Users\2506753\OneDrive - Cognizant\Desktop\ShieldInsure_Frontend\obj\Debug\net10.0\compressed\e75ycnkt81-{0}-abcnb0j78e-abcnb0j78e.gz
